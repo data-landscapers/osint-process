@@ -146,6 +146,13 @@ def changed_places(ref):
             text = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
         if text and is_finance(text):
             places |= places_of(text)
+        # A modified or renamed record also rescopes the places it held at the ref:
+        # a record re-placed out of a place (XAF -> NGA) leaves a stale aggregate there
+        # unless the place it left is recompiled too.
+        if status[:1] in ("M", "R", "T"):
+            old = git("show", "%s:%s" % (ref, parts[1]))
+            if old.returncode == 0 and is_finance(old.stdout):
+                places |= places_of(old.stdout)
     return places
 
 def main():
