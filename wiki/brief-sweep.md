@@ -5,7 +5,7 @@
 
 ## Capture
 
-Capture the **full verbatim article body** at fetch time (a private research vault, UK CDPA s.29; nothing is republished). **Read `wiki/capture-rule.md` in full before your first fetch**: it governs excerpts and paywalls, the DoH check before "unreachable", controlled values (look them up, never invent; blank beats a guess), fetching without reading bodies into context, and the row's own instrument before a search.
+Capture the **full verbatim article body** at fetch time (a private vault, UK CDPA s.29). **Read `wiki/capture-rule.md` in full before your first fetch**: it governs excerpts and paywalls, the DoH check before "unreachable", controlled values (look them up, never invent; blank beats a guess), fetching without reading bodies into context, and the row's own instrument before a search.
 
 ## Containment — exact files
 
@@ -19,7 +19,8 @@ Every in-window item you put aside — already held, already seen, a sibling's c
 
 - Check `logs/sweep-url_log.md` for each URL on its own before fetching, normalised by `vault_lib.normalise_url()` — never one combined pattern file. Any hit is already ruled on: do not stage it; log it `already-seen`.
 - Re-check `new/` for the same URL **immediately before writing** a staged file. On a collision the later writer withdraws its own copy and logs `already-seen`.
-- Delete only an exact path you wrote, one file at a time — never a glob, a `find`, or a match on frontmatter.
+- Delete only an exact path you wrote, one at a time — never a glob, `find` or frontmatter match.
+- **Never list or grep `raw/` or `raw/2026`**: it hangs. Use `raw-url-index.py --check URL` and exact globs.
 - **`origin-screen.py` hangs under parallel load**: one try, 120 s timeout; if it hangs, kill that process by its own PID (never every python), screen against `logs/drop-list.csv` by grep, and say so in `notes=`.
 
 ## Never
@@ -39,7 +40,7 @@ Every in-window item you put aside — already held, already seen, a sibling's c
 python -c "b=open(PATH,'rb').read(); print('CRLF' if b.count(b'\r\n') else 'LF')"
 ```
 
-- **Scratch** only under your own slice-named subdirectory of the scratchpad, never a generic filename.
+- **Scratch** only in your own slice-named scratchpad subfolder.
 
 ## Your return — one line
 
