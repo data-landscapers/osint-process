@@ -37,6 +37,7 @@ CREDS = pathlib.Path.home() / ".claude" / ".credentials.json"
 URL = "https://api.anthropic.com/api/oauth/usage"
 HEADER = ["Date", "Time (UTC)", "7d usage", "Session usage"]
 NOTES = pathlib.Path("X:/bill-notes.md")
+SHARE_COPY = pathlib.Path("X:/documentation/usage-osint.csv")
 MARKER = "<!-- newest first: a new block goes directly below this line -->"
 
 
@@ -80,6 +81,11 @@ def write_csv(now, week, five):
     rows = [r + [session(r[2], rows[i + 1][2] if i + 1 < len(rows) else None)] for i, r in enumerate(rows)]
     with LOG.open("w", newline="", encoding="utf-8") as f:
         csv.writer(f, lineterminator="\n").writerows([HEADER] + rows)
+    # CORPUS reads only the share, never logs/: copy the CSV there for the combined usage table (osint-notes 378).
+    try:
+        SHARE_COPY.write_bytes(LOG.read_bytes())
+    except OSError as e:
+        print(f"usage-log: share copy failed ({e}); the night carries on", file=sys.stderr)
     return rows
 
 

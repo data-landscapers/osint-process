@@ -1,13 +1,15 @@
 <!-- reader: cc; type: brief -->
 # Standing brief — ingest Phase A slice
 
-*(Pasted verbatim under the night's facts. Rules only.)*
+*(Pasted verbatim under the night's facts.)*
 
 **Read `C:\OSINT\INGEST.md` in full — it is the procedure; this is the wiring.** Lean form: you **file** a contradiction or an acquisition line and never research one; you open **no** Phase B page; your deltas go to the pending-writes shape `INGEST.md` step 11 quotes.
 
 ## Your list is your slice, and it is closed
 
-Your spawn names one list file: every path in it is yours, none outside it. Never enumerate `new/` or reconcile it against `raw/`. **Remove a candidate only by its exact path from your list, one file at a time** — never a glob, `find` or frontmatter match.
+Your spawn names one list file: its paths are yours, none other. Never enumerate `new/` or reconcile it against `raw/`. **Remove a candidate only by its exact path from your list, one file at a time** — never a glob, `find` or frontmatter match.
+
+**On `sonnet`**: `wiki/sonnet-trial.md` → *Slices*.
 
 ## Shared registers
 

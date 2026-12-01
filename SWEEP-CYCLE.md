@@ -15,7 +15,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ### Model
 
-**Screening runs on Sonnet; everything else on Opus** *(Bill, 2026-09-18)*. Start the session on `--model opus`; **the sweep-stage batches name `sonnet` on the spawn and are the only spawns that name a model.** Every screening batch a night runs takes the same model.
+**Screening runs on Sonnet; everything else on Opus** *(Bill, 2026-09-18)*. Start the session on `--model opus`; **the sweep-stage batches name `sonnet` on the spawn and are the only spawns that name a model.** **Trial** *(2026-11-30)*: Phase A slices name `sonnet` under [`wiki/sonnet-trial.md`](wiki/sonnet-trial.md).
 
 ### Budget and usage
 
@@ -51,6 +51,7 @@ stage-check.py --apply
 assert-containment.py --stage sweep ; git commit ; usage-log.py --stage sweep
 
 INGEST Phase A, once, lean form, both lanes open   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
+sonnet-trial.md Opus check                          trial nights only
 cycle-manifest.py --stamp                           parent-measured sweep_closed/ingest_started   [exa]
 assert-containment.py --stage ingest ; git commit ; usage-log.py --stage ingest
 
@@ -84,7 +85,7 @@ inventory.py                                        # X:\documentation\inventory
 
 ## Step 0 — the Exa canary
 
-**First act after the notes and the queue pull**: `ToolSearch("select:mcp__claude_ai_Exa__web_search_exa")` (or the session's `mcp__exa__…`), then one search: `"data protection Africa"`, `numResults: 1`, `objective: "confirm the search tool returns a result"`. **A failure is retried every two minutes, five attempts in all** *(Bill, 2026-11-16)*, waiting in a bounded foreground loop. **After the fifth, tell Bill at once**: a block in `X:\bill-notes.md` and a `PushNotification`, each carrying the error as returned; `poll-loop.py` then reopens the night once, freshly, after the close. **Then the collecting half does not run and the processing half does** *(Bill, 2026-09-08)*: every `[exa]` line skips. **No fallback tool, no reduced sweep, no rotation move, no `--stamp`.** The fatal line, error verbatim: `**SWEEP-CYCLE** · FATAL: Exa canary <the error> after 5 attempts — sweeps skipped, Bill messaged`.
+**First act after the notes and the queue pull**: `ToolSearch("select:mcp__claude_ai_Exa__web_search_exa")`, then one search: `"data protection Africa"`, `numResults: 1`, `objective: "confirm the search tool returns a result"`. **A failure is retried every two minutes, five attempts in all** *(Bill, 2026-11-16)*. **After the fifth, tell Bill at once**: a block in `X:\bill-notes.md` and a `PushNotification`, each carrying the error as returned; `poll-loop.py` then reopens the night once, freshly, after the close. **Then the collecting half does not run and the processing half does** *(Bill, 2026-09-08)*: every `[exa]` line skips. **No fallback tool, no reduced sweep, no rotation move, no `--stamp`.** The fatal line, error verbatim: `**SWEEP-CYCLE** · FATAL: Exa canary <the error> after 5 attempts — sweeps skipped, Bill messaged`.
 
 ## Draining osint-notes, pulling the queue, absorbing
 
@@ -100,7 +101,7 @@ inventory.py                                        # X:\documentation\inventory
 
 ## Reconcile and acquire
 
-**Lint runs only here.** **Quick lint every night** — `LINT.md`'s nightly bands plus the incremental checks over the records this run admitted; **full lint's batched checks every night** at the close. `RECONCILE`, `ACQUIRE` and `WIKI-SYNC` Phase B each run **only if their queue has items**, inside the lint stage's write-set. `REPORT-LINT` runs elsewhere. **The catch ingest starts after quick lint returns**: its index checks (#27, #39) need `raw/` and the indexes still; reconcile and acquire, writing only `new/` and pages, may run beside it.
+**Lint runs only here.** **Quick lint every night** — `LINT.md`'s nightly bands plus the incremental checks over the records this run admitted; **full lint's batched checks every night** at the close. `RECONCILE`, `ACQUIRE` and `WIKI-SYNC` Phase B each run **only if their queue has items**, inside the lint stage's write-set. `REPORT-LINT` runs elsewhere. **The catch ingest starts after quick lint returns**: its index checks need `raw/` and the indexes still; reconcile and acquire may run beside it.
 
 ## The nightly close
 
@@ -112,7 +113,7 @@ inventory.py                                        # X:\documentation\inventory
 
 ## Mirror
 
-`"C:\Program Files\FreeFileSync\FreeFileSync.exe" SyncSettings.ffs_batch`, a one-way copy of `C:\OSINT` to `O:\` — **CORPUS's read-only copy, not a backup**. Assert with `python scripts/lint-mirror-head.py`, never on stdout, after FreeFileSync exits; a failed mirror is re-run by hand.
+`"C:\Program Files\FreeFileSync\FreeFileSync.exe" SyncSettings.ffs_batch`, a one-way copy of `C:\OSINT` to `O:\` — **CORPUS's read-only copy, not a backup**. Assert with `lint-mirror-head.py` after FreeFileSync exits, never on stdout; re-run a failed mirror by hand.
 
 ## The process mirror
 
@@ -120,7 +121,7 @@ inventory.py                                        # X:\documentation\inventory
 
 ## The cycle log
 
-`logs/sweep-cycle_log.md` is boss: its header defines the columns, `Skip`, the `@` prefix and duration ageing. **Its times, `New-Start` included, are local wall-clock (`date`), as are the collection stamp's; only `logs/log.md` is UTC.** **Selection**: oldest `Start`, blank counting oldest and two blanks tie-breaking on the lower `Day`; a `Skip` row passes to the next-oldest, `Start` untouched, named on the closing line. **No row due**: run the common prefix and the close, and say `no day due`.
+`logs/sweep-cycle_log.md` is boss: its header defines the columns, `Skip`, the `@` prefix and duration ageing. **Its times, `New-Start` included, are local wall-clock (`date`), as are the collection stamp's; only `logs/log.md` is UTC.** **Past midnight a night keeps New-Start's date as its label** (names, `--today` on prune and lint); records' own stamps take the clock. **Selection**: oldest `Start`, blank counting oldest and two blanks tie-breaking on the lower `Day`; a `Skip` row passes to the next-oldest, `Start` untouched, named on the closing line. **No row due**: run the common prefix and the close, and say `no day due`.
 
 **Window**: rotation sweeps look back **60h**, daily and off-list **36h**. `window_start` = the date of `New-Start − 60h`, or of old `Start − 12h` if earlier; `window_end = today`. Daily and off-list keep their own high-water (`SWEEP-DAILY-LIST.md`). `Start` advances only at the close, so a re-run sweeps the same window.
 
@@ -128,4 +129,4 @@ inventory.py                                        # X:\documentation\inventory
 
 ## Concurrency and logging
 
-One cycle at a time; no other session writes the vault. Each process writes its own `logs/log.md` line; the cycle adds one closing line and closes on screen with `STATUS.md`'s count line.
+One cycle at a time; no other session writes the vault. Each process logs its own line; the cycle adds one closing line, then `STATUS.md`'s count line on screen.
