@@ -15,7 +15,7 @@ Called by `WIKI-SYNC.md` → *The pass*, after Phase B, every night, whether or 
 
 ## The rewrite
 
-One sub-agent per page, in its own scratch folder, given the page path and nothing else. For each page:
+One sub-agent per page, given the page path and a scratch folder the parent names for that page alone, and nothing else: agents sharing a scratch path overwrite each other's drafts. For each page:
 
 1. `python scripts/page-length.py <page>` and note the effective words: the `before`.
 2. Read `prose-style.md`, then `prose-exemplars.md` beside it, last, just before writing.

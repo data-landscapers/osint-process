@@ -1082,6 +1082,10 @@ DEACCENT_EXEMPT = {
     "2023-12-15-sen-lfi-2024-loi-2023-18-companion",
     # oneci.ci prints the heading in unaccented caps; the title is faithful (2026-11-08).
     "2025-11-12-civ-l-oneci-et-la-sgci-scellent-un-partenariat-strategique-pour-une-authen",
+    # The held captures' own headings print these titles unaccented (laborpresse.net
+    # refuses a refetch with 406; minfi.gov.cm sets its heading in caps), 2026-12-01.
+    "2024-08-16-bfa-formalites-de-dedouanement-au-burkina-faso-entree-en-vigueur-de-la-dig",
+    "2026-11-30-cmr-safinum-2026-louis-paul-motaze-mobilise-les-acteurs-financiers-autour",
     # OECD CRS and IATI publish these project titles unaccented; the held row is the
     # source and its body carries no accents either (checked 2026-11-26).
     "2015-01-01-crs-963-2015001380-2015-collecte-et-analyse-des-donnees",
