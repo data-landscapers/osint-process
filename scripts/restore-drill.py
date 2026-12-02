@@ -8,14 +8,14 @@ A clone restores every tracked file. What git ignores (the PDFs and other origin
 3. `scripts/lint-deterministic.py` in the restored tree finds exactly what it finds in the live tree, check by check (the live tree carries standing hard findings, so "exits 0" could never pass; a missing original shows as new findings);
 4. the restored `raw/` source-page count equals the live `cycle-manifest.json` count, read the same day.
 
-Both live figures come from a baseline written on the live laptop the same day (`--baseline-out`, to `X:\restore-drill-baseline.json`); the restore checks out the baseline's commit, so the two trees are the same commit. It prints one line, which is R180's line. Re-running resumes: a file already present at the object's size and MD5 is not fetched again.
+Both live figures come from a baseline written on the live laptop the same day (`--baseline-out`, to `C:\corpus-osint-xfer\restore-drill-baseline.json`); the restore checks out the baseline's commit, so the two trees are the same commit. It prints one line, which is R180's line. Re-running resumes: a file already present at the object's size and MD5 is not fetched again.
 
 Needs Python 3.10+, git, `pip install boto3`, and an R2 key scoped read-only to the bucket, in the environment:
     R2_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com  R2_ACCESS_KEY_ID=...  R2_SECRET_ACCESS_KEY=...
 
 Usage:
-    python scripts/restore-drill.py --baseline-out X:\restore-drill-baseline.json      # live laptop, same day; ~10 min
-    python restore-drill.py --target D:\osint-restore --baseline X:\restore-drill-baseline.json   # restore machine
+    python scripts/restore-drill.py --baseline-out C:\corpus-osint-xfer\restore-drill-baseline.json      # live laptop, same day; ~10 min
+    python restore-drill.py --target D:\osint-restore --baseline C:\corpus-osint-xfer\restore-drill-baseline.json   # restore machine
 """
 import argparse
 import concurrent.futures as cf

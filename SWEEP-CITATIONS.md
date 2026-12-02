@@ -1,7 +1,7 @@
 <!-- reader: cc; type: runbook -->
 # SWEEP-CITATIONS.md — the daily citations sweep
 
-Trigger: **"run the citations sweep"**. Finds pages and social-media posts published in the window that cite Data Landscapers — `data-landscapers.com`, `data-landscapers.io` and its `corpus.` subdomain, the `datalandscapers.io` spelling, or the organisation by name — and adds them to Bill's register `X:\citations.csv`, newest first. Runs every night in `SWEEP-CYCLE.md` after the off-list sweep, one Sonnet sub-agent, or standalone.
+Trigger: **"run the citations sweep"**. Finds pages and social-media posts published in the window that cite Data Landscapers — `data-landscapers.com`, `data-landscapers.io` and its `corpus.` subdomain, the `datalandscapers.io` spelling, or the organisation by name — and adds them to Bill's register `C:\corpus-osint-xfer\citations.csv`, newest first. Runs every night in `SWEEP-CYCLE.md` after the off-list sweep, one Sonnet sub-agent, or standalone.
 
 **It is a register, not a source pass.** Nothing goes to `new/`, `raw/` or the wiki; a citing page that is also in scope reaches the wiki only through the ordinary sweeps.
 

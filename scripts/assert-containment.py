@@ -25,7 +25,7 @@ returned recommendation the parent applies. The parent applying one is exactly t
 lands in the shell history, rather than passing unremarked.
 
 **`--patch <dir>` is the same guard, one step earlier.** CORPUS prepares a housekeeping job
-in a scratch clone of the mirror and leaves a `git format-patch` series on `X:\prepared\job-NN\`
+in a scratch clone of the mirror and leaves a `git format-patch` series on `C:\corpus-osint-xfer\prepared\job-NN\`
 for this vault to apply (strategic review 4, ruling R1, 2026-09-17). The rule that makes that
 safe is not a rule CORPUS can enforce on itself — `lint-interface.py` runs on its machine, and
 a guard the receiving side cannot verify is not a guard. So the patch's own file set is read
@@ -37,7 +37,7 @@ instead — **and never a `wiki/` page's prose**, which is where Phase B writes.
 Usage:
   python scripts/assert-containment.py --stage sweep
   python scripts/assert-containment.py --stage close --allow-extra SWEEP-CYCLE.md
-  python scripts/assert-containment.py --patch X:\prepared\job-102-103
+  python scripts/assert-containment.py --patch C:\corpus-osint-xfer\prepared\job-102-103
   python scripts/assert-containment.py --since <the BASE commit>   # after git am
   python scripts/assert-containment.py --list
 

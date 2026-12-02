@@ -2,7 +2,7 @@
 r"""
 cycle-manifest.py — write `cycle-manifest.json`, the one thing CORPUS reads about a run.
 
-**Why it exists.** CORPUS compiles and publishes from `O:\`, the mirror of this vault, and
+**Why it exists.** CORPUS compiles and publishes from `C:\OSINT`, this vault, read in place, and
 it needs facts a copy of the tree does not state: which commit it is holding, when
 collection stopped, and how much arrived. Until now it established them by parsing OSINT's
 `logs/ingested_log.md` and `logs/sweep-cycle_log.md` — prose files written for a human
@@ -21,7 +21,7 @@ the next close exactly as it read the heading before: same three keys, same loca
 format, same place in the schema.
 
 **Where it sits, and why not in `logs/`.** The repository root, so it is on the mirror at
-`O:\cycle-manifest.json` and inside nothing CORPUS may not read. It is git-ignored, like
+`C:\OSINT\cycle-manifest.json` and inside nothing CORPUS may not read. It is git-ignored, like
 `logs/status.md`: it is written **after** the run's final commit, so that `head` names the
 commit the mirror actually carries, which is the assertion worth having and cannot be made
 by a file committed inside that commit. Nothing is lost — every field is derived from a
@@ -60,7 +60,7 @@ a night before R69 did not code its drops.
 
 **The `hygiene` block (2026-09-25, strategic review 5 R83; additive, schema 3 unchanged).** With
 `--hygiene`, what the night's writers left for a cleaner: `housekeeping_registered`, the rise
-in `X:\osint-housekeeping.md`'s `NEXT JOB NUMBER`, and `words_trimmed` (with
+in `C:\corpus-osint-xfer\osint-housekeeping.md`'s `NEXT JOB NUMBER`, and `words_trimmed` (with
 `pages_rewritten`), summed over the `logs/phaseb-trims.csv` rows Phase B's over-line rewrites
 added (R81). Both are measured since the previous manifest, whose `hygiene` block carries the
 two counters, and both should read near zero. Only the sweep cycle passes it, so "since the
@@ -367,7 +367,7 @@ def classify_block(night):
     return bc.night_block(night)
 
 
-HOUSEKEEPING = "X:\\osint-housekeeping.md" if os.name == "nt" else "/x/osint-housekeeping.md"
+HOUSEKEEPING = "C:\\corpus-osint-xfer\\osint-housekeeping.md" if os.name == "nt" else "/c/corpus-osint-xfer/osint-housekeeping.md"
 TRIMS = os.path.join(V.ROOT, "logs", "phaseb-trims.csv")
 
 
@@ -382,7 +382,7 @@ def hygiene_block(prev):
     nxt = None
     try:
         with open(HOUSEKEEPING, encoding="utf-8", errors="replace") as fh:
-            m = re.search(r"^## NEXT JOB NUMBER:\s*(\d+)", fh.read(), re.M)
+            m = re.search(r"^## NEXT JOB NUMBEC:\research\s*(\d+)", fh.read(), re.M)
             nxt = int(m.group(1)) if m else None
     except OSError:
         pass

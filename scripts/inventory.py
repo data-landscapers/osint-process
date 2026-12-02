@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-r"""inventory.py — write `X:\documentation\inventory-osint.csv` and its sortable page, one row an object.
+r"""inventory.py — write `C:\corpus-osint-xfer\documentation\inventory-osint.csv` and its sortable page, one row an object.
 
 The objects are OSINT's processes (root `*.md`), scripts, tests, lookups, logs, records, queues and documents. The columns are CORPUS's (its `inventory-corpus.csv`), so the two inventories read side by side: `object,kind,purpose,purpose_from,read_by,written_by`.
 
 *purpose* is the object's own first heading or docstring line, or a CSV's header when it has neither. *read_by* and *written_by* come from a search of the processes, specs and scripts for the object's name: a mentioning file whose mentioning lines carry a write cue is a writer, otherwise a reader. It is a heuristic and says so; it is regenerated every cycle and never edited.
 
-Usage: python scripts/inventory.py [--out-dir X:/documentation] [--check]
+Usage: python scripts/inventory.py [--out-dir C:/corpus-osint-xfer/documentation] [--check]
 """
 import argparse
 import csv
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHARE = Path("X:/")
+SHARE = Path("C:/corpus-osint-xfer/")
 TEXT_EXT = {".md", ".py", ".bat", ".json", ".csv", ".txt", ".jsonl"}
 # OSINT's own queues (CLAUDE.md -> Working the base, Reporting). The X: ones are OSINT's to drain.
 QUEUES = ["reviews/acquisitions.md", "reviews/contradictions/", "reviews/rule-candidates.md", "reviews/post-run-notes.md", "new/", "new-budget/"]
@@ -77,7 +77,7 @@ def rel(p):
     try:
         return p.relative_to(ROOT).as_posix() + ("/" if p.is_dir() else "")
     except ValueError:
-        return "X:/" + p.relative_to(SHARE).as_posix()
+        return "C:/corpus-osint-xfer/" + p.relative_to(SHARE).as_posix()
 
 
 def objects():
@@ -112,7 +112,7 @@ def corpus_files():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", default="X:/documentation")
+    ap.add_argument("--out-dir", default="C:/corpus-osint-xfer/documentation")
     ap.add_argument("--check", action="store_true", help="print the count and write nothing")
     a = ap.parse_args()
     objs = objects()
@@ -121,7 +121,7 @@ def main():
     rows = []
     for p, kind in objs:
         r = rel(p)
-        bare = r[3:] if r.startswith("X:/") else r
+        bare = r[len("C:/corpus-osint-xfer/"):] if r.startswith("C:/corpus-osint-xfer/") else r
         # An ambiguous basename (log.md, status.md, README.md) must be named by its path.
         needle = p.name if names.count(p.name) == 1 and p.name.lower() not in {"readme.md", "index.md"} else bare.rstrip("/")
         pat = re.compile(r"(?<![\w.-])" + re.escape(needle.rstrip("/")) + r"(?![\w-])")

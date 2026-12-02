@@ -73,7 +73,7 @@ NOTE_OPEN_CAP = 10          # at the cap CC rules for itself and logs it
 # words against the same stated 60. `**NN** [BAND] (date)` is the shape `status.py` counts by;
 # a note's block is measured whole, annotations included, because a dated comment prepended to
 # a note is part of what the reader has to get through to reach the ask.
-XCHG = "X:" + os.sep if os.name == "nt" else "/x/"
+XCHG = r"C:\corpus-osint-xfer" + os.sep if os.name == "nt" else "/c/corpus-osint-xfer/"
 XCHG_NOTES = ("osint-notes.md", "corpus-notes.md")
 XCHG_INBOX, XCHG_OUTBOX = XCHG_NOTES
 # The `Affects:` line, from 2026-08-28 (strategic review task 16). The three things a check
@@ -93,7 +93,7 @@ XCHG_AFFECTS_NAMES = re.compile(
     r"byline|publication|output|manifest|chart|table|feed|compile|hub)\b", re.IGNORECASE)
 XCHG_NOTE_RE = V.XCHG_NOTE_RE        # one parser, shared with status.py
 
-# The share's conventions live once, in `X:\README.md`, and every other file there carries a
+# The share's conventions live once, in `C:\corpus-osint-xfer\README.md`, and every other file there carries a
 # pointer and its own content. Two things follow, and #24 asserts both. A **preamble cap**: the
 # text above a file's own substance is held to 250 words, measured to a boundary named per file
 # because "the header" is not the same shape twice — a register's is what sits above the bar, a
@@ -651,7 +651,7 @@ def check_note_caps(d):
                   f"cap is {NOTE_WORD_CAP} — truncate to the claim and the question; "
                   "the detail belongs in logs/log.md")
         if n["band"] and n["band"] != "[CRITICAL]":
-            dest = {"[FETCH]": "X:\\fetch-list.md",
+            dest = {"[FETCH]": "C:\\corpus-osint-xfer\\fetch-list.md",
                     "[FYI]": "logs/log.md as one line"}.get(
                         n["band"], "act on it now and log the decision")
             d.add("24", f"reviews/post-run-notes.md:{n['line']}",
@@ -731,7 +731,7 @@ def check_xchg_note_caps(d):
 def check_xchg_affects(d):
     r"""#24's fourth part - every open note names the output it bears on.
 
-    `X:\README.md` -> *Conventions* is where the rule lives; this only counts it, and it
+    `C:\corpus-osint-xfer\README.md` -> *Conventions* is where the rule lives; this only counts it, and it
     counts the three things a check honestly can: **the line is there**, it does not say
     *nothing*, and it names something a reader can go to - a path or an artefact in code
     font, work already commissioned cited by number, or a published thing named in words

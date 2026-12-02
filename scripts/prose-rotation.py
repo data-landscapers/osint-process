@@ -2,7 +2,7 @@
 r"""
 prose-rotation.py — pick tonight's intersection pages for the prose rotation, and record each one done.
 
-**Why it exists** *(strategic review 8 R191, 2026-11-26)*. Phase B writes to `X:\documentation\prose-style.md` (R149), but only on the pages a night's sources land on. 8,300 of 11,810 wiki blocks still failed the sheet on 2026-11-26, and nothing else rewrote them. The rotation takes ten intersection pages a night through a whole-page rewrite to the sheet and under the line: the 333 over-line pages clear in about five weeks, all 2,064 intersections in about seven months. The driver is `wiki/prose-rotation.md`.
+**Why it exists** *(strategic review 8 R191, 2026-11-26)*. Phase B writes to `C:\corpus-osint-xfer\documentation\prose-style.md` (R149), but only on the pages a night's sources land on. 8,300 of 11,810 wiki blocks still failed the sheet on 2026-11-26, and nothing else rewrote them. The rotation takes ten intersection pages a night through a whole-page rewrite to the sheet and under the line: the 333 over-line pages clear in about five weeks, all 2,064 intersections in about seven months. The driver is `wiki/prose-rotation.md`.
 
 **The order.** Over-line pages first, the least over first, since cutting a 13,000-word page to its line in one sitting is the riskiest rewrite and is better met last; then the rest, never-rotated before oldest-rotated. A page rotated in the last `RECENT_DAYS` goes to the back whatever its length, so one that stays over after a rewrite cannot take the slot every night. The measure is lint #8's own, through `page-length.py`, so the picker and the lint agree about which pages are over.
 

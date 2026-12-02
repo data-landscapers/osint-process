@@ -18,7 +18,7 @@ counted and listed apart, and takes whatever lane the companion takes.
 
 This script assigns a lane; it does not decide whether the run may use it. Two triggers
 open the backfill lane — `update wiki backfill`, and the sweep cycle's ingest, for the
-batches `pull-new-queue.py` brings in from `X:\new-queue\` and `X:\prepared\maturity-study-*\` — and under any other trigger
+batches `pull-new-queue.py` brings in from `C:\corpus-osint-xfer\new-queue\` and `C:\corpus-osint-xfer\prepared\maturity-study-*\` — and under any other trigger
 every item takes the news lane whatever it carries.
 
 Usage:
@@ -38,7 +38,7 @@ import sys
 # `budget-poll-`: CORPUS's `budget-watch.py poll` stages budget documents already screened
 # against the held URL and md5 indexes (strategic review 5 R103, R105).
 # `maturity-study-`: CORPUS selects each study's documents against what `raw/` holds and hands them
-# over on `X:\prepared\maturity-study-{id}\` (osint-notes 215).
+# over on `C:\corpus-osint-xfer\prepared\maturity-study-{id}\` (osint-notes 215).
 BACKFILL_PREFIXES = ("status-acquire-", "progress-filler-", "dataset-", "budget-poll-", "maturity-study-")
 
 

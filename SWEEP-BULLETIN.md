@@ -27,11 +27,10 @@ git commit — ingest + compile
 
 stamp sweep_closed / ingest_started — measured, parent-written               # § The collection window
 
-write cycle-manifest.json — cycle-manifest.py, after the final commit          # § Mirror
-mirror the tree to O:\ — FreeFileSync.exe SyncSettings.ffs_batch            # § Mirror
+write cycle-manifest.json — cycle-manifest.py, after the final commit          # § Manifest
 ```
 
-No lint, no reconcile, no acquire, no Phase B. The bulletin needs today's sources in `raw/` and the mirror carrying them; everything deliberative stays on `WIKI-SYNC.md`'s cadence.
+No lint, no reconcile, no acquire, no Phase B. The bulletin needs today's sources in `raw/`; everything deliberative stays on `WIKI-SYNC.md`'s cadence.
 
 ## Step 0 — the Exa canary
 
@@ -91,13 +90,9 @@ This is an ordinary Phase A slice: `INGEST.md` slices by explicit file list, and
 
 Two, at the same boundaries the cycle uses, so a run that dies mid-ingest is distinguishable from a finished one. Each is preceded by its write-set assertion — `python scripts/assert-containment.py --stage sweep`, then `--stage ingest` — exit 1 meaning do not commit as it stands.
 
-## Mirror
+## Manifest
 
-**First, the manifest**: `python scripts/cycle-manifest.py --pass "bulletin sweep" --count staged=N --count admitted=N --count dropped=N`, after the final commit and before the mirror, exactly as `SWEEP-CYCLE.md` § *The cycle manifest* specifies. This run mirrors, so it owes CORPUS an account of what it mirrored; the counts are this run's own measurements, passed in.
-
-**The last act, after the final commit**, so everything the run produced is durable in git before it starts: `"C:\Program Files\FreeFileSync\FreeFileSync.exe" SyncSettings.ffs_batch`, exactly as `SWEEP-CYCLE.md` § *Mirror* specifies.
-
-**Verify that it landed, and never rely on stdout to tell you.** `O:\` is CORPUS's read-only copy of this vault and this step is the only thing that supplies it. Invoked from this run the mirror **detaches, returns no output and sets no exit code** while completing normally in the background. **Assert on `git -C O:\ rev-parse HEAD` matching local** — that tests the thing CORPUS reads — and read the **HTML run log** under `%APPDATA%\FreeFileSync\Logs\`, newest file, whose header carries `Completed successfully`, the element count and the elapsed time. **The mirror is asynchronous — wait for the `FreeFileSync` processes to exit before asserting anything**, or the HEAD check reads a half-copied tree.
+**The last act, after the final commit**: `python scripts/cycle-manifest.py --pass "bulletin sweep" --count staged=N --count admitted=N --count dropped=N`, exactly as `SWEEP-CYCLE.md` § *The cycle manifest* specifies, then push. CORPUS reads `C:\OSINT` in place, so the manifest is its account of the run; the counts are this run's own measurements, passed in. There is no mirror (retired 2026-12-02).
 
 **It runs even on a nil morning** — the manifest, drop log and log line changed.
 
@@ -109,7 +104,7 @@ Two, at the same boundaries the cycle uses, so a run that dies mid-ingest is dis
 
 One line to `logs/log.md`, written through `scripts/log-append.py`:
 
-`YYYY-MM-DD HH:MM · bulletin sweep · staged N · admitted N · dropped N · mirror ok|FAILED · revert: <commit>`
+`YYYY-MM-DD HH:MM · bulletin sweep · staged N · admitted N · dropped N · revert: <commit>`
 
 A judgement call the run made goes in the commit body, never a second log line (`STATUS.md` → *The `log.md` entry*). Anything irreversible or already public → `reviews/post-run-notes.md`, numbered, ≤60 words.
 
@@ -119,4 +114,4 @@ Then the close report — the one line of `STATUS.md` and nothing else:
 contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN
 ```
 
-plus one bulletin line: `bulletin: staged N · admitted N · list N / off-list N · mirror <syncResult>`.
+plus one bulletin line: `bulletin: staged N · admitted N · list N / off-list N`.

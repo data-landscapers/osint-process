@@ -6,7 +6,7 @@ usage-log.py — read the weekly and 5-hour plan limits used, and record the rea
 
 **Where the numbers come from.** The same endpoint Claude Code's `/usage` reads, `api.anthropic.com/api/oauth/usage`, authorised by the login in `~/.claude/.credentials.json`; the fields are `seven_day.utilization` and `five_hour.utilization`. The endpoint is undocumented, so a failure never blocks the cycle: the reading is written as `n/a` (CSV) or `null` (buffer) and the script exits 0.
 
-**A silent n/a is an unarmed gate** *(strategic review 8 R197, 2026-11-26)*: from 31 October to 22 November every reading was n/a and nothing said so. When a CSV row is the second n/a in a row, the script writes a fatal line through `log-append.py` and one block to `X:\bill-notes.md`, then carries on. It fires once per outage, on the second n/a, never on the rows after; `logs/log.md` alone would not do, since it is truncated at every close.
+**A silent n/a is an unarmed gate** *(strategic review 8 R197, 2026-11-26)*: from 31 October to 22 November every reading was n/a and nothing said so. When a CSV row is the second n/a in a row, the script writes a fatal line through `log-append.py` and one block to `C:\corpus-osint-xfer\bill-notes.md`, then carries on. It fires once per outage, on the second n/a, never on the rows after; `logs/log.md` alone would not do, since it is truncated at every close.
 
 Usage:
   python scripts/usage-log.py                               a CSV row only (the original call)
@@ -36,8 +36,8 @@ STAGES = REPO / "logs" / "usage-stages.jsonl"
 CREDS = pathlib.Path.home() / ".claude" / ".credentials.json"
 URL = "https://api.anthropic.com/api/oauth/usage"
 HEADER = ["Date", "Time (UTC)", "7d usage", "Session usage"]
-NOTES = pathlib.Path("X:/bill-notes.md")
-SHARE_COPY = pathlib.Path("X:/documentation/usage-osint.csv")
+NOTES = pathlib.Path("C:/corpus-osint-xfer/bill-notes.md")
+SHARE_COPY = pathlib.Path("C:/corpus-osint-xfer/documentation/usage-osint.csv")
 MARKER = "<!-- newest first: a new block goes directly below this line -->"
 
 
@@ -96,7 +96,7 @@ def outage_began(rows):
 
 
 def raise_alarm(now):
-    """R197: a fatal log line and one block in `X:\\bill-notes.md`. Either failing is reported on stderr and never fails the night."""
+    """R197: a fatal log line and one block in `C:\\corpus-osint-xfer\\bill-notes.md`. Either failing is reported on stderr and never fails the night."""
     what = "FATAL: two n/a usage readings in a row; R140's stand-down gate is unarmed, Bill messaged"
     try:
         subprocess.run([sys.executable, str(REPO / "scripts" / "log-append.py"), "sweep cycle", what, "none (nothing changed)"], check=True)

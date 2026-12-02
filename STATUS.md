@@ -12,11 +12,11 @@ Trigger: **"wiki status"** / **"display status"**. **Single source of truth** fo
 - **awaiting ingest** — **every item in `new/`, whatever its extension**, bar dotfiles and `README`: `ls -A new/ | grep -v '^\.' | grep -vi readme | wc -l`
 - **contradictions** — files in `reviews/contradictions/open/`, **excluding the folder's `README.md`**: `ls reviews/contradictions/open/*.md 2>/dev/null | grep -vi readme | wc -l`
 - **acquisitions** — **every list line under the one `## Open items` heading** of `reviews/acquisitions.md`, never by marker or URL: `awk '/^## Open items/{f=1;next} /^## /{f=0} f' reviews/acquisitions.md | grep -cE '^\s*[-*] '`
-- **housekeeping** — unstruck numbered jobs in `X:\osint-housekeeping.md` (a struck job carries an `x` prefix): `grep -cE '^[0-9]+\. ' /x/osint-housekeeping.md`
+- **housekeeping** — unstruck numbered jobs in `C:\corpus-osint-xfer\osint-housekeeping.md` (a struck job carries an `x` prefix): `grep -cE '^[0-9]+\. ' /c/corpus-osint-xfer/osint-housekeeping.md`
 - **rule-candidates** — open lines in `reviews/rule-candidates.md`, the queue `RULES.md` drains: `grep -cE '^- ' reviews/rule-candidates.md`. The pass is every night's last stage (`SWEEP-CYCLE.md`), so this is the **open** queue: cases under three occurrences and 21 days old. **A climbing number is a recurring case.**
-- **osint-notes** — open notes in `X:\osint-notes.md`, the CORPUS→OSINT and RESEARCH→OSINT queue. Resolved notes move to the `-resolved` file, so every entry counts. **Both entry shapes count**, the bold lead `**N** (date) —` and the `### N. [TAG]` heading: `grep -cE '^(\*\*[0-9]+\*\*[ (]|#{2,3} [0-9]+[. ])' /x/osint-notes.md`
-- **corpus-notes** — open notes in `X:\corpus-notes.md`, the OSINT→CORPUS queue; the **same** pattern: `grep -cE '^(\*\*[0-9]+\*\*[ (]|#{2,3} [0-9]+[. ])' /x/corpus-notes.md`
-- **fetch** — unstruck lines in `X:\fetch-list.md`, documents **only Bill's browser** can get; same `x` convention: `grep -cE '^[0-9]+[a-z]?\. ' /x/fetch-list.md`
+- **osint-notes** — open notes in `C:\corpus-osint-xfer\osint-notes.md`, the CORPUS→OSINT and RESEARCH→OSINT queue. Resolved notes move to the `-resolved` file, so every entry counts. **Both entry shapes count**, the bold lead `**N** (date) —` and the `### N. [TAG]` heading: `grep -cE '^(\*\*[0-9]+\*\*[ (]|#{2,3} [0-9]+[. ])' /c/corpus-osint-xfer/osint-notes.md`
+- **corpus-notes** — open notes in `C:\corpus-osint-xfer\corpus-notes.md`, the OSINT→CORPUS queue; the **same** pattern: `grep -cE '^(\*\*[0-9]+\*\*[ (]|#{2,3} [0-9]+[. ])' /c/corpus-osint-xfer/corpus-notes.md`
+- **fetch** — unstruck lines in `C:\corpus-osint-xfer\fetch-list.md`, documents **only Bill's browser** can get; same `x` convention: `grep -cE '^[0-9]+[a-z]?\. ' /c/corpus-osint-xfer/fetch-list.md`
 - **commits** — dirty paths **after CC has committed its own work**: `git status --porcelain | wc -l`. **A job commits what it changed as its last act**, naming what and why. **A file mixing CC's edits with another session's is committed, and the message says so.** Never commit another session's substantive output to tidy the number.
 
 Commands are indicative; check the files if one looks wrong.
@@ -96,7 +96,7 @@ On screen, the standing tally line above, and nothing after it.
 
 ## Say when CC's own context is the limit
 
-**When CC's remaining context, not the work, is stopping a run, say so, recommend a fresh session and leave a clean restart point.** Do not silently shorten the run, and **do not split the work into more registered jobs**; only work genuinely too big for a session is split, per `X:\osint-housekeeping.md` → *How a job is worked*.
+**When CC's remaining context, not the work, is stopping a run, say so, recommend a fresh session and leave a clean restart point.** Do not silently shorten the run, and **do not split the work into more registered jobs**; only work genuinely too big for a session is split, per `C:\corpus-osint-xfer\osint-housekeeping.md` → *How a job is worked*.
 
 **A clean restart point**: everything committed, the register consolidated, the method worked out written onto the job.
 

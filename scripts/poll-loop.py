@@ -194,7 +194,7 @@ def relaunch_due(now: dt.datetime, log: str = LOG, manifest: str = MANIFEST) -> 
     failed = canary_failed_since(opened, log)
     if failed is None or now - failed < RELAUNCH_AFTER:
         return ""
-    # The manifest precedes the tail's push, mirror and export by a few minutes, so the
+    # The manifest precedes the tail's push and export by a few minutes, so the
     # relaunch also waits TAIL_GRACE after it: never two sessions writing the vault at once.
     written = manifest_written(manifest)
     if written is None or written <= failed or now - written < TAIL_GRACE:
@@ -203,10 +203,14 @@ def relaunch_due(now: dt.datetime, log: str = LOG, manifest: str = MANIFEST) -> 
 
 
 def open_claude(title: str, prompt: str) -> None:
-    """A new tab in the main Terminal window, running an interactive session on `prompt`."""
+    """A new tab in the main Terminal window, running an interactive session on `prompt`.
+
+    Since 2026-12-02 it runs on CORPUS's laptop and Claude account, with no `.claude/` folder in
+    the vault: what that folder held is here. The cycle is unattended, so it may never ask; it
+    skips permission prompts, as the folder's `bypassPermissions` did."""
     subprocess.Popen(["wt.exe", "-w", "main", "new-tab", "--title", title, "-d", ROOT,
                       "pwsh", "-NoExit", "-Command",
-                      f"claude -n {title.lower()} --model opus --dangerously-skip-permissions '{prompt}'"])
+                      f"claude -n {title.lower()} --disallowed-tools AskUserQuestion --model opus --dangerously-skip-permissions '{prompt}'"])
 
 
 def check() -> str:

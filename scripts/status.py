@@ -8,7 +8,7 @@ Definitions live in STATUS.md; this is only their mechanisation.
 import json, os, re, subprocess, sys, datetime, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-X = "X:\\" if os.name == "nt" else "/x/"
+X = "C:\\corpus-osint-xfer\\" if os.name == "nt" else "/c/corpus-osint-xfer/"
 
 def sh(cmd):
     try:

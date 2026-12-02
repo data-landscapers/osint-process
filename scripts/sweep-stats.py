@@ -4,7 +4,7 @@ sweep-stats.py — append one night's per-sweep statistics to `logs/sweep-stats.
 
 One row per sweep process the night ran: `SWEEP-DAILY` (the list and off-list sweeps
 together) plus each unprefixed job in the night's rotation row, so a Day 1 night writes
-five rows and a Day 2 night four. Template: `X:\\documentation\\sweep-stats.csv`, with
+five rows and a Day 2 night four. Template: `C:\\corpus-osint-xfer\\documentation\\sweep-stats.csv`, with
 `dropped-other` and `needs-clip` added so a row reconciles.
 
 Every figure is read from a data file, never from a tally's prose:

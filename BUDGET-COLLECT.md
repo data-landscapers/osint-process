@@ -38,7 +38,7 @@ The caller merges each country's `manifest-rows.csv` into `new-budget/manifest.c
 
 - rebuilds `lookups/artefact-md5-index.csv` (`python scripts/artefact-md5-index.py --rebuild`);
 - commits, pushes and mirrors, because CORPUS reads only the mirror;
-- writes one `[ACT]` note to `X:\corpus-notes.md` per group, with `Affects: budgets/{ISO3}/`, listing the companion slugs per country-year and every year where nothing is published.
+- writes one `[ACT]` note to `C:\corpus-osint-xfer\corpus-notes.md` per group, with `Affects: budgets/{ISO3}/`, listing the companion slugs per country-year and every year where nothing is published.
 
 It logs one line to `logs/log.md` and ends on the standing status line.
 

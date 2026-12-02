@@ -6,7 +6,7 @@ input, output, cache reads and 5-minute / 1-hour cache writes apart, counts Exa 
 pairs tokens with the weekly-usage readings in logs/usage-log.csv.
 """
 import json, os, sys, glob, csv, collections, datetime as dt
-ROOT = r"C:\Users\bill-\.claude\projects\C--OSINT"
+ROOT = os.path.expanduser(r"~\.claude\projects\C--OSINT")
 START = dt.datetime.fromisoformat((sys.argv[1] if len(sys.argv) > 1 else "2026-11-23") + "T00:00:00+00:00")
 END = START + dt.timedelta(days=7)
 # API list rates $/MTok (input, output, cache read), as of 2026-11-30; cache writes are 1.25x (5 min) / 2x (1 h) input
