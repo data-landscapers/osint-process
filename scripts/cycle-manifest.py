@@ -281,7 +281,7 @@ def sweep_of(batch):
     key = re.sub(r"-[A-Z]{3}(-\d{4})?$", "", key)            # per-country, per-FY batches
     if key.startswith("domestic-finance"):
         key = "domestic"
-    return key or None, dates[-1]
+    return key or "unlabelled", dates[-1]                       # a bare-date batch names no sweep
 
 
 def drops_block(night):

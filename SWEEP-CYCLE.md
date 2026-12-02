@@ -15,7 +15,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ### Model
 
-**Screening runs on Sonnet; everything else on Opus** *(Bill, 2026-09-18)*. Start the session on `--model opus`; **the sweep-stage batches name `sonnet` on the spawn and are the only spawns that name a model.** **Trial** *(2026-11-30)*: Phase A slices name `sonnet` under [`wiki/sonnet-trial.md`](wiki/sonnet-trial.md).
+**Screening runs on Sonnet; everything else on Opus** *(Bill, 2026-09-18)*. Start the session on `--model opus`; **the sweep-stage batches name `sonnet` on the spawn and are the only spawns that name a model.**
 
 ### Budget and usage
 
@@ -51,7 +51,6 @@ stage-check.py --apply
 assert-containment.py --stage sweep ; git commit ; usage-log.py --stage sweep
 
 INGEST Phase A, once, lean form, both lanes open   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
-sonnet-trial.md Opus check                          trial nights only
 cycle-manifest.py --stamp                           parent-measured sweep_closed/ingest_started   [exa]
 assert-containment.py --stage ingest ; git commit ; usage-log.py --stage ingest
 

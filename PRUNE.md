@@ -25,7 +25,6 @@ Everything in the vault that ages out, and who does it. **A rule lives in exactl
 | `sweep/daily/seen.csv` | rows older than **60 days**, at the end of each run | `SWEEP-DAILY-LIST.md` |
 | `sweep/**/` per-run records — manifest, drop-log, drops, tally, notes, row-health, batch, rows, monitor, qa, topic-decisions, region-unmapped, dated in the name | deleted **15 days** after the date in the name — never a folder's newest manifest or drop-log | **this pass**, nightly at the close |
 | `sweep/ingest-lists-*/`, `sweep/ingest/lists-*/`, `sweep/acquire-lists-*/`, `sweep/reconcile-lists-*/`, `sweep/phaseb-lists-*/`, `sweep/_lists-*/`, `sweep/_*-YYYY-MM-DD*` (briefs, lint scope) | deleted **3 days** after the date in the name | **this pass**, nightly at the close |
-| `sweep/ingest/sonnet-trial/` | never aged — deleted whole at the trial's close | `wiki/sonnet-trial.md` |
 | `sweep/donor/iati/work-order-*.json` | deleted when its records are built — a queue, never aged | `SWEEP-IATI.md` |
 | `logs/log.md` | the newest **~400 lines**, at every cycle close (`scripts/rotate-log.py`) | `SWEEP-CYCLE.md` |
 | `logs/machine-record-audit.csv` | **never pruned** — one row a night, and a row means nothing except against the row before it | `LINT.md` #21 |

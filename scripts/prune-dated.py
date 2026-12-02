@@ -41,7 +41,7 @@ HANDOFF_FILE = re.compile(r'^_[a-z-]+-(\d{4}-\d{2}-\d{2})')
 LIVE_NAMES = {"seen.csv", "state.json", "history.md", "README.md", ".gitkeep", "row-health.csv",
               "build-last-poll-ids.py", "iati-guidance.md", "last-poll-ids.txt"}
 LIVE_DIRS = {os.path.join("sweep", "domains"), os.path.join("sweep", "archive")}
-OWNED_ELSEWHERE = (os.path.join("sweep", "ingest", "sonnet-trial"),)  # wiki/sonnet-trial.md deletes it whole
+OWNED_ELSEWHERE = ()
 
 
 def date_of(s):
