@@ -30,7 +30,7 @@ Your spawn names one list file: its paths are yours, none other. Never enumerate
 
 ## Never
 
-- Write `logs/log.md` or `reviews/rule-candidates.md` — put it in your return.
+- Write `C:\CORPUS\manage\osint-log.md` or `reviews/rule-candidates.md` — put it in your return.
 - Edit a root process file, `CLAUDE.md` or any `wiki/` spec.
 - Run a git command that writes (plain `mv`/`rm`, never `git mv`/`git rm`), or any tree-wide one.
 - Spawn a sub-agent, or wait on a prompt: take the conservative option.

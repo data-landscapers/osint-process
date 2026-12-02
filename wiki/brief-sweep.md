@@ -25,7 +25,7 @@ Every in-window item you put aside — already held, already seen, a sibling's c
 
 ## Never
 
-- Write `logs/log.md` or `reviews/rule-candidates.md` — flag it in `notes=`; the parent writes them.
+- Write `C:\CORPUS\manage\osint-log.md` or `reviews/rule-candidates.md` — flag it in `notes=`; the parent writes them.
 - Edit a root process file, `CLAUDE.md` or any `wiki/` spec; a rule change is a recommendation in your return.
 - Spawn a sub-agent, or run a git command that writes or any tree-wide one (`stash`, `reset`, `checkout`, `clean`).
 - Return with a background command still running.

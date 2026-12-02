@@ -23,7 +23,7 @@ then, under 70 % at open:                the rotation   — wiki/prose-rotation.
 
 ## Phase B — write (per page)
 
-**Every write is written to `C:\corpus-osint-xfer\documentation\prose-style.md`** *(R147, R149)*: read it and `prose-exemplars.md` beside it last, just before the first write, in every slice. Its numbers, words, voice and no-history rule bind every page; its first-sentence test binds status reports only.
+**Every write is written to `C:\CORPUS\documentation\prose-style.md`** *(R147, R149)*: read it and `prose-exemplars.md` beside it last, just before the first write, in every slice. Its numbers, words, voice and no-history rule bind every page; its first-sentence test binds status reports only.
 
 Drain `logs/ingest-pending-writes.md` **grouped by target page**, opening each once; delete the file when empty. **Every write is idempotent**: `grep -F "[[<source-slug>]]"` **the row's own target page, in its body** — present there means a previous attempt wrote it, which is what makes this re-runnable. **Both halves are load-bearing**: a whole-wiki grep skips a row whose source another page cites, and a frontmatter `sources:` entry is not a citation. **The page's `sources:` line is extended only with `python scripts/sources-add.py <page> <slug>…`**, never by parsing and rewriting the frontmatter, which splits old comma-bearing entries. **A page keeps its HEAD line endings, both ways**, tested by counting `b'\r\n'` in its bytes: `sed -i` and the Edit tool flatten CRLF; a hard-coded `\r\n` adds it.
 

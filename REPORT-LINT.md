@@ -73,4 +73,4 @@ Unlike the finance checks, F runs over **every** hub, not only the ones with a f
 
 ## Logging
 
-One line in `logs/log.md`: the letters that ran and the failure count per letter. Check D's genuine misses are surfaced as an `[ACT]` line. Nothing else reaches Bill — a failure with a known repair is repaired by the calling pass, not reported.
+One line in `C:\CORPUS\manage\osint-log.md`: the letters that ran and the failure count per letter. Check D's genuine misses are surfaced as an `[ACT]` line. Nothing else reaches Bill — a failure with a known repair is repaired by the calling pass, not reported.

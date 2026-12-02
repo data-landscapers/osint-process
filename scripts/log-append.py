@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-log-append.py — standing. The only sanctioned writer of `logs/log.md`.
+log-append.py — standing. The only sanctioned writer of `manage/osint-log.md`.
 
-`logs/log.md` is newest-at-top and stamped in **UTC**, while the machine clock is UTC+1.
+`manage/osint-log.md` is newest-at-top and stamped in **UTC**, while the machine clock is UTC+1.
 Both facts were prose, and both broke on 2026-08-20: seven sub-agents were handed a local
 clock and twelve of their lines landed an hour ahead on tomorrow's date, while the sweeps
 appended at the *foot* of the file, where `rotate-log.py` — which truncates from the bottom —
@@ -74,7 +74,7 @@ for _s in (sys.stdout, sys.stderr):          # a refusal is read on stderr, arro
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-LOG = os.path.join(V.ROOT, "logs", "log.md")
+LOG = r"C:\CORPUS\manage\osint-log.md"
 
 # STATUS.md -> *The `log.md` entry*. Counted over the assembled line, stamp and revert
 # hint included, because that is what a reader reads. The form's own worked example is
@@ -198,7 +198,7 @@ def check(tolerance_hours=MISPLACED_HOURS):
               f"rotate-log.py ages these out. Reported, not gated.")
 
     if not future and not misplaced:
-        print(f"logs/log.md: {len(entries)} entries, newest first within {tolerance_hours}h, "
+        print(f"manage/osint-log.md: {len(entries)} entries, newest first within {tolerance_hours}h, "
               f"no stamp ahead of {now:%Y-%m-%d %H:%M}Z — clean.")
         return 0
 
@@ -208,7 +208,7 @@ def check(tolerance_hours=MISPLACED_HOURS):
     for n, s, prev, gap in misplaced:
         print(f"  line {n}: {s} sits below {prev}, {gap:,.0f}h out of place — the file is "
               f"newest-at-top and rotate-log.py truncates from the bottom")
-    print(f"logs/log.md: {len(future)} future-stamped, {len(misplaced)} misplaced by more "
+    print(f"manage/osint-log.md: {len(future)} future-stamped, {len(misplaced)} misplaced by more "
           f"than {tolerance_hours}h, of {len(entries)} entries.")
     return 1
 
@@ -229,7 +229,7 @@ def main():
     a = ap.parse_args()
 
     if not os.path.exists(LOG):
-        print("logs/log.md: not present — nothing to append to.", file=sys.stderr)
+        print("manage/osint-log.md: not present — nothing to append to.", file=sys.stderr)
         return 1
 
     if a.check:
@@ -245,6 +245,8 @@ def main():
         return 1
 
     insert_at_top(line)
+    if LOG.startswith(r"C:\CORPUS"):
+        V.commit_manage(LOG, f"OSINT log: {a.pass_name}")
     print(line)
     return 0
 

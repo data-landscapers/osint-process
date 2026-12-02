@@ -34,7 +34,7 @@ No lint, no reconcile, no acquire, no Phase B. The bulletin needs today's source
 
 ## Step 0 — the Exa canary
 
-**`SWEEP-CYCLE.md` § Step 0, unchanged and not optional.** One `web_search_exa`, `"data protection Africa"`, `numResults: 1`, before anything is selected or written. On an error, an exception, an empty result set or an absent connector: write one line to `logs/log.md` — `bulletin sweep: Exa canary failed — <the error> — not run` — and **stop**. No fallback tool, no reduced run, no legs run anyway: on a today-only window a dead instrument and a quiet morning look the same.
+**`SWEEP-CYCLE.md` § Step 0, unchanged and not optional.** One `web_search_exa`, `"data protection Africa"`, `numResults: 1`, before anything is selected or written. On an error, an exception, an empty result set or an absent connector: write one line to `C:\CORPUS\manage\osint-log.md` — `bulletin sweep: Exa canary failed — <the error> — not run` — and **stop**. No fallback tool, no reduced run, no legs run anyway: on a today-only window a dead instrument and a quiet morning look the same.
 
 ## The window — today, and only today
 
@@ -102,7 +102,7 @@ Two, at the same boundaries the cycle uses, so a run that dies mid-ingest is dis
 
 ## Finishing
 
-One line to `logs/log.md`, written through `scripts/log-append.py`:
+One line to `C:\CORPUS\manage\osint-log.md`, written through `scripts/log-append.py`:
 
 `YYYY-MM-DD HH:MM · bulletin sweep · staged N · admitted N · dropped N · revert: <commit>`
 

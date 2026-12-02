@@ -55,7 +55,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CYCLE_LOG = os.path.join(ROOT, "logs", "sweep-cycle_log.md")
 WINDOWS = os.path.join(ROOT, "lookups", "poll-window.csv")
-LOG = os.path.join(ROOT, "logs", "log.md")
+LOG = r"C:\CORPUS\manage\osint-log.md"
 MANIFEST = os.path.join(ROOT, "cycle-manifest.json")
 CLAIM = os.path.join(tempfile.gettempdir(), "osint-poll-claim.txt")
 PROMPT = "run the sweep cycle"
@@ -155,13 +155,13 @@ def claim_field(name: str) -> dt.datetime | None:
 
 
 def utc_to_local(stamp: str) -> dt.datetime:
-    """A `YYYY-MM-DD HH:MM` UTC stamp (`logs/log.md`, the manifest) as naive local time."""
+    """A `YYYY-MM-DD HH:MM` UTC stamp (`manage/osint-log.md`, the manifest) as naive local time."""
     t = dt.datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
     return t.astimezone().replace(tzinfo=None)
 
 
 def canary_failed_since(opened: dt.datetime, log: str = LOG) -> dt.datetime | None:
-    """The newest `FATAL: Exa canary` line in `logs/log.md` (UTC, newest first), as local
+    """The newest `FATAL: Exa canary` line in `manage/osint-log.md` (UTC, newest first), as local
     time, if it is at or after `opened`; else None. Stamps are to the minute, so the opening
     minute counts."""
     floor = opened.replace(second=0, microsecond=0)

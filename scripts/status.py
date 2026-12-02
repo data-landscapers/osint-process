@@ -8,7 +8,7 @@ Definitions live in STATUS.md; this is only their mechanisation.
 import json, os, re, subprocess, sys, datetime, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-X = "C:\\corpus-osint-xfer\\" if os.name == "nt" else "/c/corpus-osint-xfer/"
+X = "C:\\CORPUS\\manage\\" if os.name == "nt" else "/c/CORPUS/manage/"
 
 def sh(cmd):
     try:
@@ -192,7 +192,7 @@ body = [
     "",
 ]
 body += [f"- {g}" for g in gates] if gates else ["*None open.*"]
-body += ["", "## Newest log line", "", sh("head -7 logs/log.md | tail -1").strip() or "*none*", ""]
+body += ["", "## Newest log line", "", next((l.strip() for l in open(r"C:\CORPUS\manage\osint-log.md", encoding="utf-8") if l[:2] == "20"), "") or "*none*", ""]
 
 with open(os.path.join(ROOT, "logs/status.md"), "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(body))

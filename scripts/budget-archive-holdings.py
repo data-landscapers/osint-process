@@ -1,6 +1,6 @@
 """Country-year by document-type table of what budget-archive/ holds.
 
-OSINT's half of check A in the budget data review (C:\\corpus-osint-xfer\\documentation\\budget-data-review.md).
+OSINT's half of check A in the budget data review (C:\\CORPUS\\documentation\\budget-data-review.md).
 One row per country and fiscal year 2024-2026, from the companions' `doc_type`, filed by
 folder year. Writes lookups/budget-archive-holdings.csv, which CORPUS can read.
 

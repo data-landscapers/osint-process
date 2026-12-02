@@ -73,7 +73,7 @@ NOTE_OPEN_CAP = 10          # at the cap CC rules for itself and logs it
 # words against the same stated 60. `**NN** [BAND] (date)` is the shape `status.py` counts by;
 # a note's block is measured whole, annotations included, because a dated comment prepended to
 # a note is part of what the reader has to get through to reach the ask.
-XCHG = r"C:\corpus-osint-xfer" + os.sep if os.name == "nt" else "/c/corpus-osint-xfer/"
+XCHG = r"C:\CORPUS\manage" + os.sep if os.name == "nt" else "/c/CORPUS/manage/"
 XCHG_NOTES = ("osint-notes.md", "corpus-notes.md")
 XCHG_INBOX, XCHG_OUTBOX = XCHG_NOTES
 # The `Affects:` line, from 2026-08-28 (strategic review task 16). The three things a check
@@ -93,7 +93,7 @@ XCHG_AFFECTS_NAMES = re.compile(
     r"byline|publication|output|manifest|chart|table|feed|compile|hub)\b", re.IGNORECASE)
 XCHG_NOTE_RE = V.XCHG_NOTE_RE        # one parser, shared with status.py
 
-# The share's conventions live once, in `C:\corpus-osint-xfer\README.md`, and every other file there carries a
+# The share's conventions live once, in `C:\CORPUS\manage\README.md`, and every other file there carries a
 # pointer and its own content. Two things follow, and #24 asserts both. A **preamble cap**: the
 # text above a file's own substance is held to 250 words, measured to a boundary named per file
 # because "the header" is not the same shape twice — a register's is what sits above the bar, a
@@ -108,10 +108,10 @@ XCHG_PREAMBLE_CAP = 250
 # one that gets skipped.
 XCHG_PREAMBLES = {
     "osint-housekeeping.md": ("## Rough sizing", False),
-    "osint-housekeeping-resolved.md": ("## Done", False),
+    r"C:\CORPUS\documentation\archived\osint-housekeeping-resolved.md": ("## Done", False),
     "corpus-notes.md": ("### ", False),
     "corpus-notes-resolved.md": ("## ", False),
-    "osint-notes.md": ("## Standing constraints", True),
+
 }
 # Fingerprints of the conventions, normalised the way `xchg_fold` normalises: a distinctive
 # clause each, long enough that ordinary prose does not trip it and short enough to survive a
@@ -125,7 +125,7 @@ XCHG_RULES = (
     "both sides write, so re-read before editing",
     "corpus does the committing here; osint writes and stops",
     "a commit that is not pushed is not delivered",
-    "the same repository, two drive letters",
+    "one that resolves for one side and not the other",
     "if a later run can undo it, it is not",
 )
 
@@ -649,10 +649,10 @@ def check_note_caps(d):
             d.add("24", f"reviews/post-run-notes.md:{n['line']}",
                   f"note {n['n']} runs {n['words']} words",
                   f"cap is {NOTE_WORD_CAP} — truncate to the claim and the question; "
-                  "the detail belongs in logs/log.md")
+                  "the detail belongs in manage/osint-log.md")
         if n["band"] and n["band"] != "[CRITICAL]":
-            dest = {"[FETCH]": "C:\\corpus-osint-xfer\\fetch-list.md",
-                    "[FYI]": "logs/log.md as one line"}.get(
+            dest = {"[FETCH]": "C:\\CORPUS\\manage\\fetch-list.md",
+                    "[FYI]": "manage/osint-log.md as one line"}.get(
                         n["band"], "act on it now and log the decision")
             d.add("24", f"reviews/post-run-notes.md:{n['line']}",
                   f"note {n['n']} is banded {n['band']}",
@@ -731,7 +731,7 @@ def check_xchg_note_caps(d):
 def check_xchg_affects(d):
     r"""#24's fourth part - every open note names the output it bears on.
 
-    `C:\corpus-osint-xfer\README.md` -> *Conventions* is where the rule lives; this only counts it, and it
+    `C:\CORPUS\manage\README.md` -> *Conventions* is where the rule lives; this only counts it, and it
     counts the three things a check honestly can: **the line is there**, it does not say
     *nothing*, and it names something a reader can go to - a path or an artefact in code
     font, work already commissioned cited by number, or a published thing named in words

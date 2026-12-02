@@ -16,9 +16,9 @@ Everything in the vault that ages out, and who does it. **A rule lives in exactl
 | What | Rule | Owner |
 |---|---|---|
 | `reviews/post-run-notes.md` | closed entries deleted **3 days** after their cleared date | **this pass** |
-| `C:\corpus-osint-xfer\osint-housekeeping.md` | struck jobs **moved to `C:\corpus-osint-xfer\osint-housekeeping-resolved.md`, not deleted** — the move happens when the job is struck, so nothing here ages | the striking session |
+| `C:\CORPUS\manage\osint-housekeeping.md` | struck jobs **moved to `C:\CORPUS\documentation\archived\osint-housekeeping-resolved.md`, not deleted** — the move happens when the job is struck, so nothing here ages | the striking session |
 | `reviews/acquisitions.md` | a section with no `[untried]`/`[blocked]` line left is deleted **3 days** after its heading / drained date | **this pass** |
-| `C:\corpus-osint-xfer\fetch-list.md` | struck (`x`-prefixed) lines deleted **3 days** after their fetched date; an absence a struck line implies was the striker's to state, and the prune writes none | **this pass** |
+| `C:\CORPUS\manage\fetch-list.md` | struck (`x`-prefixed) lines deleted **3 days** after their fetched date; an absence a struck line implies was the striker's to state, and the prune writes none | **this pass** |
 | `logs/collection-stamp.json` | never — a single overwritten object, not a rolling log | — |
 | `reviews/contradictions/open/` | brief deleted **on closure** — never aged | `RECONCILE.md` |
 | `logs/sweep-url_log.md` | pruned to **one rotation** at the close of each night | `SWEEP-CYCLE.md` |
@@ -26,7 +26,7 @@ Everything in the vault that ages out, and who does it. **A rule lives in exactl
 | `sweep/**/` per-run records — manifest, drop-log, drops, tally, notes, row-health, batch, rows, monitor, qa, topic-decisions, region-unmapped, dated in the name | deleted **15 days** after the date in the name — never a folder's newest manifest or drop-log | **this pass**, nightly at the close |
 | `sweep/ingest-lists-*/`, `sweep/ingest/lists-*/`, `sweep/acquire-lists-*/`, `sweep/reconcile-lists-*/`, `sweep/phaseb-lists-*/`, `sweep/_lists-*/`, `sweep/_*-YYYY-MM-DD*` (briefs, lint scope) | deleted **3 days** after the date in the name | **this pass**, nightly at the close |
 | `sweep/donor/iati/work-order-*.json` | deleted when its records are built — a queue, never aged | `SWEEP-IATI.md` |
-| `logs/log.md` | the newest **~400 lines**, at every cycle close (`scripts/rotate-log.py`) | `SWEEP-CYCLE.md` |
+| `C:\CORPUS\manage\osint-log.md` | the newest **~400 lines**, at every cycle close (`scripts/rotate-log.py`) | `SWEEP-CYCLE.md` |
 | `logs/machine-record-audit.csv` | **never pruned** — one row a night, and a row means nothing except against the row before it | `LINT.md` #21 |
 | `logs/machine-record-audit-defects.csv` | **not aged — rewritten whole** each run; it states the present, not a history | `LINT.md` #21 |
 
@@ -34,7 +34,7 @@ Everything in the vault that ages out, and who does it. **A rule lives in exactl
 
 ## Jobs this pass runs
 
-### `logs/log.md` — not this pass's
+### `C:\CORPUS\manage\osint-log.md` — not this pass's
 
 **`SWEEP-CYCLE.md` owns it**, mechanically: `python scripts/rotate-log.py --apply` at every cycle close keeps the newest ~400 lines, whole entries only. There is no monthly date rotation here, and no duplicate-entry or descending-date assertion: a line budget applied every night makes a horizon rule, a shape rule and a `--log` mode all redundant.
 
@@ -65,9 +65,9 @@ Undated per-country logs (`sweep/archive/drop-log-{ISO3}.csv`) are not in scope 
 | Register | Closed means | Ages from |
 |---|---|---|
 | `reviews/post-run-notes.md` | `x`-prefixed | *(cleared YYYY-MM-DD)* on the entry |
-| `C:\corpus-osint-xfer\osint-housekeeping.md` | `x`-prefixed | — *(not aged; struck jobs leave the file at once)* |
+| `C:\CORPUS\manage\osint-housekeeping.md` | `x`-prefixed | — *(not aged; struck jobs leave the file at once)* |
 | `reviews/acquisitions.md` | no `[untried]`/`[blocked]` line left in the section | the section heading / drained note |
-| `C:\corpus-osint-xfer\fetch-list.md` | `x`-prefixed | *(YYYY-MM-DD)* on the struck line |
+| `C:\CORPUS\manage\fetch-list.md` | `x`-prefixed | *(YYYY-MM-DD)* on the struck line |
 
 **A struck fetch line is the striker's outcome, already actioned.** Struck bare, the document is in `new/` and ingest has it; struck with a reason (`login only`, `gone`), the route is dead, and the absence it implies was the striker's to state on the page it bears on. The prune deletes the line after 3 days and writes nothing.
 
@@ -82,7 +82,7 @@ Undated per-country logs (`sweep/archive/drop-log-{ISO3}.csv`) are not in scope 
 | Register | Header line |
 |---|---|
 | `reviews/post-run-notes.md` | `## NEXT NOTE NUMBER: N` |
-| `C:\corpus-osint-xfer\osint-housekeeping.md` | `## NEXT JOB NUMBER: N` |
+| `C:\CORPUS\manage\osint-housekeeping.md` | `## NEXT JOB NUMBER: N` |
 
 Take it, write the entry, increment the line.
 
@@ -103,4 +103,4 @@ When a new "this ages out" rule appears:
 
 ## Concurrency and logging
 
-Runs inside `full lint` (as #18) or standalone; either way it wants no other CC session writing the registers. The three registers are read and ruled on; the two dated rows are `python scripts/prune-dated.py --apply`, which reports what it deleted and exits non-zero only where a decision is owed. One terse `logs/log.md` line: the count deleted per register and per dated row, any counter it raised, and any file class it found with no owner.
+Runs inside `full lint` (as #18) or standalone; either way it wants no other CC session writing the registers. The three registers are read and ruled on; the two dated rows are `python scripts/prune-dated.py --apply`, which reports what it deleted and exits non-zero only where a decision is owed. One terse `C:\CORPUS\manage\osint-log.md` line: the count deleted per register and per dated row, any counter it raised, and any file class it found with no owner.

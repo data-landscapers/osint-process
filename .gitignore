@@ -118,3 +118,7 @@ logs/usage-stages.jsonl
 
 # FreeFileSync's lock file, present in the root only while the O:\ mirror runs; a commit taken mid-mirror would carry it.
 sync.ffs_lock
+
+# Handovers moved from the share, 2026-12-02: poll volumes and bytecode stay out of git.
+new-queue/budget-poll-*/
+prepared/**/__pycache__/

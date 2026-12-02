@@ -15,7 +15,7 @@ Schemas: `layout.md`, `schemas.md` §4–5, `intake.md` §6–7; reasoning: `wik
 
 **Ingest never opens a place hub** (`hub_line`, 4a; `HUB-COMPILE.md` at the close). **Phase A decides per item; Phase B** (steps 5, 6, 9, 10, draining `logs/ingest-pending-writes.md`) **is `WIKI-SYNC.md`'s**.
 
-Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists, **in parallel batches**; each slice gets `wiki/brief-ingest.md` and returns its tally and delta lines **verbatim, never a summary**. No slice writes `logs/log.md` or spawns another.
+Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists, **in parallel batches**; each slice gets `wiki/brief-ingest.md` and returns its tally and delta lines **verbatim, never a summary**. No slice writes `C:\CORPUS\manage\osint-log.md` or spawns another.
 
 **In a parallel run a slice writes only `logs/sweep-url_log.md`, through its locking appender**; its URL- and md5-index, pending-write and acquisition rows go to a slice-named file, which the parent appends and reconciles before Phase B (`ingest-judgment.md` §1). Run alone, a slice writes the registers directly; register and deletion rules are the brief's.
 
@@ -23,7 +23,7 @@ Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists
 
 ## Two lanes
 
-**The backfill lane skips exactly the three rows below.** It opens on `update wiki backfill` and on the cycle's Phase A over `C:\corpus-osint-xfer\new-queue\` batches and `C:\corpus-osint-xfer\prepared\maturity-study-*\` studies; `python scripts/ingest-lane.py` assigns it off `sweep_batch:`, and **the parent names the lane in every spawn prompt** — a slice not told is news.
+**The backfill lane skips exactly the three rows below.** It opens on `update wiki backfill` and on the cycle's Phase A over `C:\OSINT\new-queue\` batches and `C:\OSINT\prepared\maturity-study-*\` studies; `python scripts/ingest-lane.py` assigns it off `sweep_batch:`, and **the parent names the lane in every spawn prompt** — a slice not told is news.
 
 | Step | News lane | Backfill lane |
 |---|---|---|
@@ -105,4 +105,4 @@ Move it to **`raw/YYYY/`**, prefixed `YYYY-MM-DD` from `published`; an artefact 
 
 **Run `FINANCE-COMPILE.md` if any finance record was admitted, then `HUB-COMPILE.md` scoped to the places touched** — whatever invoked ingest. Every adjudicated item has its URL-log line.
 
-**Write the run's one `logs/log.md` line**, folding every slice's tally, **then stamp the collection window**: `python scripts/cycle-manifest.py --stamp --sweep-closed <> --ingest-started <> --last-admission <that line's stamp>` (`intake.md` §6a). **Report the one line of `STATUS.md` → *The close report*.** **Then Phase B, in the same sitting and without a stop** *(Bill, 2026-10-10)*: commit Phase A and run `WIKI-SYNC.md` Phase B. Only inside `SWEEP-CYCLE.md`, whose lint stage runs Phase B, does ingest end at Phase A.
+**Write the run's one `C:\CORPUS\manage\osint-log.md` line**, folding every slice's tally, **then stamp the collection window**: `python scripts/cycle-manifest.py --stamp --sweep-closed <> --ingest-started <> --last-admission <that line's stamp>` (`intake.md` §6a). **Report the one line of `STATUS.md` → *The close report*.** **Then Phase B, in the same sitting and without a stop** *(Bill, 2026-10-10)*: commit Phase A and run `WIKI-SYNC.md` Phase B. Only inside `SWEEP-CYCLE.md`, whose lint stage runs Phase B, does ingest end at Phase A.

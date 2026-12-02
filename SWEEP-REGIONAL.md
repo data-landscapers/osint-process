@@ -88,7 +88,7 @@ Note the wall-clock start (for §8's duration). Nothing is written back; the cyc
 ## 8. Finishing
 
 1. **Stage-only — never runs `update wiki`.** The **caller** drains `new/` — in the cycle, `SWEEP-CYCLE.md`'s own `update wiki`; standalone, the next drain.
-2. **The sweep — not each sub-agent — writes one terse line** to `logs/log.md` on close, aggregating the tallies. **One line for the whole sweep, both loops folded in**, never one per loop:
+2. **The sweep — not each sub-agent — writes one terse line** to `C:\CORPUS\manage\osint-log.md` on close, aggregating the tallies. **One line for the whole sweep, both loops folded in**, never one per loop:
 
 ```
 YYYY-MM-DD hh:mm — regional sweep, window <start>→<end>, took <Nm>; staged inst/region = N/N, dropped N.

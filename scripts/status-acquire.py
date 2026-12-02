@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """standing — the row ledger behind `STATUS-ACQUIRE.md`.
 
-`C:\\corpus-osint-xfer\\africa-acquire.csv` is CORPUS's list of sources it cited when building the
+`C:\\CORPUS\\manage\\africa-acquire.csv` is CORPUS's list of sources it cited when building the
 country status reports and OSINT does not hold. This script is the only thing that
 reads or writes it: it selects one country's rows into a run manifest under
 `sweep/status-acquire/`, records each row's outcome, and at the close moves the
-rows out of `africa-acquire.csv` into `C:\\corpus-osint-xfer\\acquire-done.csv`. The pass itself does
+rows out of `africa-acquire.csv` into `C:\\CORPUS\\manage\\acquire-done.csv`. The pass itself does
 the fetching and never edits either CSV by hand — a shared file CORPUS also writes
 is not a thing to sed.
 
 **CORPUS screens, fetches and stages; this side selects, registers and closes**
 (strategic review 4, R24). CORPUS works one country with its own `status-stage.py`,
-leaves the batch on `C:\\corpus-osint-xfer\\new-queue\\status-acquire-{ISO3}\\` with `READY` written last,
-and leaves its drop list on `C:\\corpus-osint-xfer\\prepared\\status-acquire-{ISO3}-drops.csv` — the classes
-are stated for it in `C:\\corpus-osint-xfer\\status-acquire.md`. `--absorb` is this side's whole half: it
+leaves the batch on `C:\\OSINT\\new-queue\\status-acquire-{ISO3}\\` with `READY` written last,
+and leaves its drop list on `C:\\OSINT\\prepared\\status-acquire-{ISO3}-drops.csv` — the classes
+are stated for it in `C:\\CORPUS\\manage\\status-acquire.md`. `--absorb` is this side's whole half: it
 reads that drop list, writes the permanent negatives through `raw-url-index.py --reject`
 and closes the country's rows. The ingest step is the cycle's own backfill Phase A.
 
@@ -39,14 +39,14 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vault_lib as V  # noqa: E402
 
-ACQUIRE = r"C:\corpus-osint-xfer\africa-acquire.csv"
-DONE = r"C:\corpus-osint-xfer\acquire-done.csv"
-PREPARED = r"C:\corpus-osint-xfer\prepared"
-QUEUE = r"C:\corpus-osint-xfer\new-queue"
+ACQUIRE = r"C:\CORPUS\manage\africa-acquire.csv"
+DONE = r"C:\CORPUS\manage\acquire-done.csv"
+PREPARED = r"C:\OSINT\prepared"
+QUEUE = r"C:\OSINT\new-queue"
 STATE = os.path.join(V.ROOT, "sweep", "status-acquire")
 STATUSES = ("staged", "held", "rejected", "dropped")
 
-# CORPUS's drop classes (`C:\corpus-osint-xfer\status-acquire.md`) mapped to this ledger's four statuses.
+# CORPUS's drop classes (`C:\CORPUS\manage\status-acquire.md`) mapped to this ledger's four statuses.
 # Only `not-a-document` earns a row in `lookups/rejected-urls.csv`: that file is the
 # permanent negatives and pre-marks a URL rejected in every later country, so a failed
 # fetch — true of one attempt on one day — never goes on it.

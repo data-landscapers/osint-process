@@ -918,3 +918,14 @@ def blank_csv_row(row):
             if (cell or "").strip():
                 return False
     return True
+
+
+def commit_manage(path, message):
+    """Commit and push one file in CORPUS's `manage/` repository. Warns, never stops a run."""
+    import subprocess
+    repo, name = os.path.split(path)
+    for args in (["add", "--", name], ["commit", "-q", "-m", message, "--", name], ["push", "-q"]):
+        p = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, errors="replace")
+        if p.returncode:
+            print(f"{name}: git {args[0]} failed in {repo}: {p.stderr.strip()[:200]}", file=sys.stderr)
+            return

@@ -89,7 +89,7 @@ The **parent** loads both lookup files at run-time and hands each sub-agent its 
 
 ## 8. Finishing
 
-`SWEEP-REGIONAL.md` §8: **stage-only, never `update wiki`**; one terse line to `logs/log.md` from the sweep, not each sub-agent; post-run notes numbered; end on the standing status line (`CLAUDE.md` → *Reporting*, `STATUS.md`). The log line:
+`SWEEP-REGIONAL.md` §8: **stage-only, never `update wiki`**; one terse line to `C:\CORPUS\manage\osint-log.md` from the sweep, not each sub-agent; post-run notes numbered; end on the standing status line (`CLAUDE.md` → *Reporting*, `STATUS.md`). The log line:
 
 ```
 YYYY-MM-DD hh:mm — financiers sweep, window <start>→<end>, took <Nm>; N financiers, staged N, dropped N (off-topic N, non-Africa N, origin N, dup N).

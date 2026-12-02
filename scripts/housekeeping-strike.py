@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""housekeeping-strike.py — standing. Strike a job from `C:\\corpus-osint-xfer\\osint-housekeeping.md`.
+"""housekeeping-strike.py — standing. Strike a job from `C:\\CORPUS\\manage\\osint-housekeeping.md`.
 
 Written 2026-09-24 for housekeeping jobs 190-202. Does `BACKLOG.md` §5's strike
 in one move: removes entry N and its *Rough sizing* row from the register, and
 appends `xN. *(cleared YYYY-MM-DD)* <entry text> <closing text>` to
-`C:\\corpus-osint-xfer\\osint-housekeeping-resolved.md`. Writes the share only; commits nothing.
+`C:\\CORPUS\\documentation\\archived\\osint-housekeeping-resolved.md`. Writes the share only; commits nothing.
 
 usage: python scripts/housekeeping-strike.py <N> <closing-text-file> [--date YYYY-MM-DD]
 Exit 2 if entry N or its sizing row is not found exactly once.
@@ -14,8 +14,8 @@ import datetime
 import pathlib
 import sys
 
-REG = pathlib.Path("C:/corpus-osint-xfer/osint-housekeeping.md")
-RES = pathlib.Path("C:/corpus-osint-xfer/osint-housekeeping-resolved.md")
+REG = pathlib.Path("C:/CORPUS/manage/osint-housekeeping.md")
+RES = pathlib.Path("C:/CORPUS/documentation/archived/osint-housekeeping-resolved.md")
 
 
 def main():

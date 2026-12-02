@@ -88,6 +88,6 @@ No arguments = every hub. It rewrites **only** the lines between the markers, le
 
 One compile at a time; no other session writing `wiki/places/`.
 
-**Write its own `logs/log.md` line**, in the one-line form of `STATUS.md` → *The `log.md` entry*: places recompiled, bullets rendered, and any place whose compiled block came out empty (no scoped source carried a `hub_line` — usually correct, occasionally a missed one). End on the standing tally line.
+**Write its own `C:\CORPUS\manage\osint-log.md` line**, in the one-line form of `STATUS.md` → *The `log.md` entry*: places recompiled, bullets rendered, and any place whose compiled block came out empty (no scoped source carried a `hub_line` — usually correct, occasionally a missed one). End on the standing tally line.
 
 **Its own entry even when ingest fired it.** A compile invoked by another pass is still a pass that ran. Elapsed nests inside the caller's; it does not add to it.

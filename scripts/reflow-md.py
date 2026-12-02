@@ -26,10 +26,10 @@ What it never touches, because the line break is meaningful there:
     step 11's pending-write; job 83's url-log disposition), with no blank line between consecutive records. This tool absorbs any run
     of non-blank lines into one paragraph, so run over a boundary-sensitive ledger it
     does the opposite of the house rule: it fuses many records onto one line instead
-    of keeping one line per record (found 2026-09-07, housekeeping 75 — logs/log.md
+    of keeping one line per record (found 2026-09-07, housekeeping 75 — manage/osint-log.md
     had exactly this fusion at HEAD, 1,566 entries collapsed into a few dozen lines).
     Named here rather than left to a blank-line heuristic, so a new ledger is an
-    addition someone makes on purpose: `logs/log.md`, `logs/sweep-url_log.md`,
+    addition someone makes on purpose: `manage/osint-log.md`, `logs/sweep-url_log.md`,
     `logs/ingest-pending-writes.md`.
 
 Usage:
@@ -55,7 +55,7 @@ INDENTED_CODE = re.compile(r'^(\t| {4,})\S')
 # Boundary-sensitive append-only ledgers: one line is one record, never a wrapped
 # paragraph. See the module docstring's "never touches" list for why these are named
 # rather than left to a blank-line heuristic.
-LEDGERS = {"logs/log.md", "logs/sweep-url_log.md", "logs/ingest-pending-writes.md"}
+LEDGERS = {"manage/osint-log.md", "logs/sweep-url_log.md", "logs/ingest-pending-writes.md"}
 
 
 def is_ledger(norm):

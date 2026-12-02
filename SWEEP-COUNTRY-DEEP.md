@@ -91,13 +91,13 @@ Note the wall-clock start (for §8's duration) and pass the window into every br
 ## 8. Finishing
 
 1. **Stage-only — never runs `update wiki`.** The caller drains `new/`: in the cycle, `SWEEP-CYCLE.md` → *Ingest, once, at the close*; standalone, the next drain.
-2. **The sweep — not each sub-agent — writes one terse line** to `logs/log.md` on close, aggregating the tallies:
+2. **The sweep — not each sub-agent — writes one terse line** to `C:\CORPUS\manage\osint-log.md` on close, aggregating the tallies:
 
 ```
 YYYY-MM-DD hh:mm — country-deep sweep, window <start>→<end>, took <Nm>; staged fin/gov/exch/dem = N/N/N/N, dropped N.
 ```
 
-3. Anything irreversible or already public (`CLAUDE.md` → *Reporting*) → `reviews/post-run-notes.md`, numbered. A country nil across all four briefs twice running, or an Agent error, is a process-level line in `logs/log.md`; item-level admit/drop calls stay off it.
+3. Anything irreversible or already public (`CLAUDE.md` → *Reporting*) → `reviews/post-run-notes.md`, numbered. A country nil across all four briefs twice running, or an Agent error, is a process-level line in `C:\CORPUS\manage\osint-log.md`; item-level admit/drop calls stay off it.
 4. **End on the standing status line** (`STATUS.md`):
 
 ```

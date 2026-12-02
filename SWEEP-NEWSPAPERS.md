@@ -55,7 +55,7 @@ Read `sweep-newspapers.csv` fresh (it changes). For each row:
 ## Finishing
 
 1. **Stage-only — this sweep never runs ingest itself.** It ends with its candidates sitting in `new/`, and the **caller** drains them: in the sweep cycle, `SWEEP-CYCLE.md`'s own `INGEST` Phase A pass after the day's sweeps; run standalone, `update wiki`. The sweep itself files nothing to `raw/`.
-2. **Log one terse line** to `logs/log.md` — the **duration** and window, not what was captured or dropped (`raw/` and `logs/sweep-url_log.md` are that record):
+2. **Log one terse line** to `C:\CORPUS\manage\osint-log.md` — the **duration** and window, not what was captured or dropped (`raw/` and `logs/sweep-url_log.md` are that record):
 
    `newspapers sweep — window <start>→<end>, took <Nm>, staged <N>.`
 

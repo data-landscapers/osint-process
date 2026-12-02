@@ -3,7 +3,7 @@
 
 Written 2026-09-24 for housekeeping jobs 190-202 (the append-log trim), worked
 under `wiki/append-log-trim.md`. Reads the job's page list from its entry in
-`C:\\corpus-osint-xfer\\osint-housekeeping.md` (every `` `slug` (N,NNN) `` pair).
+`C:\\CORPUS\\manage\\osint-housekeeping.md` (every `` `slug` (N,NNN) `` pair).
 
 usage (from the repo root):
   python scripts/trim-job.py <N>                              check only
@@ -38,10 +38,10 @@ def run(*args):
 
 
 def check(n):
-    reg = pathlib.Path("C:/corpus-osint-xfer/osint-housekeeping.md").read_text(encoding="utf-8")
+    reg = pathlib.Path("C:/CORPUS/manage/osint-housekeeping.md").read_text(encoding="utf-8")
     m = re.search(rf"^{n}\. (.*)$", reg, re.M)
     if not m:
-        print(f"trim-job: no open entry {n} in C:\\corpus-osint-xfer\\osint-housekeeping.md")
+        print(f"trim-job: no open entry {n} in C:\\CORPUS\\manage\\osint-housekeeping.md")
         sys.exit(2)
     entry = m.group(1)
     pages = re.findall(r"`([a-z0-9-]+--[a-z0-9-]+)` \([\d,]+\)", entry)
@@ -111,11 +111,11 @@ def commit(n, label, calls_file, r):
     state = f"synthesis ({syn}) or under the line ({under})" if syn and under else ("synthesis" if syn else "under the line")
     log = run(PY, "scripts/log-append.py", "BACKLOG",
               f"job {n} closed — {len(pages)} append-log intersections to {state}, {r['before']} → ~{r['after']} words, {r['added']} slugs added to sources:",
-              f"git revert this commit; restore entry {n} from C:\\corpus-osint-xfer\\osint-housekeeping-resolved.md")
+              f"git revert this commit; restore entry {n} from C:\\CORPUS\\documentation\\archived\\osint-housekeeping-resolved.md")
     print(log.stdout.strip(), log.stderr.strip())
     if log.returncode:
         sys.exit(1)
-    subprocess.run(["git", "add", "logs/log.md", *[f"wiki/intersections/{p}.md" for p in pages]], check=True)
+    subprocess.run(["git", "add", *[f"wiki/intersections/{p}.md" for p in pages]], check=True)
     c = run(PY, "scripts/assert-containment.py", "--stage", "housekeeping")
     print(c.stdout.strip()[:160])
     if c.returncode:
