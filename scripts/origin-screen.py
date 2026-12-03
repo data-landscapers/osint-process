@@ -84,7 +84,7 @@ def listed_key(host, listed):
 
 
 def load_list(path=DROP_LIST):
-    """{host key: (status, network)} from logs/drop-list.csv — keyed as written, `www.` stripped."""
+    """{host key: (status, network, rule)} from logs/drop-list.csv — keyed as written, `www.` stripped."""
     out = {}
     if not os.path.isfile(path):
         return out
@@ -93,7 +93,8 @@ def load_list(path=DROP_LIST):
             d = host_of(row.get("domain", ""))
             if d:
                 out[d] = ((row.get("status") or "").strip().lower(),
-                          (row.get("network") or "").strip())
+                          (row.get("network") or "").strip(),
+                          (row.get("rule") or "").strip())
     return out
 
 
@@ -233,7 +234,11 @@ def verdict(domain, listed, seen, host=None):
     if st and st[0] == "drop":
         return "DROP", st[1] or "adjudicated inadmissible"
     if st and st[0] == "watch":
-        return "WATCH", "%s - screen out AND promote the row to drop" % (st[1] or "one prior sighting")
+        # The row's own `rule` overrides the generic action (wiki/origin-screen.md):
+        # where it rules the origin admissible, admit and do not promote. Print it,
+        # so the reader adjudicates from the rule rather than the bare status.
+        rule = st[2] if len(st) > 2 else ""
+        return "WATCH", "%s - read the row's rule first: where it rules the origin admissible, admit and do not promote; otherwise screen out AND promote the row to drop. rule: %s" % (st[1] or "one prior sighting", rule[:200] or "(none)")
     n = seen.get(domain, 0)
     if n:
         return "KNOWN", "%d admitted source%s held" % (n, "" if n == 1 else "s")
