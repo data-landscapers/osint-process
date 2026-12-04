@@ -362,12 +362,6 @@ def _split_top(inner):
     return parts + [cur]
 
 
-# One numbered note in an exchange file (`osint-notes.md`, `corpus-notes.md`):
-# `### 141. [ACT] …` or `**141** [ACT] (date) …`. The house shape opens a note with both,
-# so a reader treats a repeat of the number just seen as the same note. Shared by
-# `status.py` and `lint-deterministic.py`, whose two copies drifted into opposite bugs (R74).
-XCHG_NOTE_RE = re.compile(r"^(?:\*\*(\d+)\*\*[ (]|#{2,3} (\d+)[.  ])")
-
 FENCE_RE = re.compile(r"\n----?[ \t]*(?:\r?\n|$)")      # `----` residue handled below
 
 

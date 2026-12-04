@@ -99,7 +99,7 @@ This is `CLAUDE.md` → *Good beats perfect* applied to the loop (`STATUS.md` �
 
 Each pass writes its **own** terse `log.md` entry and status line; update-wiki neither suppresses nor duplicates that. At the end, update-wiki appends **one** terse closing entry: iterations run, which passes fired, whether the cap was hit, then the standing status line, which on a clean run reads zero across the three queues:
 
-`contradictions - 0 ; acquisitions - 0 ; awaiting ingest - 0 ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
+`contradictions - 0 ; acquisitions - 0 ; awaiting ingest - 0 ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 
 ## The collection window — two fields, on every run that admits anything
 

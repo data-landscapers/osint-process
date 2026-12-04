@@ -49,7 +49,7 @@ A one-off ruling is not a rule either. `CLAUDE.md` → *Act. Log after. Never as
 
 Append **one entry** to `C:\CORPUS\manage\osint-log.md` via `scripts/log-append.py` — one line, 40 words, counts and objects: candidates read, rules written and where, candidates dropped. A change to `CLAUDE.md` is surfaced on screen before it lands, per that file. Then the tally:
 
-`contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
+`contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 
 An empty `reviews/rule-candidates.md` at the *start* is a quiet night, not a skipped pass; a queue holding only lines under three occurrences and under 21 days old is the ordinary end state.
 

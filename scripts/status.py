@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Compute the wiki status counts and gates, print them, and write logs/status.md.
+"""Compute the wiki status counts and gates and print them.
 
-`wiki status` runs this (calculate + write). `display status` just reads
-logs/status.md, which is why this script always writes the file.
+`wiki status` runs this. It writes no file: `logs/status.md` went on 2026-12-04 (Bill), the
+Corpus status line being the one Bill reads.
 Definitions live in STATUS.md; this is only their mechanisation.
 """
 import json, os, re, subprocess, sys, datetime, glob
@@ -22,29 +22,6 @@ def count_lines(path, pattern):
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
             return sum(1 for ln in f if re.match(pattern, ln))
-    except OSError:
-        return 0
-
-def count_notes(path, pattern):
-    """Open notes in an exchange file, counted once each.
-
-    The house shape opens a note twice - `### 141. [ACT] <title>` and then `**141** [ACT]
-    (date) - <summary>` - and NOTE_ENTRY matches both, so every open note counted as two
-    and this line reported double. A repeat of the number just seen is the same note
-    continuing. The same defect was fixed the same night in `lint-deterministic.py`'s
-    `read_xchg_notes`, which truncated each note's body at its own second opening."""
-    try:
-        seen, last = 0, None
-        with open(path, encoding="utf-8", errors="replace") as f:
-            for ln in f:
-                m = re.match(pattern, ln)
-                if not m:
-                    continue
-                num = re.search(r"[0-9]+", m.group(0)).group(0)
-                if num != last:
-                    seen += 1
-                last = num
-        return seen
     except OSError:
         return 0
 
@@ -111,24 +88,16 @@ def sweep_gate():
     return out
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from vault_lib import XCHG_NOTE_RE as NOTE_ENTRY   # one parser, shared with lint (R74)
 
 counts = {
     "contradictions": contradictions(),
     "acquisitions": acquisitions(),
     "awaiting ingest": awaiting_ingest(),
-    "housekeeping": count_lines(X + "osint-housekeeping.md", r"^[0-9]+\. "),
     # The fifth queue, and the last to reach this line (2026-09-08). It filled for twelve days
     # to 77 lines before anyone looked, because nothing counted it anywhere a pass would see:
     # `RULES.md` is triggered by hand and its own concurrency rule keeps it out of the cycle,
     # so the count on this line is the whole of what makes it visibly due.
     "rule-candidates": count_lines(os.path.join(ROOT, "reviews", "rule-candidates.md"), r"^- "),
-    # Both note files have carried two entry shapes - the original bold lead `**N** (date)`
-    # and the `### N. [TAG]` heading their writers moved to - so match either. Pinning to one
-    # is how osint-notes read 0 against a real queue of four (found by Bill, 2026-08-24): the
-    # pattern went stale when the shape changed, and a zero looks exactly like an empty queue.
-    "osint-notes": count_notes(X + "osint-notes.md", NOTE_ENTRY),
-    "corpus-notes": count_notes(X + "corpus-notes.md", NOTE_ENTRY),
     "fetch": count_lines(X + "fetch-list.md", r"^[0-9]+[a-z]?\. "),
     "commits": len([l for l in sh("git status --porcelain").splitlines() if l.strip()]),
 }
@@ -175,27 +144,6 @@ if "--fast" not in sys.argv:
     m = re.search(r"cited NOWHERE:\s+([\d,]+)", unc)
     if m and m.group(1).replace(",", "") != "0":
         gates.append(f"sources uncited (last 1 day of admits): {m.group(1)}")
-
-stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
-body = [
-    "# status — last computed snapshot",
-    "",
-    "*Written by `scripts/status.py` whenever status is calculated (`wiki status`); read verbatim by `display status`. Counts and gates are defined in `STATUS.md` — this file is only their last reading, and is stale the moment a pass runs.*",
-    "",
-    f"**As of {stamp} UTC** (git HEAD `{sh('git rev-parse --short HEAD').strip()}`)",
-    "",
-    "```",
-    tally,
-    "```",
-    "",
-    "## Gates",
-    "",
-]
-body += [f"- {g}" for g in gates] if gates else ["*None open.*"]
-body += ["", "## Newest log line", "", next((l.strip() for l in open(r"C:\CORPUS\manage\osint-log.md", encoding="utf-8") if l[:2] == "20"), "") or "*none*", ""]
-
-with open(os.path.join(ROOT, "logs/status.md"), "w", encoding="utf-8", newline="\n") as f:
-    f.write("\n".join(body))
 
 print(tally)
 for g in gates:

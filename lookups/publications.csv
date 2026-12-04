@@ -1428,7 +1428,7 @@ commbox.org,CommBox,ngo,XGL
 commerce-industrie.gouv.ne,"Ministère du Commerce et de l'Industrie, Niger",government,NER
 commerce.gouv.cd,Ministère du Commerce Extérieur,government,COD
 commerce.gouv.ci,"Ministère du Commerce et de l'Industrie, Côte d'Ivoire",government,CIV
-commerce.gouv.tg,Office Togolais des Recettes,government,TGO
+commerce.gouv.tg,Ministère du Commerce (Togo),government,TGO
 commerce.gov,U.S. Department of Commerce,government,USA
 commerce.gov.dz,Journal Officiel de la République Algérienne,government,DZA
 commissionoceanindien.org,Commission de l'océan Indien,igo,MUS
@@ -5916,7 +5916,7 @@ socialprotection.org,Socialprotection.org,igo,XGL
 socialscienceregistry.org,AEA RCT Registry,academic,USA
 societe.cg,Societe.cg,newspaper,COG
 societynow.ng,Society Now,newspaper,NGA
-sodexam.com,SODEXAM,government,MOZ
+sodexam.com,SODEXAM,government,CIV
 sofrecom.com,Sofrecom,company,FRA
 softpower.ug,SoftPower News,newspaper,UGA
 sohu.com,Sohu,newspaper,CHN
@@ -7443,3 +7443,34 @@ treasury.govmu.org,"Treasury, Republic of Mauritius",government,MUS
 sawti.eu,Sawti,newspaper,SDN
 jmecsouthsudan.com,Reconstituted Joint Monitoring and Evaluation Commission (RJMEC),igo,SSD
 
+aib.bf,Agence d'Information du Burkina,agency,BFA
+cameroontradehub.cm,Cameroon Trade Hub,government,CMR
+tvplusafrique.com,TV+ Afrique,newspaper,GAB
+conakryweb.com,Conakryweb,newspaper,GIN
+lerevelateur224.com,Le Révélateur 224,newspaper,GIN
+eabusinesstimes.com,The East African Business Times,newspaper,KEN
+lina.micat.gov.lr,Liberia News Agency,agency,LBR
+imd.org.mz,Instituto para a Democracia Multipartidária,ngo,MOZ
+first.org,FIRST,ngo,USA
+pwdspotlight.com,PWD Spotlight,newspaper,NGA
+espaceafrik.com,Espace Afrique,newspaper,SEN
+sarahkallay.com,Industry Press Sierra Leone,newspaper,SLE
+care.org,CARE,ngo,XGL
+thetelegraph.co.za,The Telegraph (South Africa),newspaper,ZAF
+meteocentrafrique.com,Direction Générale de la Météorologie (Centrafrique),government,CAF
+santeverteinfo.com,Santé Verte Info,newspaper,CAF
+floodmanagement.info,Associated Programme on Flood Management (WMO/GWP),igo,XGL
+medd.gov.gn,"Ministère de l'Environnement et du Développement Durable, Guinée",government,GIN
+africanswift.org,GCRF African SWIFT,academic,XAF
+publicpartnershipdata.azureedge.net,GEF Portal,igo,XGL
+ndf.int,Nordic Development Fund,igo,XGL
+whiterose.ac.uk,White Rose Libraries,academic,GBR
+malimeteo.ml,Agence Nationale de la Météorologie du Mali (MALI-METEO),government,MLI
+marches-maroc.com,Marchés-Maroc,company,MAR
+msb.intnet.mu,Mauritius Standards Bureau,government,MUS
+meteona.com,Namibia Meteorological Service,government,NAM
+mercycorpsagrifin.org,Mercy Corps AgriFin,ngo,USA
+preparecenter.org,PrepareCenter (Global Disaster Preparedness Center),ngo,XGL
+scaa.gov.so,Somali Civil Aviation Authority,government,SOM
+meteotchad.org,Agence Nationale de la Météorologie (Météo Tchad),government,TCD
+meteotogo.tg,Agence Nationale de la Météorologie (ANAMET) – Météo Togo,government,TGO

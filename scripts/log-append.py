@@ -59,6 +59,12 @@ not a lost one: cut it to counts and objects, and put the argument in the commit
 rewrites CC's own recall, and nothing needs to: `rotate-log.py` keeps the newest ~400 lines at
 every cycle close, so the backlog leaves on its own inside two days.
 
+**The weekly usage rides after the time, in brackets** *(Bill, 2026-12-04)*:
+`2026-12-04 21:50 (12%) [Opus 5.5] · **INGEST** · …`, the model in square brackets from the session's
+transcript (`[script]` outside a session), read live through `usage-log.py`'s `usage()`, whole
+percent of the account's week; `(n/a)` when unreadable, never a refusal. It is added after the
+word cap is counted, so a caller's 40 words are unchanged. Lines before 2026-12-04 carry none.
+
 Exit 0 on success, 1 on a malformed entry or a failed `--check`. Prints the line it wrote.
 """
 import argparse
@@ -121,6 +127,49 @@ def pass_field(name):
     return "**" + re.sub(r"[\s_]+", "-", bare).upper() + "**"
 
 
+def week_usage():
+    """`(12%)`, the account's weekly usage now, or `(n/a)`; never raises."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "usage_log", os.path.join(os.path.dirname(os.path.abspath(__file__)), "usage-log.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        week = mod.usage()[0]
+    except Exception:  # a log line is never lost to a usage reading
+        week = None
+    return "(n/a)" if week is None else f"({week:.0f}%)"
+
+def session_model():
+    """`[Opus 5.5]`: the model of this Claude Code session's newest reply, read from its transcript
+    (`CLAUDE_CODE_SESSION_ID`). `[script]` outside a session, `[?]` when the transcript says nothing."""
+    import glob
+    import json
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if not sid:
+        return "[script]"
+    try:
+        path = glob.glob(os.path.join(os.path.expanduser("~"), ".claude", "projects", "*", sid + ".jsonl"))[0]
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 400_000))
+            tail = fh.read().decode("utf-8", "replace").splitlines()
+        for line in reversed(tail):
+            if '"model"' not in line:
+                continue
+            try:
+                model = (json.loads(line).get("message") or {}).get("model") or ""
+            except ValueError:
+                continue
+            if model.startswith("claude-"):
+                parts = model[len("claude-"):].split("-")
+                return "[" + parts[0].capitalize() + (" " + ".".join(parts[1:3]) if len(parts) > 1 else "") + "]"
+    except (IndexError, OSError):
+        pass
+    return "[?]"
+
+
+
 def compose(pass_name, changed, revert, at=None):
     parts = [stamp(at), pass_field(pass_name), changed.strip()]
     hint = revert.strip()
@@ -136,7 +185,7 @@ def compose(pass_name, changed, revert, at=None):
             f"the entry runs {n} words against a cap of {ENTRY_WORD_CAP}. Counts and "
             f"objects, not sentences — the reasoning belongs in the commit body, with "
             f"the diff it explains. Cut it, or split one entry per thing changed.")
-    return line
+    return f"{line[:16]} {week_usage()} {session_model()}{line[16:]}"
 
 
 def insert_at_top(line):

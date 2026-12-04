@@ -101,5 +101,5 @@ YYYY-MM-DD hh:mm — country-deep sweep, window <start>→<end>, took <Nm>; stag
 4. **End on the standing status line** (`STATUS.md`):
 
 ```
-contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN
+contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN
 ```

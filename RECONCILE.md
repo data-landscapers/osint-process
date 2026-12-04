@@ -50,7 +50,7 @@ The durable resolution lives **on the affected page and in `C:\CORPUS\manage\osi
 
 Append **one entry** to `C:\CORPUS\manage\osint-log.md` via `scripts/log-append.py` — one line, 40 words, counts and objects: researched / resolved / re-routed / closed-unresolved, primaries ingested. Then the tally:
 
-`contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
+`contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 
 ## Concurrency
 

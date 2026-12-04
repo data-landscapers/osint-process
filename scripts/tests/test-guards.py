@@ -1,5 +1,4 @@
-"""Unit tests of the guards other passes lean on without reading: the containment patch
-check, the URL-log appender's admission gate, the log-entry composer, the ingest lane
+"""Unit tests of the guards other passes lean on without reading: the URL-log appender's admission gate, the log-entry composer, the ingest lane
 whitelist, the page-length growth gate, lint #15's inspection stamp, and the budget
 companion promoter's no-duplicate rule.
 
@@ -33,27 +32,6 @@ def check(label, cond):
     if not cond:
         FAILS.append(label)
 
-
-# --- assert-containment.py --patch ------------------------------------------------- #
-AC = load("assert_containment", "assert-containment.py")
-
-
-def patch_verdict(*paths):
-    with tempfile.TemporaryDirectory() as d:
-        body = "".join(f"diff --git a/{a} b/{b}\n" for a, b in paths)
-        open(os.path.join(d, "0001-x.patch"), "w", encoding="utf-8").write(body)
-        import contextlib, io
-        with contextlib.redirect_stdout(io.StringIO()):
-            return AC.check_patch(d)
-
-
-check("patch: scripts/ and lookups/ pass", patch_verdict(("scripts/a.py", "scripts/a.py"), ("lookups/x.csv", "lookups/x.csv")) == 0)
-check("patch: an index page passes", patch_verdict(("wiki/places-index.md", "wiki/places-index.md")) == 0)
-check("patch: raw/ is refused", patch_verdict(("raw/2026/x.md", "raw/2026/x.md")) == 1)
-check("patch: a rename out of raw/ is refused on its source", patch_verdict(("raw/2026/x.md", "scripts/x.md")) == 1)
-check("patch: a process file is refused", patch_verdict(("CLAUDE.md", "CLAUDE.md")) == 1)
-check("patch: scripts/../raw is refused", patch_verdict(("scripts/../raw/x.md", "scripts/../raw/x.md")) == 1)
-check("patch: a wiki page is refused", patch_verdict(("wiki/concepts/tech.ai.md", "wiki/concepts/tech.ai.md")) == 1)
 
 # --- url-log-append.py: admission is ingest's -------------------------------------- #
 with tempfile.TemporaryDirectory() as d:

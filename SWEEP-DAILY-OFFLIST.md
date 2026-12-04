@@ -64,7 +64,7 @@ As `SWEEP-DAILY-LIST.md`, with these deltas:
 Per `CLAUDE.md` / `STATUS.md`:
 
 ```
-contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN
+contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN
 ```
 
 plus a one-line sweep tally: `off-list sweep: staged N · dropped N · needs-clip N · window <start>→<end> · trackA N / trackB N`.

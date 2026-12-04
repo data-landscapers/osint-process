@@ -111,7 +111,7 @@ A judgement call the run made goes in the commit body, never a second log line (
 Then the close report — the one line of `STATUS.md` and nothing else:
 
 ```
-contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN
+contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN
 ```
 
 plus one bulletin line: `bulletin: staged N · admitted N · list N / off-list N`.

@@ -37,12 +37,12 @@ Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists
 
 # Phase A — decide (per item)
 
-## 1. Intake screen (first, always)
+## 1. Intake screen (first)
 
 - **`python scripts/origin-screen.py` first**; **`DROP`/`WATCH` is the gate, `NOVEL` a report.**
-- An item without `sweep_batch:` also gets a per-item origin adjudication (lint #17).
-- **Second-hand or AI synthesis**: stage the primaries it cites and **delete the synthesis**.
-- **Out of scope** (`CLAUDE.md` → *The material*): reject and delete; **in doubt, reject**, once.
+- An item without `sweep_batch:` gets a per-item origin adjudication (lint #17).
+- **Second-hand or AI synthesis**: stage its cited primaries and **delete the synthesis**.
+- **Out of scope** (`CLAUDE.md` → *The material*): reject and delete; **in doubt, admit** *(Bill, 2026-12-04)*: a borderline item is admitted, not dropped.
 - **Undated or unattributed but load-bearing**: a provenance hunt in `reviews/contradictions/open/`; delete the item.
 
 ## 2. Deduplication — three tiers, cheapest first

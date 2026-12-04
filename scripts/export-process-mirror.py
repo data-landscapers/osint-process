@@ -6,7 +6,7 @@ The public repository is a one-way copy of the procedures, scripts, vocabularies
 that build this vault — never `raw/`, never the compiled wiki, never the logs. It is exported
 from a commit, never edited in place and never merged back, on the model of CORPUS's
 `DATATABLE-FROM`: one canonical upstream, a copy, and a marker naming the commit it came from.
-The specification is CORPUS's `documentation/osint-process-mirror.md`.
+The specification is `documentation/osint-process-mirror.md`.
 
 **An allowlist, never a denylist.** `PUBLISH` names what goes out; everything else stays. A new
 root procedure, lookup or wiki spec is invisible to the mirror until it is added here — the
@@ -65,7 +65,7 @@ MIRROR_OWNED = {".git", "README.md", "LICENSE", MARKER}
 # fnmatch patterns over repo-relative paths; `*` crosses `/`, so `scripts/*` is the whole tree.
 PUBLISH = [
     # Root procedures — every one except those in WITHHELD.
-    "ACQUIRE.md", "BACKLOG.md", "BUDGET-COLLECT.md", "CLAUDE.md",
+    "ACQUIRE.md", "BUDGET-COLLECT.md", "CLAUDE.md",
     "DEAL-VOCAB.md",
     "DOMESTIC-FINANCE-SWEEP.md", "FINANCE-COMPILE.md", "FINANCE-PAGES.md", "HUB-COMPILE.md",
     "INGEST.md", "LINT.md", "PRUNE.md", "RECONCILE.md", "REPO-STATUS.md", "REPORT-LINT.md",

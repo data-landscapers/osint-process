@@ -98,7 +98,7 @@ YYYY-MM-DD hh:mm — regional sweep, window <start>→<end>, took <Nm>; staged i
 4. **End on the standing status line** (`CLAUDE.md` → *Reporting*, counts defined in `STATUS.md`):
 
 ```
-contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN
+contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN
 ```
 
 ## 9. Cadence

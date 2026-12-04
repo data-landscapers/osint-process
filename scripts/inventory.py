@@ -20,7 +20,7 @@ SHARE = Path("C:/CORPUS/manage/")
 TEXT_EXT = {".md", ".py", ".bat", ".json", ".csv", ".txt", ".jsonl"}
 # OSINT's own queues (CLAUDE.md -> Working the base, Reporting). The X: ones are OSINT's to drain.
 QUEUES = ["reviews/acquisitions.md", "reviews/contradictions/", "reviews/rule-candidates.md", "reviews/post-run-notes.md", "new/", "new-budget/"]
-SHARE_QUEUES = ["osint-housekeeping.md", "osint-notes.md", "fetch-list.md"]
+SHARE_QUEUES = ["corpus-housekeeping.md", "fetch-list.md"]
 # A writer says it writes the object: a prose verb on the mentioning line of a process or spec; in code, a write on that line or on a line using the path variable that line assigns.
 WRITE_MD = re.compile(r"\b(write|writes|wrote|appends?|rewrites?|truncates?|regenerates?)\b", re.I)
 ASSIGN = re.compile(r"\s*([A-Za-z_]\w*)\s*(?::[^=]*)?=(?!=)")

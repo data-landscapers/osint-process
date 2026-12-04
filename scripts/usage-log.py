@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
 r"""
-usage-log.py — read the weekly and 5-hour plan limits used, and record the reading: a row at the top of `logs/usage-log.csv`, a per-stage reading in `logs/usage-stages.jsonl`, or both.
+usage-log.py — read the weekly and 5-hour plan limits used, and record the reading in the night's per-stage buffer, `logs/usage-stages.jsonl`.
 
-**Why it exists.** Bill wants the cost of a night visible against the plan's token limits (2026-09-13). `SWEEP-CYCLE.md` writes a CSV row twice a night — first act, and after the night's last commit — so a night's cost is the difference between its two rows. **Since 2026-09-17 (strategic review 4 R4) it also reads at every stage boundary** of the night, into a buffer that `cycle-manifest.py --usage` writes into the manifest's `usage` block at the close, so a stage's cost is the difference between its reading and the one before it.
+**Why it exists.** Bill wants the cost of a night visible against the plan (2026-09-13). The cycle reads at every stage boundary *(strategic review 4 R4)* into the buffer, which `cycle-manifest.py --usage` writes into the manifest's `usage` block at the close; CORPUS's `usage.py` takes the night's start and handover from there into `C:\CORPUS\manage\usage.csv`. **The CSV this once wrote, `logs/usage-log.csv`, is gone** *(Bill, 2026-12-04, Corpus housekeeping 118)*: `usage.csv` is the record.
 
-**Where the numbers come from.** The same endpoint Claude Code's `/usage` reads, `api.anthropic.com/api/oauth/usage`, authorised by the login in `~/.claude/.credentials.json`; the fields are `seven_day.utilization` and `five_hour.utilization`. The endpoint is undocumented, so a failure never blocks the cycle: the reading is written as `n/a` (CSV) or `null` (buffer) and the script exits 0.
+**Where the numbers come from.** The endpoint Claude Code's `/usage` reads, `api.anthropic.com/api/oauth/usage`, authorised by `~/.claude/.credentials.json`; the fields are `seven_day.utilization` and `five_hour.utilization`. Undocumented, so a failure never blocks the cycle: the buffer gets `null` and the script exits 0.
 
-**A silent n/a is an unarmed gate** *(strategic review 8 R197, 2026-11-26)*: from 31 October to 22 November every reading was n/a and nothing said so. When a CSV row is the second n/a in a row, the script writes a fatal line through `log-append.py` and one block to `C:\CORPUS\manage\bill-notes.md`, then carries on. It fires once per outage, on the second n/a, never on the rows after; `manage/osint-log.md` alone would not do, since it is truncated at every close.
+**A silent n/a is an unarmed gate** *(strategic review 8 R197)*. When a buffer reading is the second `null` in a row and the one before was not, the script writes a fatal line through `log-append.py` and one block to `C:\CORPUS\manage\bill-notes.md`, then carries on: once per outage within a night.
 
 Usage:
-  python scripts/usage-log.py                               a CSV row only (the original call)
-  python scripts/usage-log.py --stage sweep                 a buffer reading only
-  python scripts/usage-log.py --reset --stage start --csv   empty the buffer, then both, from one reading
+  python scripts/usage-log.py --stage sweep                 a buffer reading
+  python scripts/usage-log.py --reset --stage start         empty the buffer, then read
   python scripts/usage-log.py --opened-above 70             exit 1 if tonight's `start` reading is over 70 %
+  python scripts/usage-log.py                               print a reading, record nothing
 
-**The stand-down test** *(Bill, R148, 2026-10-27, rescinding the 2026-09-08 ruling that no step checks a budget)*: `--opened-above PCT` reads the buffer's `start` line, not the endpoint, so every step that asks gets the same answer all night. Over `PCT`: exit 1, `stand down`. At or under, unreadable, or a `start` line more than 18 hours old: exit 0, `run` — a reading that cannot be had never stands work down. `pull-new-queue.py --hold-above` imports the same test.
+**The stand-down test** *(Bill, R148, 2026-10-27)*: `--opened-above PCT` reads the buffer's `start` line, not the endpoint, so every step that asks gets the same answer all night. Over `PCT`: exit 1, `stand down`. At or under, unreadable, or a `start` line more than 18 hours old: exit 0, `run`. `pull-new-queue.py --hold-above` imports the same test.
 
-CSV columns: `Date`, `Time (UTC)`, `7d usage`, `Session usage`, whole percentages. `Session usage` is the row's `7d usage` less the row below's — D2 = C2 − C3 — recomputed for every row at each write, blank on the oldest row or beside an `n/a`; where the weekly limit reset between the two it is the row's own reading *(Bill, 2026-09-22, replacing the 5-hour column)*. Newest row first, directly under the header; creates the file if absent, and rewrites an older header to the current one.
-
-Buffer: one JSON object a line, `{"stage", "time_utc", "seven_day", "five_hour"}`, percentages to one decimal place — a stage costs a point or two, which whole percentages would round away. Git-ignored; emptied by `--reset` at the night's first act, never by the manifest, so a rewritten manifest reads the same night again.
+Buffer: one JSON object a line, `{"stage", "time_utc", "seven_day", "five_hour"}`, percentages to one decimal place. Git-ignored; emptied by `--reset` at the night's first act.
 """
 import argparse
-import csv
 import datetime as dt
 import json
 import pathlib
@@ -31,11 +28,9 @@ import sys
 import urllib.request
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-LOG = REPO / "logs" / "usage-log.csv"
 STAGES = REPO / "logs" / "usage-stages.jsonl"
 CREDS = pathlib.Path.home() / ".claude" / ".credentials.json"
 URL = "https://api.anthropic.com/api/oauth/usage"
-HEADER = ["Date", "Time (UTC)", "7d usage", "Session usage"]
 NOTES = pathlib.Path("C:/CORPUS/manage/bill-notes.md")
 MARKER = "<!-- newest first: a new block goes directly below this line -->"
 
@@ -61,31 +56,13 @@ def usage():
         return None, None
 
 
-def session(week, prior):
-    """This row's weekly reading less the row below it, in whole points; blank where either is unreadable or there is no row below. A negative difference means the weekly limit reset in between, so the reading itself is the usage since."""
-    pct = lambda v: int(v.rstrip("%")) if v.rstrip("%").isdigit() else None
-    w, p = pct(week), pct(prior or "")
-    if w is None or p is None:
-        return ""
-    return f"{w - p if w >= p else w}%"
-
-
-def write_csv(now, week, five):
-    cell = lambda v: "n/a" if v is None else f"{v:.0f}%"
-    rows = []
-    if LOG.exists():
-        with LOG.open(newline="", encoding="utf-8") as f:
-            rows = [r for r in csv.reader(f) if r][1:]
-    rows = [[now.strftime("%Y-%m-%d"), now.strftime("%H:%M"), cell(week)]] + [(r + [""] * 3)[:3] for r in rows]
-    rows = [r + [session(r[2], rows[i + 1][2] if i + 1 < len(rows) else None)] for i, r in enumerate(rows)]
-    with LOG.open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f, lineterminator="\n").writerows([HEADER] + rows)
-    return rows
-
-
-def outage_began(rows):
-    """True when the newest two rows are n/a and the one below them is not: the second n/a of an outage, so the alarm fires once per outage, not on every row after."""
-    na = lambda i: i < len(rows) and rows[i][2] == "n/a"
+def outage_began():
+    """True when the buffer's newest two readings are null and the one before them is not (or there is none): the second n/a of an outage tonight, so the alarm fires once."""
+    try:
+        lines = [json.loads(ln) for ln in STAGES.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    except (OSError, ValueError):
+        return False
+    na = lambda i: i < len(lines) and lines[-1 - i].get("seven_day") is None
     return na(0) and na(1) and not na(2)
 
 
@@ -102,7 +79,7 @@ def raise_alarm(now):
         n = int(re.search(r"Next message takes \*\*(\d+)\*\*", text).group(1))
         block = (f"## {n} · {now:%Y-%m-%d %H:%M} · OSINT usage log (R197){nl}{nl}"
                  f"- The plan-usage reading has come back n/a twice in a row, so R140's gate cannot stand work down above 70 % and nights run regardless. "
-                 f"Nothing is stopped. The endpoint is undocumented; `usage-log.py` and `logs/usage-log.csv` show the first missing reading.{nl}{nl}")
+                 f"Nothing is stopped. The endpoint is undocumented; `usage-log.py` and `logs/usage-stages.jsonl` show the first missing reading.{nl}{nl}")
         if MARKER not in text:
             raise ValueError("insertion marker not found")
         text = text.replace(MARKER + nl, MARKER + nl + block, 1)
@@ -141,7 +118,6 @@ def opened_above(pct, now=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
     ap.add_argument("--stage", metavar="NAME", help="record this reading in the per-stage buffer under NAME")
-    ap.add_argument("--csv", action="store_true", help="with --stage, also write the CSV row (without --stage the CSV row is the default)")
     ap.add_argument("--reset", action="store_true", help="with --stage, empty the buffer before recording")
     ap.add_argument("--opened-above", type=float, metavar="PCT", help="exit 1 if tonight's start reading is over PCT; reads the buffer, records nothing")
     a = ap.parse_args()
@@ -157,8 +133,7 @@ def main():
     week, five = usage()
     if a.stage:
         write_stage(a.stage, now, week, five, a.reset)
-    if a.csv or not a.stage:
-        if outage_began(write_csv(now, week, five)):
+        if outage_began():
             raise_alarm(now)
     shown = lambda v: "n/a" if v is None else f"{v:.1f}%"
     tail = f" · stage {a.stage}" if a.stage else ""

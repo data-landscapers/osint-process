@@ -160,7 +160,7 @@ Two broad angles per domain; this sweep loops *sources*, not countries. Keep the
 The standing tally line per `STATUS.md`:
 
 ```
-contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN
+contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN
 ```
 
 plus one sweep line: `daily sweep: staged N · dropped N · needs-clip N · window <start>→<end>`.

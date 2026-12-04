@@ -62,6 +62,6 @@ One `WIKI-SYNC` run at a time, and no other CC session writing to the vault whil
 
 Each pass writes its own terse `log.md` entry and status line; `WIKI-SYNC` neither suppresses nor duplicates that. **When Phase B is split into sub-agents**, no slice writes `log.md` — each returns what it changed to the parent, which folds every slice into this pass's single closing entry (`STATUS.md` → *The `log.md` entry*). At the end it appends **one** terse closing entry: which passes fired, rows drained, what (if anything) is still open, then the standing status line:
 
-`contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; housekeeping - NN ; rule-candidates - NN ; osint-notes - NN ; corpus-notes - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
+`contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 
 `python scripts/uncited-sources.py --recent 1` **should read 0** once this pass's Phase B has run — a source admitted since the last sync and cited by no page means Phase B missed one; write the delta it skipped.

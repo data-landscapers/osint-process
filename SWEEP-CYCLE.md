@@ -19,7 +19,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ### Budget and usage
 
-**Above 70 % seven-day usage at open, the maturity-study pulls wait a night, then the housekeeping job stands down; sweeps, news ingest, lint and rules never do** *(Bill, R148, 2026-10-27)*. The test is `usage-log.py --opened-above 70` on the night's `start` reading; no reading, no stand-down. `python scripts/usage-log.py` writes the plan's usage percentages: `--reset --stage start --csv` first, `--stage <name>` after each stage boundary into a git-ignored buffer the manifest reads, `--stage end --csv` after the last commit. It never fails the night.
+**Above 70 % seven-day usage at open, the maturity-study pulls wait a night; sweeps, news ingest, lint and rules never do** *(Bill, R148, 2026-10-27)*. The test is `usage-log.py --opened-above 70` on the night's `start` reading; no reading, no stand-down. `python scripts/usage-log.py` reads the plan's usage into a git-ignored buffer the manifest reads: `--reset --stage start` first, `--stage <name>` after each stage boundary, `--stage end` after the last commit. It never fails the night.
 
 ### What every sub-agent prompt carries
 
@@ -34,10 +34,10 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 **Commit at each stage boundary, never once at the end**, each preceded by `python scripts/assert-containment.py --stage <stage>`, never piped (its exit code gates) — exit 1 means do not commit; `--allow-extra <path>` commits outside a stage's set and is named in the log line. **`python scripts/stage-check.py --apply` runs over `new/` before the sweep commit**; what it reports and cannot fix, the parent fixes where the record shows the answer or leaves for ingest — a finding never holds the night.
 
 ```
-usage-log.py --reset --stage start --csv
+usage-log.py --reset --stage start
 pull-new-queue.py --apply --hold-above 70           # § Pulling C:\OSINT\new-queue\; studies wait above 70 %
 
-Exa canary, retried every 2 min, 5 attempts — on the fifth failure message Bill and skip every line marked [exa]; the rest of the night runs
+Exa canary, retried every 2 min, 5 attempts — on the fifth failure skip every line marked [exa]; the rest of the night runs
 arm stall-watch.py under Monitor, all night
 select day D; New-Start = now                                                      [exa]
 window from D's (old) Start                                                        [exa]
@@ -66,13 +66,11 @@ prune sweep-url_log.md before D's (old) Start (skip if blank) [exa] ; rotate-log
 close D: Prev Duration = Duration; Duration = now - New-Start (H:MM); Start = New-Start; End = now; clear New-Start   [exa]
 assert-containment.py --stage close --allow-extra lookups/rejected-urls.csv ; git commit ; usage-log.py --stage close
 
-usage-log.py --opened-above 70 && BACKLOG.md — one housekeeping job, oldest first; C:\OSINT\prepared\ work applied first
-assert-containment.py --stage housekeeping ; git commit ; usage-log.py --stage backlog
 RULES.md over reviews/rule-candidates.md — the parent's own work, no sub-agent
 assert-containment.py --stage rules --allow-extra <each process file amended> ; git commit ; usage-log.py --stage rules
 
-reader-visible change tonight (a new sweep list, source type or country, a taxonomy change, a bulk correction)? -> "Add to change log" note in C:\CORPUS\manage\corpus-notes.md
-usage-log.py --stage end --csv                      # after the night's LAST commit
+reader-visible change tonight (a new sweep list, source type or country, a taxonomy change, a bulk correction)? -> add the entry to C:\CORPUS\content\changelog.md (Corpus CLAUDE.md -> The change log), then commit it there by path and push
+usage-log.py --stage end                            # after the night's LAST commit
 cycle-manifest.py --pass "sweep cycle" --usage --drops --hygiene --count items_in=N --count admitted=N --count dropped=N --count screened=N --count screen_dropped=N --count pages_over_line=N
 git push
 export-process-mirror.py                            # a refusal goes on the closing line, never blocks
@@ -81,7 +79,7 @@ inventory.py                                        # C:\CORPUS\manage\inventory
 
 ## Step 0 — the Exa canary
 
-**First act after the queue pull**: `ToolSearch("select:mcp__claude_ai_Exa__web_search_exa")`, then one search: `"data protection Africa"`, `numResults: 1`, `objective: "confirm the search tool returns a result"`. **A failure is retried every two minutes, five attempts in all** *(Bill, 2026-11-16)*. **After the fifth, tell Bill at once**: a block in `C:\CORPUS\manage\bill-notes.md` and a `PushNotification`, each carrying the error as returned; `poll-loop.py` then reopens the night once, freshly, after the close. **Then the collecting half does not run and the processing half does** *(Bill, 2026-09-08)*: every `[exa]` line skips. **No fallback tool, no reduced sweep, no rotation move, no `--stamp`.** The fatal line, error verbatim: `**SWEEP-CYCLE** · FATAL: Exa canary <the error> after 5 attempts — sweeps skipped, Bill messaged`.
+**First act after the queue pull**: `ToolSearch("select:mcp__claude_ai_Exa__web_search_exa")`, then one search: `"data protection Africa"`, `numResults: 1`, `objective: "confirm the search tool returns a result"`. **A failure is retried every two minutes, five attempts in all** *(Bill, 2026-11-16)*. **After the fifth, the poll reopens the night once, freshly, after the close** (`poll-loop.py`), which is not Bill's to act on, so **a first opening sends no message** *(Bill, 2026-12-04)*. **Only a reopen** (its prompt ends `(reopen)`) **whose canary also fails tells Bill**: a block in `C:\CORPUS\manage\bill-notes.md` and a `PushNotification`, each carrying the error as returned. **Then the collecting half does not run and the processing half does** *(Bill, 2026-09-08)*: every `[exa]` line skips. **No fallback tool, no reduced sweep, no rotation move, no `--stamp`.** The fatal line, error verbatim: `**SWEEP-CYCLE** · FATAL: Exa canary <the error> after 5 attempts — sweeps skipped`.
 
 ## Pulling the queue, absorbing
 
@@ -99,7 +97,7 @@ inventory.py                                        # C:\CORPUS\manage\inventory
 
 ## The nightly close
 
-**Full lint, then one housekeeping job (`BACKLOG.md`), then the rules pass (`RULES.md`), with rules last** — every other pass reads the rules it writes, so none may run after it. All three run on a canary failure. An empty candidate queue says `no rule candidates` on the closing line. **The tail — change-log note, manifest, `usage-log.py`, push, process export — is the only push in this file.**
+**Full lint, then the rules pass (`RULES.md`), with rules last** — every other pass reads the rules it writes, so none may run after it. Both run on a canary failure. **No housekeeping job is worked here**: the one register, `C:\CORPUS\manage\corpus-housekeeping.md`, is drained by Corpus's `/cycle` after the manifest *(CORPUS housekeeping 111)*. An empty candidate queue says `no rule candidates` on the closing line. **The tail — change-log entry, manifest, `usage-log.py`, push, process export — is the only push in this file.**
 
 ## The cycle manifest
 
@@ -111,7 +109,7 @@ inventory.py                                        # C:\CORPUS\manage\inventory
 
 ## The process mirror
 
-`python scripts/export-process-mirror.py` after the final push copies the process layer to `data-landscapers/osint-process`. A refusal's ruling is a housekeeping or rules act.
+`python scripts/export-process-mirror.py` after the final push copies the process layer to `data-landscapers/osint-process`. A refusal's ruling is a rules act, or a job in `C:\CORPUS\manage\corpus-housekeeping.md`.
 
 ## The cycle log
 

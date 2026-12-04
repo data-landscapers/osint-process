@@ -29,7 +29,7 @@ fails at sign-in stays failed for the whole session, so the canary's in-session 
 opens a second session if the cycle logged its `FATAL: Exa canary` line after opening, the cycle
 has since finished (`cycle-manifest.json` rewritten after that line, `TAIL_GRACE` ago, so the
 tail's push and mirror are done), at least `RELAUNCH_AFTER` has passed since the failure, and
-the window is still open. Once a night:
+the window is still open. The reopen's prompt ends `(reopen)`, which is how its canary knows a failure now is the one to message Bill about *(Bill, 2026-12-04)*. Once a night:
 a second failure is the night's last word. The rerun is an ordinary "run the sweep cycle", so
 it repeats the processing half too, over queues the first run emptied.
 
@@ -66,7 +66,7 @@ START, STOP = dt.time(20, 0), dt.time(1, 0)
 RELAUNCH_AFTER = dt.timedelta(minutes=15)
 # The least time from the failed cycle's manifest to the relaunch: its push and mirror follow it.
 TAIL_GRACE = dt.timedelta(minutes=10)
-CANARY_FATAL = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) · \*\*SWEEP-CYCLE\*\* · FATAL: Exa canary")
+CANARY_FATAL = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?: \([^)]*\))?(?: \[[^\]]*\])? · \*\*SWEEP-CYCLE\*\* · FATAL: Exa canary")
 
 ROW = re.compile(r"^\|\s*\d+\s*\|")
 STAMP = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}")
@@ -221,7 +221,7 @@ def check() -> str:
         if not why:
             return "opened tonight, standing down"
         try:
-            open_claude("OSINT-CYCLE-2", PROMPT)
+            open_claude("OSINT-CYCLE-2", PROMPT + " (reopen)")
         except OSError as e:
             return f"relaunch failed, retrying next check · {e}"
         with open(CLAIM, "a", encoding="utf-8") as fh:
