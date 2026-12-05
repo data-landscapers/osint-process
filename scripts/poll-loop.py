@@ -207,10 +207,11 @@ def open_claude(title: str, prompt: str) -> None:
 
     Since 2026-12-02 it runs on CORPUS's laptop and Claude account, with no `.claude/` folder in
     the vault: what that folder held is here. The cycle is unattended, so it may never ask; it
-    skips permission prompts, as the folder's `bypassPermissions` did."""
+    skips permission prompts, as the folder's `bypassPermissions` did. The parent runs on Sonnet
+    and steps Phase A up to Opus on the spawn (`SWEEP-CYCLE.md` -> *Model*, Bill, 2026-12-05)."""
     subprocess.Popen(["wt.exe", "-w", "main", "new-tab", "--title", title, "-d", ROOT,
                       "pwsh", "-NoExit", "-Command",
-                      f"claude -n {title.lower()} --disallowed-tools AskUserQuestion --model opus --dangerously-skip-permissions '{prompt}'"])
+                      f"claude -n {title.lower()} --disallowed-tools AskUserQuestion --model sonnet --dangerously-skip-permissions '{prompt}'"])
 
 
 def check() -> str:

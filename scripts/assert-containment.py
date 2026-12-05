@@ -57,7 +57,7 @@ STAGES = {
     # The sweep/ globs are the parent's own ingest wiring — its brief, slice lists, the
     # slices' rows files and ingest's drop log — which every cycle commits with this stage.
     "ingest": (["new", "raw", "wiki", "outputs", "reviews", "logs", "lookups", "index",
-                "sweep/_ingest-*", "sweep/ingest-lists-*", "sweep/ingest/*"],
+                "sweep/_ingest-*", "sweep/ingest-lists-*", "sweep/ingest-rows-*", "sweep/ingest/*"],
                "ingest is the one door into raw/, plus the compiles it fires"),
     "lint":  (["*"],
               "lint fixes what it finds, anywhere but the process files"),

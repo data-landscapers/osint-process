@@ -12,6 +12,7 @@ africa50,Africa50,MULTI,multilateral,https://www.africa50.com,true
 africagrow,Mastercard Foundation / AfricaGrow,DEU,bilateral-dfi,,false
 african-capital-alliance,African Capital Alliance,NGA,private,https://www.aca-web.com,true
 african-development-bank,African Development Bank (AfDB),MULTI,multilateral,https://www.afdb.org,true
+african-development-fund,African Development Fund (ADF),MULTI,multilateral,https://www.afdb.org,true
 african-infrastructure-investment-managers,African Infrastructure Investment Managers (AIIM),ZAF,private,https://www.aiimafrica.com,true
 african-startup-fund-algeria,African Startup and Young Innovators Financing Fund (Algeria),DZA,domestic-state,,true
 africell-sierra-leone,Africell Sierra Leone,GBR,private,https://www.africell.sl,false
@@ -225,6 +226,7 @@ right-to-information-commission-ghana,Right to Information Commission (Ghana),GH
 rockefeller-foundation,Rockefeller Foundation,USA,foundation,https://www.rockefellerfoundation.org,false
 roha,Roha Group,USA,private,https://www.rohagroup.com,false
 rura-rwanda,Rwanda Utilities Regulatory Authority (RURA),RWA,domestic-state,https://rura.rw,true
+savanna-telecom-africa,Savanna Telecom (Africa) Limited,,private,https://savannafibre.com,
 sida,Sida,SWE,bilateral-agency,https://www.sida.se,false
 sierra-leone-ministry-of-finance,Ministry of Finance (Sierra Leone),SLE,domestic-state,https://mof.gov.sl,true
 sifem,SIFEM,CHE,bilateral-dfi,https://www.sifem.ch,false

@@ -15,7 +15,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ### Model
 
-**Screening runs on Sonnet; everything else on Opus** *(Bill, 2026-09-18)*. Start the session on `--model opus`; **the sweep-stage batches name `sonnet` on the spawn and are the only spawns that name a model.**
+**Ingest runs on Opus; everything else on Sonnet** *(Bill, 2026-12-05)*: Phase A failed its Sonnet trial on 2026-12-02, and nothing else needs Opus. The session starts on `--model sonnet`; **every `INGEST` Phase A slice, the catch's included, names `opus` on the spawn, and no other spawn names a model.**
 
 ### Budget and usage
 
@@ -42,19 +42,19 @@ arm stall-watch.py under Monitor, all night
 select day D; New-Start = now                                                      [exa]
 window from D's (old) Start                                                        [exa]
 
-SWEEP-DAILY-LIST, SWEEP-DAILY-OFFLIST              stage-only, batched, sonnet     [exa]
-SWEEP-CITATIONS                                    one sub-agent, sonnet; writes C:\CORPUS\manage\citations.csv, not new/   [exa]
-D's unprefixed Jobs, in order                      stage-only, batched, sonnet; unbuilt -> "Day D: <NAME> not built" in C:\CORPUS\manage\osint-log.md   [exa]
+SWEEP-DAILY-LIST, SWEEP-DAILY-OFFLIST              stage-only, batched             [exa]
+SWEEP-CITATIONS                                    one sub-agent; writes C:\CORPUS\manage\citations.csv, not new/   [exa]
+D's unprefixed Jobs, in order                      stage-only, batched; unbuilt -> "Day D: <NAME> not built" in C:\CORPUS\manage\osint-log.md   [exa]
 stage-check.py --apply
 assert-containment.py --stage sweep ; git commit ; usage-log.py --stage sweep
 
-INGEST Phase A, once, lean form, both lanes open   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
+INGEST Phase A, once, lean form, both lanes open, opus   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
 cycle-manifest.py --stamp                           parent-measured sweep_closed/ingest_started   [exa]
 assert-containment.py --stage ingest ; git commit ; usage-log.py --stage ingest
 
 D's @-prefixed Jobs, in order                                                     [exa]
 quick lint ; RECONCILE if open/ has items [exa] ; ACQUIRE if acquisitions.md has open lines [exa]
-INGEST Phase A over any catch reconcile/acquire staged, before Phase B
+INGEST Phase A (opus) over any catch reconcile/acquire staged, before Phase B
 WIKI-SYNC: Phase B if logs/ingest-pending-writes.md is non-empty, then the rotation (R191)
 usage-log.py --opened-above 70 && wiki/blind-classify.md   # 30 of tonight's admissions read blind (R189)
 full lint's batched checks ; prune-dated.py --apply --today <New-Start's date>   # never the clock: a night runs past midnight
