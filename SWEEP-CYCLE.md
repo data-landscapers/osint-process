@@ -50,6 +50,7 @@ assert-containment.py --stage sweep ; git commit ; usage-log.py --stage sweep
 
 INGEST Phase A, once, lean form, both lanes open, opus   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
 cycle-manifest.py --stamp                           parent-measured sweep_closed/ingest_started   [exa]
+bill-picks.py --fill                                settles Bill's root picks ingest left blank
 assert-containment.py --stage ingest ; git commit ; usage-log.py --stage ingest
 
 D's @-prefixed Jobs, in order                                                     [exa]

@@ -4,7 +4,7 @@ pull-new-queue.py — move CORPUS's finished batches from `C:\OSINT\new-queue\` 
 
 **Why it exists.** `C:\OSINT\new-queue\` was a hand-carry: CORPUS staged, Bill moved the files into `OSINT\new\`, and a batch waited on his hands *(2026-08-20)*. Strategic review 4 retired that (ruling R8, register R09, 2026-09-17): the cycle pulls a batch itself, and ingest still decides admission — pulling is delivery, not endorsement.
 
-**What it pulls.** Every top-level folder of `C:\OSINT\new-queue\` that carries a `READY` file. CORPUS writes `READY` last, so a folder without one is a batch still being written and is left alone. **Once a folder's files are all in `new/`, the folder is deleted** *(Bill, 2026-09-21, `osint-notes` 158 — the `delivered-YYYY-MM-DD` marker it used to leave is retired)*, so the queue shows only work not yet delivered; a folder still holding nothing but an old marker is deleted on sight. **Loose files at the root are pulled too** *(Bill, 2026-09-21, `osint-notes` 155)*: the root is where Bill drops items by hand, CORPUS never writes there, so every root file is his. They take the **news lane** — no `sweep_batch:` is inserted — and a file **modified in the last ten minutes is left for the next run**, because it may still be saving.
+**What it pulls.** Every top-level folder of `C:\OSINT\new-queue\` that carries a `READY` file. CORPUS writes `READY` last, so a folder without one is a batch still being written and is left alone. **Once a folder's files are all in `new/`, the folder is deleted** *(Bill, 2026-09-21, `osint-notes` 158 — the `delivered-YYYY-MM-DD` marker it used to leave is retired)*, so the queue shows only work not yet delivered; a folder still holding nothing but an old marker is deleted on sight. **Loose files at the root are pulled too** *(Bill, 2026-09-21, `osint-notes` 155)*: the root is where Bill drops items by hand, CORPUS never writes there, so every root file is his. They take the **news lane** — no `sweep_batch:` is inserted — each is entered in `logs/bill-picks.csv` (`bill-picks.py`), and a file **modified in the last ten minutes is left for the next run**, because it may still be saving.
 
 **Where it puts it.** Flat into `new/`, which is how every producer stages (`STATUS-ACQUIRE.md` → *Staging*): a filler batch's `baseline/` and `progress/` subfolders flatten with it. A name already in `new/` is not overwritten — the file stays in the queue, is named in the output, and the folder is kept with its `READY`, so the next night retries it. A byte-identical file already in `new/` is a previous interrupted pull: the queue's copy is removed and counted as delivered.
 
@@ -39,6 +39,9 @@ _spec.loader.exec_module(_lane)
 _uspec = _util.spec_from_file_location("usage_log", os.path.join(os.path.dirname(os.path.abspath(__file__)), "usage-log.py"))
 _usage = _util.module_from_spec(_uspec)
 _uspec.loader.exec_module(_usage)
+_bspec = _util.spec_from_file_location("bill_picks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bill-picks.py"))
+_picks = _util.module_from_spec(_bspec)
+_bspec.loader.exec_module(_picks)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -106,6 +109,7 @@ def loose(queue, apply, new):
             if dest.read_bytes() == data:
                 if apply:
                     src.unlink()
+                    _picks.record_pull(src.name, data)
                 moved += 1
             else:
                 blocked.append(src.name)
@@ -119,6 +123,7 @@ def loose(queue, apply, new):
                 continue
             tmp.replace(dest)
             src.unlink()
+            _picks.record_pull(src.name, data)
         moved += 1
     return moved, waiting, blocked
 
