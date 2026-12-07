@@ -329,6 +329,7 @@ agronewsguinee.net,Agronews Guinée,newspaper,GIN
 agrotech.space,AgroTech Space,trade,XAF
 agsa.co.za,Auditor-General of South Africa,government,ZAF
 ahoraeg.com,AhoraEG,newspaper,GNQ
+ahotoronline.com,Ahotor 92.3 FM,newspaper,GHA
 ahouevinfo.tg,Ahouévi Info,newspaper,TGO
 ahram.org.eg,Al-Ahram,newspaper,EGY
 ahri.gov.et,Armauer Hansen Research Institute,government,ETH
@@ -395,6 +396,7 @@ alawdanews.com,العودة نيوز,newspaper,
 alayaminfo.com,AL-Ayam,newspaper,TCD
 albaladmedia.com,Albalad Media,newspaper,TCD
 albawaba.com,Al Bawaba,newspaper,JOR
+albawabhnews.com,Al Bawaba News,newspaper,EGY
 alberonsy.com,الجريدة الرسمية,government,EGY
 alborsaanews.com,Al Borsa News,newspaper,EGY
 album-social.com,Album Social,newspaper,CMR
@@ -1195,6 +1197,7 @@ cdn-website.com,Integral Governance Solutions,company,
 cdp.sn,Commission de Protection des Données Personnelles,government,SEN
 cdpi.dev,Centre for Digital Public Infrastructure,thinktank,
 ceb.mu,CEB Fibernet,company,MUS
+cedimo.gov.mz,"Centro Nacional de Documentação e Informação de Moçambique",government,MOZ
 cedsif.gov.mz,CEDSIF,government,MOZ
 cefod-tchad.org,CEFOD,ngo,TCD
 cegkenya.org,Centre for Economic Governance,thinktank,KEN
@@ -1857,6 +1860,7 @@ doingbusiness.org,World Bank,igo,XGL
 domaines.gov.mr,"Direction Générale des Domaines et du Patrimoine de l'État, Mauritanie",government,MRT
 domainetat.tn,"Ministère des Domaines de l'État et des Affaires Foncières, Tunisie",government,TUN
 donga.com,Donga,newspaper,KOR
+doranmediass.com,Doran Vision Media,newspaper,SSD
 doseco.cd,DosEco,newspaper,COD
 dossiersefactos.com,Dossiers & Factos,newspaper,AGO
 dostor.org,الدستور,newspaper,EGY
@@ -2101,6 +2105,7 @@ elaard.com,Elaard,newspaper,EGY
 elair-avocat.com,Zied El Air,company,TUN
 elandsys.com,Elandsys,self,MUS
 elannews.com,ElanNews,newspaper,
+elaws.gov.bw,Botswana e-Laws,government,BWA
 elbalad.news,صدى البلد,newspaper,EGY
 elbcnews.com,ELBC,newspaper,LBR
 elconfidencial.com,El Confidencial,newspaper,ESP
@@ -2132,6 +2137,7 @@ elmourageb.com,Al Mouraqib,newspaper,MRT
 elmwatin.com,El Mwatin,newspaper,DZA
 elmydannews.com,الميدان نيوز,newspaper,
 elpais.com,El País,newspaper,ESP
+elparlman.com,البرلمان,newspaper,EGY
 elsenburg.com,Western Cape Department of Agriculture,government,ZAF
 eltumipartners.com,Eltumi Partners,company,
 elvetach.info,Elvetach,newspaper,MRT
@@ -3155,6 +3161,7 @@ imvf.org,Instituto Marquês de Valle Flôr,ngo,PRT
 ina-elections.dz,Autorité Nationale Indépendante des Élections,government,DZA
 inacom.gov.ao,INACOM,government,AGO
 inafran.ru,Inafran,newspaper,RUS
+inafrika.co.tz,InAfrika,newspaper,TZA
 inage.gov.mz,Instituto Nacional de Governo Electrónico,government,MOZ
 inai.tn,Instance Nationale d'Accès à l'Information,government,TUN
 inam.gov.mz,INAM,government,MOZ
@@ -3731,8 +3738,10 @@ lawethiopia.com,Federal Negarit Gazette,government,ETH
 lawethiopiacomment.wordpress.com,Law Ethiopia Comment,self,ETH
 lawjournal.digital,Journal of Digital Technologies and Law,academic,RUS
 lawlab.africa,Law Lab Africa,ngo,XAF
+lawlibrary.org.za,South African Legal Information Institute law library (lawlibrary.org.za),government,ZAF
 laws.africa,Laws.Africa,ngo,ZAF
 lawsociety.ly,المجمع القانوني الليبي,government,LBY
+lawyard.org,Lawyard,trade,NGA
 lawyershub.org,Lawyers Hub,thinktank,KEN
 lbc-global.com,LBC,company,
 lc.gov.gh,"Lands Commission, Ghana",government,GHA
@@ -4039,6 +4048,7 @@ manara.td,Manara Radio Télévision,newspaper,TCD
 manassa.news,Al Manassa,newspaper,EGY
 manchester.ac.uk,University of Manchester,academic,GBR
 mansabanko.gm,Mansa Banko Online,newspaper,GMB
+manshurat.org,Manshurat,ngo,EGY
 manzinicity.co.sz,Manzini City Council,government,SWZ
 mapbiomas.org,MapBiomas,ngo,BRA
 mapsinitiative.org,MAPS Initiative,igo,CIV
@@ -4136,6 +4146,7 @@ mediaelles.com,Media Elles,newspaper,
 mediaguinee.com,Mediaguinee,newspaper,GIN
 medianama.com,MediaNama,trade,IND
 mediapost.com,MediaPost,trade,USA
+mediapuntland.org,Media Association of Puntland,ngo,SOM
 mediarightsagenda.org,Media Rights Agenda,ngo,NGA
 medias-ccifi.org,CCIFI Moçambique,ngo,MOZ
 medias.africa,Medias Africa,newspaper,XAF
@@ -4457,6 +4468,7 @@ mopse.gov.zw,"Ministry of Primary and Secondary Education, Zimbabwe",government,
 mopt.gov.lr,"Ministry of Posts and Telecommunications, Liberia",government,LBR
 mordorintelligence.com,Mordor Intelligence,company,IND
 moroccoworldnews.com,Morocco World News,newspaper,MAR
+mosaiquefm.net,Mosaique FM,newspaper,TUN
 mosaiqueguinee.com,Mosaïque Guinée,newspaper,GIN
 moseskemibaro.com,Moses Kemibaro,self,KEN
 mosip.io,MOSIP,academic,IND
@@ -4668,6 +4680,7 @@ ndjonisango.com,Ndjoni Sango,newspaper,CAF
 ndma.gov.sl,National Disaster Management Agency,government,SLE
 ndpc.gov.gh,National Development Planning Commission,government,GHA
 ndpc.gov.ng,Nigeria Data Protection Commission,government,NGA
+ndr.org.ng,Nigerian Democratic Report,newspaper,NGA
 ndrc.gov.cn,National Development and Reform Commission,government,CHN
 ndtvprofit.com,NDTV Profit,newspaper,IND
 nebe.org.et,National Election Board of Ethiopia,government,ETH
@@ -4854,6 +4867,7 @@ nps.go.tz,"National Prosecutions Service, Tanzania",government,TZA
 nra.gov.sl,"National Revenue Authority, Sierra Leone",government,SLE
 nra.gov.ss,"National Revenue Authority, South Sudan",government,SSD
 nrb.gov.mw,National Registration Bureau,government,MWI
+nrc.nl,NRC,newspaper,NLD
 nrc.no,Norwegian Refugee Council,ngo,NOR
 nrdcompanies.com,NRD Companies,company,LTU
 nrep.ug,Uganda Energy Access Project,government,UGA
@@ -5045,6 +5059,7 @@ orbitaltoday.com,Orbital Today,trade,GBR
 orbiteinfo.com,Orbite Info,newspaper,
 orfamerica.org,ORF America,thinktank,USA
 orfonline.org,Observer Research Foundation,thinktank,IND
+oriinfos.com,Öri Infos,newspaper,TGO
 orisonlegal.com,Orison Legal,company,
 ortb.bj,ORTB,newspaper,BEN
 ortelge.com,ORTEL,government,GNQ
@@ -5448,6 +5463,7 @@ rbm.mw,Reserve Bank of Malawi,government,MWI
 rbz.co.zw,Reserve Bank of Zimbabwe,government,ZWE
 rca.ac.rw,Rwanda Coding Academy,academic,RWA
 rcaap.pt,RCAAP,academic,PRT
+rcsprwanda.org,Rwanda Civil Society Platform,ngo,RWA
 rcv.co.zm,Radio Christian Voice,newspaper,ZMB
 rcz.ac.zw,Research Council of Zimbabwe,government,ZWE
 rdb.rw,Rwanda Development Board,government,RWA
@@ -5949,6 +5965,7 @@ sosmediasburundi.org,SOS Médias Burundi,newspaper,BDI
 sotehub.com,Sote Hub,ngo,
 sotheycan.org,So They Can,ngo,AUS
 soutalwatan.net,Sout Al Watan,newspaper,SDN
+southafricatoday.net,South Africa Today,newspaper,ZAF
 southafritac.org,IMF AFRITAC South,igo,MUS
 southernafricalitigationcentre.org,Southern Africa Litigation Centre,ngo,ZAF
 southernafricantimes.com,Southern African Times,newspaper,ZAF
@@ -6152,6 +6169,7 @@ talatala.cd,Talatala,ngo,COD
 talkafrica.co.ke,Talk Africa,newspaper,KEN
 tamisemi.go.tz,President's Office - Regional Administration and Local Government,government,TZA
 tamwilcom.ma,TAMWILCOM,government,MAR
+tanaforum.org,Tana Forum Secretariat (IPSS),thinktank,ETH
 tanagerintl.org,Tanager International,ngo,
 tandfonline.com,Taylor & Francis Online,academic,GBR
 tangermed.ma,Groupe Tanger Med,company,MAR
@@ -6339,9 +6357,11 @@ theconversation.com,The Conversation,academic,AUS
 thecooperator.news,The Cooperator News,newspaper,USA
 thecuberesearch.com,theCUBE Research,company,USA
 thedailycircular.ng,The Daily Circular,newspaper,NGA
+thedailysearchlight.com,The Daily Searchlight,newspaper,GHA
 thedatasphere.org,Datasphere Initiative,thinktank,XGL
 thedawn.com.ss,The Dawn,newspaper,SSD
 thedawnrwanda.com,The Dawn Rwanda,newspaper,RWA
+thedaylight.org,The DayLight,newspaper,LBR
 thedispatch.com,The Dispatch,newspaper,USA
 thedjeuce.co.zw,The Djeuce,newspaper,ZWE
 thedtic.gov.za,"Department of Trade, Industry and Competition",government,ZAF
@@ -6415,6 +6435,7 @@ thepost.co.ls,The Post,newspaper,LSO
 theppppost.com,The PPP Post,newspaper,XAF
 thepresidency.gov.za,"The Presidency, South Africa",government,ZAF
 theprojectsbw.com,The Projects BW,newspaper,BWA
+theradiocommunity.org,The Radio Community,newspaper,SSD
 theregister.com,The Register,trade,GBR
 thereporter.co.ls,The Reporter,newspaper,LSO
 thereporterethiopia.com,The Reporter,newspaper,ETH
@@ -6605,6 +6626,7 @@ tuniscope.com,Tuniscope,newspaper,TUN
 tunisia-estonia.com,Tunisia-Estonia,government,TUN
 tunisiaonlinenews.com,Tunisia Online News,newspaper,TUN
 tunisiatv.tn,Tunisia TV,newspaper,TUN
+tunisie-telegraph.com,Tunisie Telegraph,newspaper,TUN
 tunisie-tribune.com,Tunisie Tribune,newspaper,TUN
 tunisie.fr,Tunisie.fr,newspaper,TUN
 tunisie.gov.tn,"Présidence du Gouvernement, Tunisie",government,TUN
@@ -7025,6 +7047,7 @@ zanzibarassembly.go.tz,Zanzibar House of Representatives,government,TZA
 zapd.org.zm,Zambia Agency for Persons with Disabilities,government,ZMB
 zaqa.gov.zm,Zambia Qualifications Authority,government,ZMB
 zataz.com,ZATAZ,trade,FRA
+zaviyeinsight.com,Zaviye Strategic Studies Institute,thinktank,IRN
 zawya.com,Zawya,trade,ARE
 zbcnews.co.zw,ZBC News,newspaper,ZWE
 zccm-ih.com.zm,ZCCM Investments Holdings,company,ZMB

@@ -6,7 +6,7 @@ bill-picks.py — the ledger of the items Bill drops by hand at the root of `C:\
 sources the sweeps should be monitoring; and an item he loads that the vault already holds
 should be recorded as a duplicate of that record, not silently dropped.
 
-**The ledger** is `logs/bill-picks.csv`, one row a file:
+**The ledger** is `C:\CORPUS\manage\bill-picks.csv` *(moved from `logs/`, Bill, 2026-12-07)*, one row a file:
 `pulled,file,url,domain,outcome,record,held,note`.
 - `pull-new-queue.py --apply` writes the first four when it moves a root file into `new/`,
   reading `url:` (or `source:`, the web clipper's key) from a `.md` file's frontmatter.
@@ -42,7 +42,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-LEDGER = REPO / "logs" / "bill-picks.csv"
+LEDGER = pathlib.Path(r"C:\CORPUS\manage\bill-picks.csv")  # in the share, where Bill reads it (2026-12-07)
 URL_LOG = REPO / "logs" / "sweep-url_log.md"
 URL_INDEX = REPO / "lookups" / "raw-url-index.csv"
 DROP_LOGS = str(REPO / "sweep" / "ingest" / "drop-log-*.csv")

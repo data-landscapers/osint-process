@@ -114,6 +114,9 @@ def main():
     a = ap.parse_args()
 
     index = {n[:-3]: p for n, p in raw_sources(RAW)}
+    for n in (os.listdir("new") if os.path.isdir("new") else []):
+        if n.endswith(".md"):
+            index.setdefault(n[:-3], os.path.join("new", n))    # step 3a runs before the step-11 move
     ok = noop = 0
     refused = []
     for raw_line in open(a.patch, encoding="utf-8"):
@@ -124,7 +127,7 @@ def main():
         slug, hero = rec["slug"], rec.get("hero", "")
         path = index.get(slug)
         if not path:
-            refused.append((slug, "no such source in raw/"))
+            refused.append((slug, "no such source in raw/ or new/"))
             continue
         text, _ = read(path)
         new, note = apply(text, hero)

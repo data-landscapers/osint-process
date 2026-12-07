@@ -99,7 +99,7 @@ Move it to **`raw/YYYY/`**, prefixed `YYYY-MM-DD` from `published`; an artefact 
 
 **Append its deltas to `logs/ingest-pending-writes.md`**, one line per affected **subject**, exactly `` - `subject` — [[slug]] — what to write `` (em dashes; `status.py` and `WIKI-SYNC.md` count only that shape). **A delta never asserts an absence the slice has not just checked**: re-grep `raw/` and the URL index by document identity first; say what was checked and when.
 
-**At disposition, per item, never batched**: `url-log-append.py {admitted|dropped|contradiction|acquisition} URL`; an admission adds `--ingest`, `raw-url-index.py --append URL FILE PUBLISHED` and, for a binary, `artefact-md5-index.py --append <artefact>`. **A drop carries its code and batch** — `url-log-append.py dropped --code CODE --batch <sweep_batch:> URL`, the code from `intake.md` §7. **Bill's picks** (`logs/bill-picks.csv`) also get `bill-picks.py --settle FILENAME OUTCOME`, `--held <slug>` on a duplicate.
+**At disposition, per item, never batched**: `url-log-append.py {admitted|dropped|contradiction|acquisition} URL`; an admission adds `--ingest`, `raw-url-index.py --append URL FILE PUBLISHED` and, for a binary, `artefact-md5-index.py --append <artefact>`. **A drop carries its code and batch** — `url-log-append.py dropped --code CODE --batch <sweep_batch:> URL`, the code from `intake.md` §7. **Bill's picks** (`C:\CORPUS\manage\bill-picks.csv`) also get `bill-picks.py --settle FILENAME OUTCOME`, `--held <slug>` on a duplicate.
 
 # Ending the run
 
