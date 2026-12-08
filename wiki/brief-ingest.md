@@ -11,7 +11,7 @@ Your spawn names one list file: its paths are yours, none other. Never enumerate
 
 ## Shared registers
 
-- `logs/sweep-url_log.md` — **you** write it, at each disposition, only through `url-log-append.py` (an admission carries `--ingest`, a drop `--code` and `--batch`, step 11). A file named in `C:\CORPUS\manage\bill-picks.csv` also gets `bill-picks.py --settle <filename>` (step 11).
+- `osint-logs/sweep-url_log.md` — **you** write it, at each disposition, only through `url-log-append.py` (an admission carries `--ingest`, a drop `--code` and `--batch`, step 11). A file named in `C:\CORPUS\corpus-manage\bill-picks.csv` also gets `bill-picks.py --settle <filename>` (step 11).
 - **The parent** writes every other register; no index `--append`. Your rows go to a slice-named file, one heading per register, and you return its path (`INGEST.md` → *The shape, the slicing*). New `publications.csv` rows: that file's `## publications`, as `domain,publication,kind,country`.
 - Remove only your own rows, by their text; no whole-file formatter over a register.
 - **A held carrier's `hub_line_sources:` or `cite_through:` is yours** where your disposition needs it: re-read it just before writing and merge into its one key, never a second.
@@ -30,7 +30,7 @@ Your spawn names one list file: its paths are yours, none other. Never enumerate
 
 ## Never
 
-- Write `C:\CORPUS\manage\osint-log.md` or `reviews/rule-candidates.md` — put it in your return.
+- Write `C:\CORPUS\corpus-manage\osint-log.md` or `reviews/rule-candidates.md` — put it in your return.
 - Edit a root process file, `CLAUDE.md` or any `wiki/` spec.
 - Run a git command that writes (plain `mv`/`rm`, never `git mv`/`git rm`), or any tree-wide one.
 - Spawn a sub-agent, or wait on a prompt: take the conservative option.

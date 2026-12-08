@@ -20,7 +20,7 @@ if, after `pdftotext` and its flags, something is left -- a file, `-`, a pipe, a
 four rows"), which is prose; the standing rule in `BUDGET-EXTRACT.md` section 1 covers
 those. Python `subprocess` argument lists are checked as invocations always.
 
-`raw/`, `sweep/`, `logs/`, `reviews/` and `wiki/` are never read: those record what was
+`raw/`, `sweep/`, `osint-logs/`, `reviews/` and `wiki/` are never read: those record what was
 run, not what to run, and `raw/` is immutable besides.
 
 Usage:  python scripts/lint-pdftotext-enc.py [--list]
@@ -33,7 +33,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {".git", "raw", "sweep", "logs", "reviews", "wiki", "new", "new-budget",
+SKIP = {".git", "raw", "sweep", "osint-logs", "reviews", "wiki", "new", "new-budget",
         "budget-archive", "outputs", "scratchpad", "__pycache__", "archive"}
 
 SPAN = re.compile(r"`([^`\n]+)`")

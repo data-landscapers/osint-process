@@ -27,7 +27,7 @@ title: The OSINT process mirror
 
 The transparency claim Corpus needs to be able to make is *anyone can read and verify how this base is built*. A published mirror satisfies that in full. A repository split would additionally allow someone to fork the process layer and run it against their own corpus — a capability nobody has asked for, bought at a price paid on every commit thereafter.
 
-The price is measurable. The process layer is 183 tracked files and 2.4 MB against a repository of 17,407 tracked files; the bytes are nothing. The coupling is not: `raw/` is named 417 times across 97 process files, `wiki/` 243 times, `logs/` 203, `reviews/` 142, `sweep/` 94 — roughly 1,100 path references that would cross a repository boundary. Twenty scripts locate the vault with `ROOT = os.path.dirname(...)`, which is to say *the root is my parent's parent*, and that stops being true the moment there are two roots. Fixing it properly means a `paths.py` carrying `VAULT` and `PROCS` from the environment and rewiring 94 scripts through it. That is three to five sessions of work, and then a permanent tax: every change touching both layers becomes two commits in two repositories, and OSINT acquires a third boundary on top of the two it already maintains with Corpus.
+The price is measurable. The process layer is 183 tracked files and 2.4 MB against a repository of 17,407 tracked files; the bytes are nothing. The coupling is not: `raw/` is named 417 times across 97 process files, `wiki/` 243 times, `osint-logs/` 203, `reviews/` 142, `sweep/` 94 — roughly 1,100 path references that would cross a repository boundary. Twenty scripts locate the vault with `ROOT = os.path.dirname(...)`, which is to say *the root is my parent's parent*, and that stops being true the moment there are two roots. Fixing it properly means a `paths.py` carrying `VAULT` and `PROCS` from the environment and rewiring 94 scripts through it. That is three to five sessions of work, and then a permanent tax: every change touching both layers becomes two commits in two repositories, and OSINT acquires a third boundary on top of the two it already maintains with Corpus.
 
 A mirror costs about half a session and nothing thereafter.
 
@@ -72,7 +72,7 @@ So: `scripts/export-process-mirror.py` in OSINT, run at `SWEEP-CYCLE` close, on 
 
 **Compiled wiki content.** `wiki/concepts/` (38), `wiki/places/` (62), `wiki/intersections/` (661), `places-index.md`, `topics-index.md`. This is the *product*, not the process. It is also the seam that would have been hardest to place in a repository split, and the mirror makes it cheap: the folder is filtered at file level by an explicit list of thirteen names, which no split could have done without physically moving files apart.
 
-**Operational records.** `logs/`, `reviews/`. In-flight state — open contradictions, the fetch list, post-run notes, the decision registers. Nobody verifying the method needs them, and they name work that is not finished. Both `CLAUDE.md` files already treat these as internal on both sides of the Corpus boundary; the same judgement holds against the public.
+**Operational records.** `osint-logs/`, `reviews/`. In-flight state — open contradictions, the fetch list, post-run notes, the decision registers. Nobody verifying the method needs them, and they name work that is not finished. Both `CLAUDE.md` files already treat these as internal on both sides of the Corpus boundary; the same judgement holds against the public.
 
 **Two lookups, on the vocabulary-versus-derived line.** `raw-url-index.csv` (13,426 rows) is the private corpus in index form and is withheld without argument. `rejected-urls.csv` (158 rows of URL, reason and date) is the marginal call: it is corpus-derived, so it falls on the withheld side of the stated rule, but it is also the single best evidence that the scope rule is applied rather than merely written down. **Withheld, and this is the one line in the manifest most worth overruling.**
 
@@ -80,7 +80,7 @@ So: `scripts/export-process-mirror.py` in OSINT, run at `SWEEP-CYCLE` close, on 
 
 ### One thing the manifest deliberately does not do
 
-**It does not rewrite paths.** The published files will say `C:\CORPUS`, `X:\new-queue\`, `C:\Users\bill\OSINT`. That is honest — this is one half of a two-repository system driven from one machine, and a mirror that scrubbed the evidence of that would be describing a system that does not exist. A reader who wants to run any of it will have to supply their own paths, and the README says so.
+**It does not rewrite paths.** The published files will say `C:\CORPUS`, `X:\osint-new-queue\`, `C:\Users\bill\OSINT`. That is honest — this is one half of a two-repository system driven from one machine, and a mirror that scrubbed the evidence of that would be describing a system that does not exist. A reader who wants to run any of it will have to supply their own paths, and the README says so.
 
 ## The safety gate
 

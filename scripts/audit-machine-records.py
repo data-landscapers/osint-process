@@ -22,8 +22,8 @@ Families: finance-load (finance_origin/deal_id/amount_total/budget_stage) |
 script's only defect table was a figure in a document, so nothing could tell whether
 the number was rising: an audit that leaves no series cannot detect deterioration,
 only report a level. `--persist` appends one dated row to
-`logs/machine-record-audit.csv` and rewrites the per-file list to
-`logs/machine-record-audit-defects.csv`, then **exits non-zero if any defect class
+`osint-logs/machine-record-audit.csv` and rewrites the per-file list to
+`osint-logs/machine-record-audit-defects.csv`, then **exits non-zero if any defect class
 rose against the previous row**. That is LINT check #21, run at the cycle close.
 
 One append-only series, not a file per night: the series IS the artefact — a row is
@@ -157,14 +157,14 @@ def truncated(body, fam):
         return "3a finance description ends without terminal stop"
     return None
 
-SERIES = os.path.join("logs", "machine-record-audit.csv")
-DEFECTS = os.path.join("logs", "machine-record-audit-defects.csv")
+SERIES = os.path.join("osint-logs", "machine-record-audit.csv")
+DEFECTS = os.path.join("osint-logs", "machine-record-audit-defects.csv")
 # Class-3 hits a run has read and found complete — the heuristic's known false positives
 # (an email TLD or dispatch code read as a dangling word, a truncated teaser lede above a
 # complete body, an IATI description published without a full stop). `file,cleared,reason`;
 # a listed file is never counted again, so the gate stops re-reporting a record already
 # inspected instead of every run re-adjudicating it.
-CLEARED = os.path.join("logs", "machine-record-audit-cleared.csv")
+CLEARED = os.path.join("osint-logs", "machine-record-audit-cleared.csv")
 # The defect classes, in the order they are carried in the series. Adding a class
 # means adding a column here; the reader tolerates an older row missing it.
 COLS = ["1 finance date_source:proxy", "2 empty entities[]", "3 truncated but full"]
@@ -238,7 +238,7 @@ def main():
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--csv")
     ap.add_argument("--persist", action="store_true",
-                    help="append the dated row to logs/machine-record-audit.csv and "
+                    help="append the dated row to osint-logs/machine-record-audit.csv and "
                          "exit 1 on deterioration (LINT #21)")
     ap.add_argument("--date", help="run date to stamp (default today)")
     a = ap.parse_args()

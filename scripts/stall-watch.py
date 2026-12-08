@@ -20,7 +20,7 @@ file - does not work: on the 08-27 run nearly every `.output` file was 0 bytes
 night's agents wrote a `subagents/agent-*.jsonl` at all. A watchdog reading either
 would have stayed silent through the stall. What a working agent always does is touch
 files: a sweep writes `new/` and its `sweep/` manifests, an ingest slice empties `new/`
-and fills `raw/`, everything writes `logs/`. So the signal is the newest mtime across
+and fills `raw/`, everything writes `osint-logs/`. So the signal is the newest mtime across
 the working set, and total silence across all of it is the anomaly.
 
 Deliberately dumb: it says "nothing has moved for N minutes", never which agent or why.
@@ -42,7 +42,7 @@ import time
 
 # Watched because every agent in the cycle touches at least one of them. `raw/` is
 # scoped to the current year - the rest of it is immutable and cannot move.
-WATCHED = ["new", "logs", "sweep", "reviews", "wiki", "raw/%d" % time.gmtime().tm_year]
+WATCHED = ["new", "osint-logs", "sweep", "reviews", "wiki", "raw/%d" % time.gmtime().tm_year]
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".claude"}
 
@@ -108,7 +108,7 @@ def main():
             if quiet_min >= args.quiet_minutes:
                 due = last_emit == 0.0 or (now - last_emit) >= args.repeat_minutes * 60
                 if due:
-                    print("STALL nothing written for %d min across new/ logs/ sweep/ "
+                    print("STALL nothing written for %d min across new/ osint-logs/ sweep/ "
                           "reviews/ wiki/ raw/ - newest is %s - a spawn is probably "
                           "hung; check which items are still staged"
                           % (int(quiet_min), os.path.relpath(path, root)), flush=True)

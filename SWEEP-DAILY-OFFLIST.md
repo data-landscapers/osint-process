@@ -45,7 +45,7 @@ Africa-scoped — constrain to African states / regions. Government systems on t
 Domain-scoping did this for the daily sweep; here the **admissibility screen is all there is**, so run it hard (`CLAUDE.md` → *The material*, and `SWEEP-DAILY-LIST.md` step 4 — *Fetch, verify, classify*):
 
 - **Primaries only.** Official announcements, regulations, filings, court records, company statements, datasets, on-the-record reporting, primary documents, published academic / named-analyst work. **Second-hand syntheses are leads, not sources** — mine an AI-synthesis / aggregator / listicle for the primary it cites, stage *that*, discard the synthesis.
-- **Origin screen — run `wiki/origin-screen.md`** on every hit: it owns `logs/drop-list.csv`, the hostile shapes, the `watch → drop` promotion and the mining rule. This is the sweep that meets them: an un-scoped open-web query is exactly how a generated-content farm reaches the queue.
+- **Origin screen — run `wiki/origin-screen.md`** on every hit: it owns `osint-logs/drop-list.csv`, the hostile shapes, the `watch → drop` promotion and the mining rule. This is the sweep that meets them: an un-scoped open-web query is exactly how a generated-content farm reaches the queue.
 - **Digests / newsletters** are dropped outright, never lead-mined; only a publisher's standalone articles are admitted.
 - **Prefer canonical over syndicated** — no aggregator carve-out here.
 - An un-scoped open-web query returns content-mirrors and AI-synthesis blogs by the fistful. **Expect to discard most hits at this screen.** A low stage-count off a wide search is the screen working, not the sweep failing.

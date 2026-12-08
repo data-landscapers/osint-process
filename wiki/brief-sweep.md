@@ -9,7 +9,7 @@ Capture the **full verbatim article body** at fetch time (a private vault, UK CD
 
 ## Containment — exact files
 
-You write **only** to `C:\OSINT\new\` (one staged candidate per file) and to `C:\OSINT\sweep\<your sweep>\` (per-run files suffixed with your batch label). Nothing else: never `raw/`, `wiki/`, `lookups/`, `sweep/ingest/` (ingest's drop log), `state.json`, `seen.csv`, `logs/drop-list.csv` or any register. The one exception is `logs/sweep-url_log.md`, and only through its appender (below).
+You write **only** to `C:\OSINT\new\` (one staged candidate per file) and to `C:\OSINT\sweep\<your sweep>\` (per-run files suffixed with your batch label). Nothing else: never `raw/`, `wiki/`, `lookups/`, `sweep/ingest/` (ingest's drop log), `state.json`, `seen.csv`, `osint-logs/drop-list.csv` or any register. The one exception is `osint-logs/sweep-url_log.md`, and only through its appender (below).
 
 ## A discard is a drop
 
@@ -17,15 +17,15 @@ Every in-window item you put aside — already held, already seen, a sibling's c
 
 ## Before you fetch, before you write
 
-- Check `logs/sweep-url_log.md` for each URL on its own before fetching, normalised by `vault_lib.normalise_url()` — never one combined pattern file. Any hit is already ruled on: do not stage it; log it `already-seen`.
+- Check `osint-logs/sweep-url_log.md` for each URL on its own before fetching, normalised by `vault_lib.normalise_url()` — never one combined pattern file. Any hit is already ruled on: do not stage it; log it `already-seen`.
 - Re-check `new/` for the same URL **immediately before writing** a staged file. On a collision the later writer withdraws its own copy and logs `already-seen`.
 - Delete only an exact path you wrote, one at a time — never a glob, `find` or frontmatter match.
 - **Never list or grep `raw/` or `raw/2026`**: it hangs. Use `raw-url-index.py --check URL` and exact globs.
-- **`origin-screen.py` hangs under parallel load**: one try, 120 s timeout; if it hangs, kill that process by its own PID (never every python), screen against `logs/drop-list.csv` by grep, and say so in `notes=`.
+- **`origin-screen.py` hangs under parallel load**: one try, 120 s timeout; if it hangs, kill that process by its own PID (never every python), screen against `osint-logs/drop-list.csv` by grep, and say so in `notes=`.
 
 ## Never
 
-- Write `C:\CORPUS\manage\osint-log.md` or `reviews/rule-candidates.md` — flag it in `notes=`; the parent writes them.
+- Write `C:\CORPUS\corpus-manage\osint-log.md` or `reviews/rule-candidates.md` — flag it in `notes=`; the parent writes them.
 - Edit a root process file, `CLAUDE.md` or any `wiki/` spec; a rule change is a recommendation in your return.
 - Spawn a sub-agent, or run a git command that writes or any tree-wide one (`stash`, `reset`, `checkout`, `clean`).
 - Return with a background command still running.

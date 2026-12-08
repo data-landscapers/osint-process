@@ -11,7 +11,7 @@ row's `sweep_batch` and grouped by sweep with the same `sweep_of()`. The manifes
 overwritten nightly and git-ignored, so it cannot be read back; the drop-logs it is counted
 from can.
 
-The rotation is the number of days in `logs/sweep-cycle_log.md`'s table, ending yesterday.
+The rotation is the number of days in `osint-logs/sweep-cycle_log.md`'s table, ending yesterday.
 
 Usage:  python scripts/drop-digest.py [--today YYYY-MM-DD]
 """

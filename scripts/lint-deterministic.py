@@ -89,7 +89,7 @@ LENS_VALUES = {"sovereignty", "colonialism", "analysis", "reference"}
 # §9 again: files whose job is to DOCUMENT the link convention, and the dated logs.
 # Quoted syntax is not a citation, and a check that keeps reporting it trains the
 # reader to ignore the check.
-LINK_SKIP_PREFIX = ("logs/", "sweep/", "documentation/", "reviews/")
+LINK_SKIP_PREFIX = ("osint-logs/", "sweep/", "documentation/", "reviews/")
 
 
 def load_schema():
@@ -588,10 +588,10 @@ def check_note_caps(d):
             d.add("24", f"reviews/post-run-notes.md:{n['line']}",
                   f"note {n['n']} runs {n['words']} words",
                   f"cap is {NOTE_WORD_CAP} — truncate to the claim and the question; "
-                  "the detail belongs in manage/osint-log.md")
+                  "the detail belongs in corpus-manage/osint-log.md")
         if n["band"] and n["band"] != "[CRITICAL]":
-            dest = {"[FETCH]": "C:\\CORPUS\\manage\\fetch-list.md",
-                    "[FYI]": "manage/osint-log.md as one line"}.get(
+            dest = {"[FETCH]": "C:\\CORPUS\\corpus-manage\\fetch-list.md",
+                    "[FYI]": "corpus-manage/osint-log.md as one line"}.get(
                         n["band"], "act on it now and log the decision")
             d.add("24", f"reviews/post-run-notes.md:{n['line']}",
                   f"note {n['n']} is banded {n['band']}",
@@ -976,7 +976,7 @@ def check_drop_domains(rows, d):
     that predates its own domain's adjudication says nothing and reads as if it did.
     """
     dropped = {}
-    path = os.path.join(V.ROOT, "logs", "drop-list.csv") if hasattr(V, "ROOT") else "logs/drop-list.csv"
+    path = os.path.join(V.ROOT, "osint-logs", "drop-list.csv") if hasattr(V, "ROOT") else "osint-logs/drop-list.csv"
     try:
         with open(path, encoding="utf-8-sig", newline="") as fh:
             for row in csv.DictReader(fh):

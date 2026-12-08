@@ -47,7 +47,7 @@ A one-off ruling is not a rule either. `CLAUDE.md` → *Act. Log after. Never as
 
 ## Ending the pass
 
-Append **one entry** to `C:\CORPUS\manage\osint-log.md` via `scripts/log-append.py` — one line, 40 words, counts and objects: candidates read, rules written and where, candidates dropped. A change to `CLAUDE.md` is surfaced on screen before it lands, per that file. Then the tally:
+Append **one entry** to `C:\CORPUS\corpus-manage\osint-log.md` via `scripts/log-append.py` — one line, 40 words, counts and objects: candidates read, rules written and where, candidates dropped. A change to `CLAUDE.md` is surfaced on screen before it lands, per that file. Then the tally:
 
 `contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 

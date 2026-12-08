@@ -6,7 +6,7 @@ IATI and the OECD CRS are the same kind of data: the donors' own reporting, stru
 | Dataset | Run by | Driver | Arrives as |
 |---|---|---|---|
 | IATI Datastore | `SWEEP-IATI.md`, over each poll's id diff | `wiki/finance-iati-driver.md` | records in `new/` |
-| OECD CRS | the yearly CRS harvest, each January, in RESEARCH | `wiki/finance-crs-driver.md` | `X:\new-queue\dataset-crs-{YYYY}\`, backfill lane |
+| OECD CRS | the yearly CRS harvest, each January, in RESEARCH | `wiki/finance-crs-driver.md` | `X:\osint-new-queue\dataset-crs-{YYYY}\`, backfill lane |
 
 The record shape is `wiki/finance-record-spec.md`. **This file says what is kept and how it is classified; a driver says where each field is found in its dataset, and holds the screens only its dataset needs.**
 

@@ -3,7 +3,7 @@
 
 The driver `wiki/finance-record-spec.md` calls for the OECD Creditor Reporting System. **The method is `wiki/finance-donor-reporting.md`**, shared with IATI; this file holds the CRS field mapping and the screens only the CRS needs.
 
-**It runs over the CRS harvest's African extract**, one year at a time. The harvest runs in RESEARCH each January (`scripts/crs-africa-extract.py`, built and run for 2015–2024) and stages the records as `X:\new-queue\dataset-crs-{YYYY}\`, `READY` written last; `pull-new-queue.py` brings them in and the `dataset-` prefix puts them in the backfill lane. Ingest decides admission, as for any record.
+**It runs over the CRS harvest's African extract**, one year at a time. The harvest runs in RESEARCH each January (`scripts/crs-africa-extract.py`, built and run for 2015–2024) and stages the records as `X:\osint-new-queue\dataset-crs-{YYYY}\`, `READY` written last; `pull-new-queue.py` brings them in and the `dataset-` prefix puts them in the backfill lane. Ingest decides admission, as for any record.
 
 **Expect duplicates.** A CRS year is more than a year old when it arrives, so much of it is already held from IATI or the news. **Every deal is cross-referenced against the held records before it is staged** (`finance-donor-reporting.md` → *Cross-reference, not enrichment*), and the manifest counts how many matched.
 

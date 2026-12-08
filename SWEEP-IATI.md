@@ -1,7 +1,7 @@
 <!-- reader: cc; type: runbook -->
 # SWEEP-IATI.md — the donor-finance sweep
 
-Trigger: **"run the IATI poll"**, or its day of the rotation (`logs/sweep-cycle_log.md`).
+Trigger: **"run the IATI poll"**, or its day of the rotation (`osint-logs/sweep-cycle_log.md`).
 
 Every other sweep watches *publications*, so it sees a donor commitment only if somebody wrote about it. The IATI Datastore is the donors' own reporting, in a structured schema with amounts and dates attached — the one instrument the wiki has for **the commitment nobody reported**.
 
@@ -72,7 +72,7 @@ python scripts/iati-poll.py --dry-run     # poll, report, write nothing
 python scripts/iati-poll.py               # select, build records, advance the master list
 python scripts/iati-poll.py --baseline    # rebuild the master list, select nothing
 python scripts/iati-poll.py --limit 40    # cap a night's record-building
-python scripts/iati-poll.py --ids-out PATH   # a cycle slice: the id set goes to PATH; the parent writes the union into the master list and deletes PATH
+python scripts/iati-poll.py --ids-out PATH   # a cycle slice: the id set goes to PATH; the parent writes the union into the master list line by line, never splitting on whitespace (ids contain spaces), and deletes PATH
 ```
 
 `IATI_API_KEY` comes from `.env`, sent as `Ocp-Apim-Subscription-Key`. The gateway **403s a default `python-urllib` User-Agent** and **429s** readily: back off on `Retry-After`, and give up loudly.

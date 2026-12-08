@@ -8,7 +8,7 @@ blind-classify.py — sample a night's admissions for a blind second reading of 
 
 **The worksheet** is a folder the caller names: `NN.md`, each record's body with its frontmatter removed, and `key.json`, which maps NN to the record. The sub-agent is given the `NN.md` files and the vocabularies, never `key.json` or `raw/`, and writes `answers.csv`: `n,places,primary_subject`, places `;`-separated ISO-3 or region codes.
 
-**The score.** Place agrees when the two code sets are equal. Subject agrees when the blind primary subject is the filed one: `primary_subject:`, or else the first non-`finance.*` slug in `topics:` (`wiki/facets.md`). One row a record to `logs/blind-classify.csv`, tracked and append-only; `cycle-manifest.py` reads the night's rows as its `classify` block.
+**The score.** Place agrees when the two code sets are equal. Subject agrees when the blind primary subject is the filed one: `primary_subject:`, or else the first non-`finance.*` slug in `topics:` (`wiki/facets.md`). One row a record to `osint-logs/blind-classify.csv`, tracked and append-only; `cycle-manifest.py` reads the night's rows as its `classify` block.
 
 Usage:
   python scripts/blind-classify.py --pick 30 --night 2026-11-26 --out <scratch dir>
@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import vault_lib as V                                                # noqa: E402
 
-LOG = os.path.join(V.ROOT, "logs", "blind-classify.csv")
+LOG = os.path.join(V.ROOT, "osint-logs", "blind-classify.csv")
 COLS = ["night", "file", "places_filed", "places_blind", "place_agree",
         "subject_filed", "subject_blind", "subject_agree"]
 FM = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.S)

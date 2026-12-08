@@ -118,7 +118,7 @@ WITHHELD = {
     "wiki/topics-index.md": "compiled content",
 }
 # The levels a new file can appear at unnoticed. Whole folders outside these are withheld by
-# omission and need no listing: raw/, wiki/*/, logs/, reviews/, sweep/, new*/, outputs/, ...
+# omission and need no listing: raw/, wiki/*/, osint-logs/, reviews/, sweep/, new*/, outputs/, ...
 WATCHED = [re.compile(r"^[^/]+$"), re.compile(r"^lookups/[^/]+$"), re.compile(r"^wiki/[^/]+$")]
 
 QUOTE_LIMIT = 200

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-log-append.py — standing. The only sanctioned writer of `manage/osint-log.md`.
+log-append.py — standing. The only sanctioned writer of `corpus-manage/osint-log.md`.
 
-`manage/osint-log.md` is newest-at-top and stamped in **UTC**, while the machine clock is UTC+1.
+`corpus-manage/osint-log.md` is newest-at-top and stamped in **UTC**, while the machine clock is UTC+1.
 Both facts were prose, and both broke on 2026-08-20: seven sub-agents were handed a local
 clock and twelve of their lines landed an hour ahead on tomorrow's date, while the sweeps
 appended at the *foot* of the file, where `rotate-log.py` — which truncates from the bottom —
@@ -42,7 +42,7 @@ is **`LINT.md` check #29**, surface-only and nightly: the offset to subtract and
 line belongs are both judgment, and a check that silently re-sorted this file would rewrite
 CC's own recall.
 
-`--check` no longer reads `logs/ingested_log.md`, retired 2026-09-07 — the future-stamp defect
+`--check` no longer reads `osint-logs/ingested_log.md`, retired 2026-09-07 — the future-stamp defect
 that check caught there (CORPUS bylines the bulletin off `cycle-manifest.json`'s `collection`
 block, and a stamp ahead of now was the one error a reader could not explain away) is now
 refused at write time by `cycle-manifest.py --stamp` instead, which is what closes ingest now.
@@ -65,6 +65,12 @@ transcript (`[script]` outside a session), read live through `usage-log.py`'s `u
 percent of the account's week; `(n/a)` when unreadable, never a refusal. It is added after the
 word cap is counted, so a caller's 40 words are unchanged. Lines before 2026-12-04 carry none.
 
+**A pass that marks its stages gets one sub-line a stage under its line** *(Bill, 2026-12-08)*:
+`  ↳ stage · took · N.N% · NN% of run`, from CORPUS's `scripts/stage-spend.py`, which the
+runbook calls with `--start ingest` and `--mark ingest {stage}`; its docstring says how the week
+is shared out. Not counted in the cap, never on an `--at` line, and a missing breakdown never
+costs the line. `rotate-log.py` keeps sub-lines with their entry, as body.
+
 Exit 0 on success, 1 on a malformed entry or a failed `--check`. Prints the line it wrote.
 """
 import argparse
@@ -80,7 +86,7 @@ for _s in (sys.stdout, sys.stderr):          # a refusal is read on stderr, arro
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-LOG = r"C:\CORPUS\manage\osint-log.md"
+LOG = r"C:\CORPUS\corpus-manage\osint-log.md"
 
 # STATUS.md -> *The `log.md` entry*. Counted over the assembled line, stamp and revert
 # hint included, because that is what a reader reads. The form's own worked example is
@@ -188,14 +194,27 @@ def compose(pass_name, changed, revert, at=None):
     return f"{line[:16]} {week_usage()} {session_model()}{line[16:]}"
 
 
-def insert_at_top(line):
+def stage_sublines(pass_name):
+    """The pass's stage sub-lines from CORPUS's stage-spend.py, or [] on any failure."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("stage_spend", r"C:\CORPUS\scripts\stage-spend.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.sublines(pass_name)
+    except Exception as e:  # noqa: BLE001
+        print(f"log-append: no stage breakdown ({type(e).__name__}: {e})", file=sys.stderr)
+        return []
+
+
+def insert_at_top(line, subs=()):
     """Put the entry above the newest existing one, below the header block."""
     with open(LOG, encoding="utf-8", newline="") as fh:
         lines = fh.read().splitlines(keepends=True)
 
     nl = "\r\n" if lines and lines[0].endswith("\r\n") else "\n"
     first = next((i for i, ln in enumerate(lines) if ENTRY_RE.match(ln)), len(lines))
-    lines.insert(first, line + nl)
+    lines[first:first] = [ln + nl for ln in (line, *subs)]
 
     with open(LOG, "w", encoding="utf-8", newline="") as fh:
         fh.write("".join(lines))
@@ -247,7 +266,7 @@ def check(tolerance_hours=MISPLACED_HOURS):
               f"rotate-log.py ages these out. Reported, not gated.")
 
     if not future and not misplaced:
-        print(f"manage/osint-log.md: {len(entries)} entries, newest first within {tolerance_hours}h, "
+        print(f"corpus-manage/osint-log.md: {len(entries)} entries, newest first within {tolerance_hours}h, "
               f"no stamp ahead of {now:%Y-%m-%d %H:%M}Z — clean.")
         return 0
 
@@ -257,7 +276,7 @@ def check(tolerance_hours=MISPLACED_HOURS):
     for n, s, prev, gap in misplaced:
         print(f"  line {n}: {s} sits below {prev}, {gap:,.0f}h out of place — the file is "
               f"newest-at-top and rotate-log.py truncates from the bottom")
-    print(f"manage/osint-log.md: {len(future)} future-stamped, {len(misplaced)} misplaced by more "
+    print(f"corpus-manage/osint-log.md: {len(future)} future-stamped, {len(misplaced)} misplaced by more "
           f"than {tolerance_hours}h, of {len(entries)} entries.")
     return 1
 
@@ -278,7 +297,7 @@ def main():
     a = ap.parse_args()
 
     if not os.path.exists(LOG):
-        print("manage/osint-log.md: not present — nothing to append to.", file=sys.stderr)
+        print("corpus-manage/osint-log.md: not present — nothing to append to.", file=sys.stderr)
         return 1
 
     if a.check:
@@ -293,10 +312,13 @@ def main():
         print(f"log-append: {e}", file=sys.stderr)
         return 1
 
-    insert_at_top(line)
+    subs = [] if a.at else stage_sublines(a.pass_name)
+    insert_at_top(line, subs)
     if LOG.startswith(r"C:\CORPUS"):
         V.commit_manage(LOG, f"OSINT log: {a.pass_name}")
     print(line)
+    for sub in subs:
+        print(sub)
     return 0
 
 

@@ -10,7 +10,7 @@ disagree about where the line is.
     python scripts/page-length.py wiki/intersections/ken--dpi-id.md
         OVER  2,913 words (line 2,500) · synthesis · wiki/intersections/ken--dpi-id.md
     python scripts/page-length.py --trimmed PAGE --before 2913
-        records one row in logs/phaseb-trims.csv: date,page,before,after
+        records one row in osint-logs/phaseb-trims.csv: date,page,before,after
 
 Run it on the landing page before the write. `OVER` (exit 1) means the write is a rewrite of
 the landing section as synthesis (`WIKI-SYNC.md` → *A landing page over its line*); `under`
@@ -34,7 +34,7 @@ spec = importlib.util.spec_from_file_location("lint_det", os.path.join(HERE, "li
 L = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(L)
 
-TRIMS = os.path.join(V.ROOT, "logs", "phaseb-trims.csv")
+TRIMS = os.path.join(V.ROOT, "osint-logs", "phaseb-trims.csv")
 GROWTH_ALLOWANCE = 0          # words; was 40 (one clause) until R141, under which 1,220 of 1,511 rewrites grew
 LOCK = TRIMS + ".lock"
 

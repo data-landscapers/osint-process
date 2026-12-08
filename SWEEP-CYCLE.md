@@ -1,7 +1,7 @@
 <!-- reader: cc; type: runbook -->
 # SWEEP-CYCLE.md — the nightly sweep orchestrator
 
-Trigger: **"run the sweep cycle"**, opened 20:00–01:00 by `scripts/poll-loop.py` (`OSINT-POLL` tab), or by hand. Each run works **one numbered day** from the rotation in `logs/sweep-cycle_log.md`; **no step checks a clock.** This file is **only the wiring**; the rules live in the processes it calls (every sweep screens origins against [`wiki/origin-screen.md`](wiki/origin-screen.md) itself, lint #17), and the reasoning in `wiki/sweep-cycle-notes.md`.
+Trigger: **"run the sweep cycle"**, opened 20:00–01:00 by `scripts/poll-loop.py` (`OSINT-POLL` tab), or by hand. Each run works **one numbered day** from the rotation in `osint-logs/sweep-cycle_log.md`; **no step checks a clock.** This file is **only the wiring**; the rules live in the processes it calls (every sweep screens origins against [`wiki/origin-screen.md`](wiki/origin-screen.md) itself, lint #17), and the reasoning in `wiki/sweep-cycle-notes.md`.
 
 ## Execution model
 
@@ -35,7 +35,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ```
 usage-log.py --reset --stage start
-pull-new-queue.py --apply --hold-above 70           # § Pulling C:\OSINT\new-queue\; studies wait above 70 %
+pull-new-queue.py --apply --hold-above 70           # § Pulling C:\OSINT\osint-new-queue\; studies wait above 70 %
 
 Exa canary, retried every 2 min, 5 attempts — on the fifth failure skip every line marked [exa]; the rest of the night runs
 arm stall-watch.py under Monitor, all night
@@ -43,8 +43,8 @@ select day D; New-Start = now                                                   
 window from D's (old) Start                                                        [exa]
 
 SWEEP-DAILY-LIST, SWEEP-DAILY-OFFLIST              stage-only, batched             [exa]
-SWEEP-CITATIONS                                    one sub-agent; writes C:\CORPUS\manage\citations.csv, not new/   [exa]
-D's unprefixed Jobs, in order                      stage-only, batched; unbuilt -> "Day D: <NAME> not built" in C:\CORPUS\manage\osint-log.md   [exa]
+SWEEP-CITATIONS                                    one sub-agent; writes C:\CORPUS\corpus-manage\citations.csv, not new/   [exa]
+D's unprefixed Jobs, in order                      stage-only, batched; unbuilt -> "Day D: <NAME> not built" in C:\CORPUS\corpus-manage\osint-log.md   [exa]
 stage-check.py --apply
 assert-containment.py --stage sweep ; git commit ; usage-log.py --stage sweep
 
@@ -55,14 +55,16 @@ assert-containment.py --stage ingest ; git commit ; usage-log.py --stage ingest
 
 D's @-prefixed Jobs, in order                                                     [exa]
 quick lint ; RECONCILE if open/ has items [exa] ; ACQUIRE if acquisitions.md has open lines [exa]
-INGEST Phase A (opus) over any catch reconcile/acquire staged, before Phase B
-WIKI-SYNC: Phase B if logs/ingest-pending-writes.md is non-empty, then the rotation (R191)
+usage-log.py --opened-above 70 && wiki/drop-audit.md   # 10 of tonight's judged drops read blind; admits staged [exa]
+INGEST Phase A (opus) over any catch reconcile/acquire/drop-audit staged, before Phase B
+drop-audit.py --candidates <night> --apply          # confirmed misses -> reviews/rule-candidates.md
+WIKI-SYNC: Phase B if osint-logs/ingest-pending-writes.md is non-empty, then the rotation (R191)
 usage-log.py --opened-above 70 && wiki/blind-classify.md   # 30 of tonight's admissions read blind (R189)
 full lint's batched checks ; prune-dated.py --apply --today <New-Start's date>   # never the clock: a night runs past midnight
 assert-containment.py --stage lint ; git commit ; usage-log.py --stage lint
 
 status-acquire.py --absorb                          # any pulled status-acquire batch
-sweep-stats.py --night <New-Start's date> --day D   # -> logs/sweep-stats.csv   [exa]
+sweep-stats.py --night <New-Start's date> --day D   # -> osint-logs/sweep-stats.csv   [exa]
 prune sweep-url_log.md before D's (old) Start (skip if blank) [exa] ; rotate-log.py --apply
 close D: Prev Duration = Duration; Duration = now - New-Start (H:MM); Start = New-Start; End = now; clear New-Start   [exa]
 assert-containment.py --stage close --allow-extra lookups/rejected-urls.csv ; git commit ; usage-log.py --stage close
@@ -75,18 +77,18 @@ usage-log.py --stage end                            # after the night's LAST com
 cycle-manifest.py --pass "sweep cycle" --usage --drops --hygiene --count items_in=N --count admitted=N --count dropped=N --count screened=N --count screen_dropped=N --count pages_over_line=N
 git push
 export-process-mirror.py                            # a refusal goes on the closing line, never blocks
-inventory.py                                        # C:\CORPUS\manage\inventory\inventory-osint.csv + .html, never edited; never blocks
+inventory.py                                        # C:\CORPUS\corpus-manage\inventory\inventory-osint.csv + .html, never edited; never blocks
 ```
 
 ## Step 0 — the Exa canary
 
-**First act after the queue pull**: `ToolSearch("select:mcp__claude_ai_Exa__web_search_exa")`, then one search: `"data protection Africa"`, `numResults: 1`, `objective: "confirm the search tool returns a result"`. **A failure is retried every two minutes, five attempts in all** *(Bill, 2026-11-16)*. **After the fifth, the poll reopens the night once, freshly, after the close** (`poll-loop.py`), which is not Bill's to act on, so **a first opening sends no message** *(Bill, 2026-12-04)*. **Only a reopen** (its prompt ends `(reopen)`) **whose canary also fails tells Bill**: a block in `C:\CORPUS\manage\bill-notes.md` and a `PushNotification`, each carrying the error as returned. **Then the collecting half does not run and the processing half does** *(Bill, 2026-09-08)*: every `[exa]` line skips. **No fallback tool, no reduced sweep, no rotation move, no `--stamp`.** The fatal line, error verbatim: `**SWEEP-CYCLE** · FATAL: Exa canary <the error> after 5 attempts — sweeps skipped`.
+**First act after the queue pull**: `ToolSearch("select:mcp__claude_ai_Exa__web_search_exa")`, then one search: `"data protection Africa"`, `numResults: 1`, `objective: "confirm the search tool returns a result"`. **A failure is retried every two minutes, five attempts in all** *(Bill, 2026-11-16)*. **After the fifth, the poll reopens the night once, freshly, after the close** (`poll-loop.py`), which is not Bill's to act on, so **a first opening sends no message** *(Bill, 2026-12-04)*. **Only a reopen** (its prompt ends `(reopen)`) **whose canary also fails tells Bill**: a block in `C:\CORPUS\corpus-manage\bill-notes.md` and a `PushNotification`, each carrying the error as returned. **Then the collecting half does not run and the processing half does** *(Bill, 2026-09-08)*: every `[exa]` line skips. **No fallback tool, no reduced sweep, no rotation move, no `--stamp`.** The fatal line, error verbatim: `**SWEEP-CYCLE** · FATAL: Exa canary <the error> after 5 attempts — sweeps skipped`.
 
 ## Pulling the queue, absorbing
 
-**`python scripts/pull-new-queue.py --apply --hold-above 70`, unconditional**: every `C:\OSINT\new-queue\` folder carrying `READY` moves flat into `new/`, and so does every `C:\OSINT\prepared\maturity-study-*\` folder carrying one, its `BRIEF.md` left for CORPUS, held above 70 % (*Budget and usage*); delivery is not admission, and Phase A adjudicates it. It commits nothing of its own.
+**`python scripts/pull-new-queue.py --apply --hold-above 70`, unconditional**: every `C:\OSINT\osint-new-queue\` folder carrying `READY` moves flat into `new/`, and so does every `C:\OSINT\prepared\maturity-study-*\` folder carrying one, its `BRIEF.md` left for CORPUS, held above 70 % (*Budget and usage*); delivery is not admission, and Phase A adjudicates it. It commits nothing of its own.
 
-**`python scripts/status-acquire.py --absorb` at the close, unconditional**: closes a pulled country's rows into `C:\CORPUS\manage\acquire-done.csv` and writes permanent negatives to `lookups/rejected-urls.csv` (hence the close's `--allow-extra`). `STATUS-ACQUIRE.md` holds the rest.
+**`python scripts/status-acquire.py --absorb` at the close, unconditional**: closes a pulled country's rows into `C:\CORPUS\corpus-manage\acquire-done.csv` and writes permanent negatives to `lookups/rejected-urls.csv` (hence the close's `--allow-extra`). `STATUS-ACQUIRE.md` holds the rest.
 
 ## Ingest, once, at the close
 
@@ -98,7 +100,7 @@ inventory.py                                        # C:\CORPUS\manage\inventory
 
 ## The nightly close
 
-**Full lint, then the rules pass (`RULES.md`), with rules last** — every other pass reads the rules it writes, so none may run after it. Both run on a canary failure. **No housekeeping job is worked here**: the one register, `C:\CORPUS\manage\corpus-housekeeping.md`, is drained by Corpus's `/cycle` after the manifest *(CORPUS housekeeping 111)*. An empty candidate queue says `no rule candidates` on the closing line. **The tail — change-log entry, manifest, `usage-log.py`, push, process export — is the only push in this file.**
+**Full lint, then the rules pass (`RULES.md`), with rules last** — every other pass reads the rules it writes, so none may run after it. Both run on a canary failure. **No housekeeping job is worked here**: the one register, `C:\CORPUS\corpus-manage\corpus-housekeeping.md`, is drained by Corpus's `/cycle` after the manifest *(CORPUS housekeeping 111)*. An empty candidate queue says `no rule candidates` on the closing line. **The tail — change-log entry, manifest, `usage-log.py`, push, process export — is the only push in this file.**
 
 ## The cycle manifest
 
@@ -110,11 +112,11 @@ inventory.py                                        # C:\CORPUS\manage\inventory
 
 ## The process mirror
 
-`python scripts/export-process-mirror.py` after the final push copies the process layer to `data-landscapers/osint-process`. A refusal's ruling is a rules act, or a job in `C:\CORPUS\manage\corpus-housekeeping.md`.
+`python scripts/export-process-mirror.py` after the final push copies the process layer to `data-landscapers/osint-process`. A refusal's ruling is a rules act, or a job in `C:\CORPUS\corpus-manage\corpus-housekeeping.md`.
 
 ## The cycle log
 
-`logs/sweep-cycle_log.md` is boss: its header defines the columns, `Skip`, the `@` prefix and duration ageing. **Its times, `New-Start` included, are local wall-clock (`date`), as are the collection stamp's; only `C:\CORPUS\manage\osint-log.md` is UTC.** **Past midnight a night keeps New-Start's date as its label** (names, `--today` on prune and lint); records' own stamps take the clock. **Selection**: oldest `Start`, blank counting oldest and two blanks tie-breaking on the lower `Day`; a `Skip` row passes to the next-oldest, `Start` untouched, named on the closing line. **No row due**: run the common prefix and the close, and say `no day due`.
+`osint-logs/sweep-cycle_log.md` is boss: its header defines the columns, `Skip`, the `@` prefix and duration ageing. **Its times, `New-Start` included, are local wall-clock (`date`), as are the collection stamp's; only `C:\CORPUS\corpus-manage\osint-log.md` is UTC.** **Past midnight a night keeps New-Start's date as its label** (names, `--today` on prune and lint); records' own stamps take the clock. **Selection**: oldest `Start`, blank counting oldest and two blanks tie-breaking on the lower `Day`; a `Skip` row passes to the next-oldest, `Start` untouched, named on the closing line. **No row due**: run the common prefix and the close, and say `no day due`.
 
 **Window**: rotation sweeps look back **60h**, daily and off-list **36h**. `window_start` = the date of `New-Start − 60h`, or of old `Start − 12h` if earlier; `window_end = today`. Daily and off-list keep their own high-water (`SWEEP-DAILY-LIST.md`). `Start` advances only at the close, so a re-run sweeps the same window.
 

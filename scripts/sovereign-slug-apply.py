@@ -35,7 +35,7 @@ import csv, glob, io, os, re, sys, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP = os.path.join(ROOT, "reviews", "sovereign-slug-map.csv")
-DIRS = ["raw", "wiki", "reviews", "sweep", "documentation", "new", "new-queue",
+DIRS = ["raw", "wiki", "reviews", "sweep", "documentation", "new", "osint-new-queue",
         "budget-archive", "prototypes", "lookups"]
 
 ENTITIES_LINE = re.compile(r"(?m)^(entities:[ \t]*)\[(.*)\][ \t]*(\r?)$")

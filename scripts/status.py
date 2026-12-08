@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Compute the wiki status counts and gates and print them.
 
-`wiki status` runs this. It writes no file: `logs/status.md` went on 2026-12-04 (Bill), the
+`wiki status` runs this. It writes no file: `osint-logs/status.md` went on 2026-12-04 (Bill), the
 Corpus status line being the one Bill reads.
 Definitions live in STATUS.md; this is only their mechanisation.
 """
 import json, os, re, subprocess, sys, datetime, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-X = "C:\\CORPUS\\manage\\" if os.name == "nt" else "/c/CORPUS/manage/"
+X = "C:\\CORPUS\\corpus-manage\\" if os.name == "nt" else "/c/CORPUS/corpus-manage/"
 
 def sh(cmd):
     try:
@@ -120,7 +120,7 @@ fin = [l for l in sh("python scripts/finance-compile-scope.py").split() if l.str
 if fin:
     gates.append(f"finance-compile baseline: {len(fin)} place(s) — {' '.join(fin[:12])}")
 
-pw = os.path.join(ROOT, "logs/ingest-pending-writes.md")
+pw = os.path.join(ROOT, "osint-logs/ingest-pending-writes.md")
 if os.path.getsize(pw) if os.path.exists(pw) else 0:
     # The file's real shape is a markdown bullet per delta, em-dash separated:
     # "- `subject` — [[source-slug]] — what Phase B writes". The 2026-08-26 repair

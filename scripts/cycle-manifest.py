@@ -5,22 +5,22 @@ cycle-manifest.py — write `cycle-manifest.json`, the one thing CORPUS reads ab
 **Why it exists.** CORPUS compiles and publishes from `C:\OSINT`, this vault, read in place, and
 it needs facts a copy of the tree does not state: which commit it is holding, when
 collection stopped, and how much arrived. Until now it established them by parsing OSINT's
-`logs/ingested_log.md` and `logs/sweep-cycle_log.md` — prose files written for a human
+`osint-logs/ingested_log.md` and `osint-logs/sweep-cycle_log.md` — prose files written for a human
 reader, whose shape has changed under it more than once, and which the interface rule puts
 out of bounds anyway. This file states them instead, as data, once per close.
 
-**`logs/ingested_log.md` retired 2026-09-07** (Bill — it was losing rows to concurrent slice
+**`osint-logs/ingested_log.md` retired 2026-09-07** (Bill — it was losing rows to concurrent slice
 writes). The `collection` block survives it: CORPUS reads `collection.sweep_closed` directly
 with no fall-back behind it (`rotation.newest_close.end` is not a substitute — the rotation's
 jobs finish hours after collection stops, so publishing it as *Last updated* would overstate
 coverage, which the byline may never do — osint-notes 132). Rather than parse a heading
 back out of a file about to disappear, the pass that closes ingest now **stamps its own
-measured values** with `--stamp`, into `logs/collection-stamp.json` — a single overwritten
+measured values** with `--stamp`, into `osint-logs/collection-stamp.json` — a single overwritten
 object, not a rolling log, so it carries no retention rule of its own. `--pass` reads it at
 the next close exactly as it read the heading before: same three keys, same local-time
 format, same place in the schema.
 
-**Where it sits, and why not in `logs/`.** The repository root, so it is on the mirror at
+**Where it sits, and why not in `osint-logs/`.** The repository root, so it is on the mirror at
 `C:\OSINT\cycle-manifest.json` and inside nothing CORPUS may not read. It is git-ignored: it is written **after** the run's final commit, so that `head` names the
 commit the mirror actually carries, which is the assertion worth having and cannot be made
 by a file committed inside that commit. Nothing is lost — every field is derived from a
@@ -39,7 +39,7 @@ than an absent one — an absent one is visible.
 
 **Schema 2 (2026-09-17, strategic review 4 R4): the `usage` block.** With `--usage`, the
 per-stage plan-usage readings `usage-log.py --stage` buffered through the night in
-`logs/usage-stages.jsonl` are written as `usage`, an object keyed by stage in the order
+`osint-logs/usage-stages.jsonl` are written as `usage`, an object keyed by stage in the order
 taken — `{"start": {"time_utc", "seven_day", "five_hour"}, "notes": {...}, ...}` — so a
 stage's cost is its reading less the one before it. A stage read twice keeps its last
 reading. Without `--usage`, or with an empty buffer, there is no `usage` block: an absent
@@ -59,8 +59,8 @@ a night before R69 did not code its drops.
 
 **The `hygiene` block (2026-09-25, strategic review 5 R83; additive, schema 3 unchanged).** With
 `--hygiene`, what the night's writers left for a cleaner: `housekeeping_registered`, the rise
-in `C:\CORPUS\manage\corpus-housekeeping.md`'s `NEXT JOB NUMBER` (OSINT's own register until 2026-12-04), and `words_trimmed` (with
-`pages_rewritten`), summed over the `logs/phaseb-trims.csv` rows Phase B's over-line rewrites
+in `C:\CORPUS\corpus-manage\corpus-housekeeping.md`'s `NEXT JOB NUMBER` (OSINT's own register until 2026-12-04), and `words_trimmed` (with
+`pages_rewritten`), summed over the `osint-logs/phaseb-trims.csv` rows Phase B's over-line rewrites
 added (R81). Both are measured since the previous manifest, whose `hygiene` block carries the
 two counters, and both should read near zero. Only the sweep cycle passes it, so "since the
 previous manifest" is the night. The first manifest to carry the block has nothing to
@@ -76,7 +76,7 @@ coded none). The per-sweep `ingest_drop_rate` stays. **Schema 4 starts with the 
 manifest written earlier stays schema 3, so a reader that refuses a schema it does not know
 never meets one unannounced. `--check` accepts either. **The `classify` block (R189, same
 schema)**: with `--drops`, the night's blind second reading of place and subject from
-`logs/blind-classify.csv` — `records`, `place_agree`, `subject_agree` as fractions — absent
+`osint-logs/blind-classify.csv` — `records`, `place_agree`, `subject_agree` as fractions — absent
 where the night scored none or stood down (`scripts/blind-classify.py`).
 
 Usage:
@@ -87,7 +87,7 @@ Usage:
   python scripts/cycle-manifest.py --check      # exists, parses, head matches local HEAD
   python scripts/cycle-manifest.py --print      # write nothing, show what would be written
 
-`--stamp` writes only `logs/collection-stamp.json`, never `cycle-manifest.json` — it is what
+`--stamp` writes only `osint-logs/collection-stamp.json`, never `cycle-manifest.json` — it is what
 `INGEST.md`'s close calls, whichever pass wrapped it (sweep cycle, bulletin, `update wiki`,
 or standalone), so the values survive to whichever pass next mirrors and writes the manifest.
 All three are required together, local machine-clock time (`intake.md` §6a's shape,
@@ -111,9 +111,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 MANIFEST = os.path.join(V.ROOT, "cycle-manifest.json")
-CYCLE_LOG = os.path.join(V.ROOT, "logs", "sweep-cycle_log.md")
-STAMP = os.path.join(V.ROOT, "logs", "collection-stamp.json")
-STAGES = os.path.join(V.ROOT, "logs", "usage-stages.jsonl")
+CYCLE_LOG = os.path.join(V.ROOT, "osint-logs", "sweep-cycle_log.md")
+STAMP = os.path.join(V.ROOT, "osint-logs", "collection-stamp.json")
+STAGES = os.path.join(V.ROOT, "osint-logs", "usage-stages.jsonl")
 SWEEP_DIR = os.path.join(V.ROOT, "sweep")
 SCHEMA = 4
 SCHEMA_4_FROM = "2026-11-27"   # R190: announced to CORPUS the night before; see the module note
@@ -147,10 +147,10 @@ def rotation():
     """The rotation table as rows, plus the day that closed most recently.
 
     The header defines the columns and this reads them by name, so a column added or moved
-    in `logs/sweep-cycle_log.md` does not silently shift the values — a rename that this
+    in `osint-logs/sweep-cycle_log.md` does not silently shift the values — a rename that this
     cannot find leaves the field absent rather than wrong.
 
-    **`start`/`end` are local machine-clock time, copied out of `logs/sweep-cycle_log.md`
+    **`start`/`end` are local machine-clock time, copied out of `osint-logs/sweep-cycle_log.md`
     unconverted — not UTC, despite sitting in the same document as `written_utc` and
     `head_committed_utc`, which are.** osint-notes 55 raised exactly this ambiguity;
     settled here rather than by converting, since a conversion is a process change and
@@ -193,7 +193,7 @@ def rotation():
 
 
 def collection():
-    """The most recently stamped collection window, from `logs/collection-stamp.json`.
+    """The most recently stamped collection window, from `osint-logs/collection-stamp.json`.
 
     A single overwritten object, not a rolling log — the newest `--stamp` call is always the
     whole of it, so there is no heading to find and no retention rule to run. Read exactly as
@@ -207,7 +207,7 @@ def collection():
 
 
 def write_stamp(sweep_closed, ingest_started, last_admission):
-    """Validate and write `logs/collection-stamp.json`. Raises ValueError, writes nothing, on
+    """Validate and write `osint-logs/collection-stamp.json`. Raises ValueError, writes nothing, on
     a malformed or future value — the two defects `log-append.py --check` used to catch after
     the fact in `ingested_log.md`'s headers; catching them at write time instead means there
     is nothing left to audit."""
@@ -367,8 +367,8 @@ def classify_block(night):
 
 
 # The one register since CORPUS housekeeping 111 (2026-12-04); its counter took over at 238.
-HOUSEKEEPING = "C:\\CORPUS\\manage\\corpus-housekeeping.md" if os.name == "nt" else "/c/CORPUS/manage/corpus-housekeeping.md"
-TRIMS = os.path.join(V.ROOT, "logs", "phaseb-trims.csv")
+HOUSEKEEPING = "C:\\CORPUS\\corpus-manage\\corpus-housekeeping.md" if os.name == "nt" else "/c/CORPUS/corpus-manage/corpus-housekeeping.md"
+TRIMS = os.path.join(V.ROOT, "osint-logs", "phaseb-trims.csv")
 
 
 def hygiene_block(prev):
@@ -376,7 +376,7 @@ def hygiene_block(prev):
 
     Both figures are deltas of a counter, never a parse of prose: the register's
     `NEXT JOB NUMBER` line (numbers are never reused, so its rise is jobs registered) and the
-    row count of `logs/phaseb-trims.csv` (R81), whose rows past the previous count are summed
+    row count of `osint-logs/phaseb-trims.csv` (R81), whose rows past the previous count are summed
     as `before - after`. The previous manifest carries both counters; with none to compare
     against, the deltas are absent rather than zero."""
     nxt = None
@@ -490,7 +490,7 @@ def main():
     ap.add_argument("--print", dest="show", action="store_true",
                     help="write nothing; print what would be written")
     ap.add_argument("--stamp", action="store_true",
-                    help="write only logs/collection-stamp.json from the three flags below")
+                    help="write only osint-logs/collection-stamp.json from the three flags below")
     ap.add_argument("--sweep-closed", metavar="YYYY-MM-DD HH:MM",
                     help="local time collection stopped (--stamp only)")
     ap.add_argument("--ingest-started", metavar="YYYY-MM-DD HH:MM",
@@ -508,7 +508,7 @@ def main():
         except ValueError as e:
             print(f"cycle-manifest --stamp: {e}", file=sys.stderr)
             return 1
-        print(f"logs/collection-stamp.json: sweep_closed {v['sweep_closed']}, "
+        print(f"osint-logs/collection-stamp.json: sweep_closed {v['sweep_closed']}, "
               f"ingest_started {v['ingest_started']}, last_admission {v['last_admission']}.")
         return 0
 

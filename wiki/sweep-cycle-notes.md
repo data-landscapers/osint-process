@@ -13,7 +13,7 @@ The 2026-09-18 trial screened 480 candidates on Sonnet and re-screened all 312 d
 
 ## Budget and usage
 
-The 90-sub-agent brake, its override and the run-cost line were removed on 2026-09-08; `budget-check.py` and `run-cost.py` are deleted. `usage-log.py` inserts `Date`, `Time (UTC)`, `7d usage` and `Session usage` (the weekly plan limit used and its rise since the row below) at the top of `logs/usage-log.csv`. It is a record, not a budget: nothing reads the CSV back and nothing is stopped by it. The per-stage buffer, `logs/usage-stages.jsonl`, is what the manifest's `usage` block reads; a stage's cost is its reading less the one before. An unreadable figure is written `n/a`. The closing row lands after the last commit and rides the next night's first commit.
+The 90-sub-agent brake, its override and the run-cost line were removed on 2026-09-08; `budget-check.py` and `run-cost.py` are deleted. `usage-log.py` inserts `Date`, `Time (UTC)`, `7d usage` and `Session usage` (the weekly plan limit used and its rise since the row below) at the top of `osint-logs/usage-log.csv`. It is a record, not a budget: nothing reads the CSV back and nothing is stopped by it. The per-stage buffer, `osint-logs/usage-stages.jsonl`, is what the manifest's `usage` block reads; a stage's cost is its reading less the one before. An unreadable figure is written `n/a`. The closing row lands after the last commit and rides the next night's first commit.
 
 ## What every sub-agent prompt carries
 
@@ -29,11 +29,11 @@ Notes go first because a note's fix can bear on anything the night does. A note 
 
 `pull-new-queue.py` gives a backfill-prefixed folder's candidates their `sweep_batch:` where they carry none, and deletes a folder once all its files are in `new/`. A folder without `READY` is still being written and is left alone; a name already in `new/` stays queued and is retried the next night. The queue's deletions on `X:\` are CORPUS's to commit. The backfill lane takes `status-acquire-`, `progress-filler-`, `dataset-`, `budget-poll-` and `maturity-study-` batches; every other folder stays news. A maturity study arrives as `X:\prepared\maturity-study-{id}\`, one indicator across the continent kept as one group; the pull takes every file but `BRIEF.md`, removes `READY`, and leaves the folder for CORPUS to prune. A `budget-poll-{ISO3}` folder is CORPUS's `budget-watch.py poll` output: companion and artefact, already screened against the URL and md5 indexes, admitted as `source_tier: budget-document` records.
 
-A status-acquire country is due for absorbing once its batch folder no longer carries `READY`, so the absorb lands on the night that pulled it. A night that absorbed something writes one `C:\CORPUS\manage\osint-log.md` line.
+A status-acquire country is due for absorbing once its batch folder no longer carries `READY`, so the absorb lands on the night that pulled it. A night that absorbed something writes one `C:\CORPUS\corpus-manage\osint-log.md` line.
 
 ## Ingest, once, at the close
 
-`sweep_closed` is the sweep-stage commit because the staging sweeps have all returned, so nothing more could be caught. The `@`-prefixed jobs run after ingest and stage for the next night, so they never move it. CORPUS reads `collection.sweep_closed` with no fall-back (osint-notes 132): the rotation's close is no substitute, since its jobs finish hours after collection stops, and publishing that as *Last updated* would overstate coverage. `logs/sweep-url_log.md` is written per item at disposition, which is why every sweep also cross-checks `new/`.
+`sweep_closed` is the sweep-stage commit because the staging sweeps have all returned, so nothing more could be caught. The `@`-prefixed jobs run after ingest and stage for the next night, so they never move it. CORPUS reads `collection.sweep_closed` with no fall-back (osint-notes 132): the rotation's close is no substitute, since its jobs finish hours after collection stops, and publishing that as *Last updated* would overstate coverage. `osint-logs/sweep-url_log.md` is written per item at disposition, which is why every sweep also cross-checks `new/`.
 
 ## Reconcile and acquire
 
@@ -57,7 +57,7 @@ CORPUS publishes the log and writes its own entries; only this side knows when o
 
 ## The process mirror
 
-It copies root procedures, `scripts/`, `documentation/`, the vocabulary lookups and the `wiki/` specs on the script's allowlist from `HEAD` to the public repository, through checkout `..\osint-process`. `raw/`, the compiled wiki, `logs/` and `reviews/` never go. It refuses on a markdown block quote over 200 characters or on a secret, and reports a new root file, lookup or spec as *unclassified*. The ruling on a refusal is `REVIEWED_QUOTES`, `PUBLISH` or `WITHHELD`. An unchanged published file means no commit.
+It copies root procedures, `scripts/`, `documentation/`, the vocabulary lookups and the `wiki/` specs on the script's allowlist from `HEAD` to the public repository, through checkout `..\osint-process`. `raw/`, the compiled wiki, `osint-logs/` and `reviews/` never go. It refuses on a markdown block quote over 200 characters or on a secret, and reports a new root file, lookup or spec as *unclassified*. The ruling on a refusal is `REVIEWED_QUOTES`, `PUBLISH` or `WITHHELD`. An unchanged published file means no commit.
 
 ## Concurrency
 

@@ -2,7 +2,7 @@
 """origin-screen.py — the mechanical half of `wiki/origin-screen.md`.
 
 The screen has always been the right control, and it operated **detect-after-
-publish**: both fabricated origins on `logs/drop-list.csv` reached synthesis pages
+publish**: both fabricated origins on `osint-logs/drop-list.csv` reached synthesis pages
 before anyone noticed, and on the `streamlinefeed.co.ke` recurrence the list was
 not consulted at all — a judgment step, skipped the way judgment steps are. This
 script makes the consultation mechanical, so it cannot be skipped and costs one
@@ -50,7 +50,7 @@ from finance_lib import raw_sources                                   # noqa: E4
 from vault_lib import SLD, listed_domain, registrable                 # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DROP_LIST = os.path.join(ROOT, "logs", "drop-list.csv")
+DROP_LIST = os.path.join(ROOT, "osint-logs", "drop-list.csv")
 
 # The vault is UTF-8; this console is cp1252. Reconfigure or a note field with an
 # en dash in it kills the screen mid-run.
@@ -84,7 +84,7 @@ def listed_key(host, listed):
 
 
 def load_list(path=DROP_LIST):
-    """{host key: (status, network, rule)} from logs/drop-list.csv — keyed as written, `www.` stripped."""
+    """{host key: (status, network, rule)} from osint-logs/drop-list.csv — keyed as written, `www.` stripped."""
     out = {}
     if not os.path.isfile(path):
         return out

@@ -25,7 +25,7 @@
 
 **#34 Catalogue hero.** Nothing is surfaced because the record sits in the public catalogue either way: there is no refusal to record and no judgment for Bill. Pre-contract sources carry none by construction and are a backfill process's work.
 
-**#35 Hard-wrapped paragraphs.** It refuses `raw/`, which is immutable and verbatim, and the append-only `logs/` ledgers, where one line is one record, never a paragraph. The fix is mechanical and needs no reading.
+**#35 Hard-wrapped paragraphs.** It refuses `raw/`, which is immutable and verbatim, and the append-only `osint-logs/` ledgers, where one line is one record, never a paragraph. The fix is mechanical and needs no reading.
 
 **#36 Entity slugs.** Filed as #30 on 2026-08-23 against a handle already taken, and renumbered 2026-09-08: a handle is never reused.
 

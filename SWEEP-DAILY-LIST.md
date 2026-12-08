@@ -87,7 +87,7 @@ For each survivor:
 
 - **Establish `published` from the page** — dateline/body, or a `/YYYY/MM/DD/` URL path. **Never trust the search result's date**, `agent_run` output included. Watch for header clocks rendering *today*. Fall back (ingested → created) only if genuinely undated, with `date_source: proxy` and honest `date_precision`.
 - **Drop out-of-window** items; log as `out-of-window`.
-- **Run `wiki/origin-screen.md`** on every survivor first. It owns `logs/drop-list.csv`, the hostile shapes, the `watch → drop` promotion, the mining rule and `inadmissible-origin`. **Screen an unknown origin in the run — never drop it as a precaution.**
+- **Run `wiki/origin-screen.md`** on every survivor first. It owns `osint-logs/drop-list.csv`, the hostile shapes, the `watch → drop` promotion, the mining rule and `inadmissible-origin`. **Screen an unknown origin in the run — never drop it as a precaution.**
 - **Admissibility.** Skip second-hand and AI syntheses. Prefer a canonical URL over a syndicated copy, except where a domain's file records an aggregator carve-out. **Newsletter and digest editions are dropped outright, never lead-mined.**
 - **Classify** against `lookups/taxonomy.md`, `lookups/countries.csv` and known entities. Best-effort — ingest validates.
 - **Capture the body per `wiki/capture-rule.md`.** Full verbatim text, never a snippet or a summary. **A truncated capture is flagged, not retried** — set `body_completeness: excerpt`, one line in the drop log, move on; lint #15 and the duplicate tiebreak read the flag.

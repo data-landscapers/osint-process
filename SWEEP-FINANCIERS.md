@@ -3,7 +3,7 @@
 
 **Financier-scoped deep research, one loop.** One Exa Agent brief per financier in `lookups/sweep-financiers.csv` (maintained by Bill), hunting what the money is doing — commitments, plans, reviews and their critique — from the *financier's* side.
 
-Run by `SWEEP-CYCLE.md` on its rotating day; also runnable standalone ("**run the financiers sweep**"); its day is in `logs/sweep-cycle_log.md` (§9).
+Run by `SWEEP-CYCLE.md` on its rotating day; also runnable standalone ("**run the financiers sweep**"); its day is in `osint-logs/sweep-cycle_log.md` (§9).
 
 ## 0. Purpose and the overlap it accepts
 
@@ -63,7 +63,7 @@ The **parent** loads both lookup files at run-time and hands each sub-agent its 
 
 ## 5. Boundaries — the firewall (`intake.md` §7)
 
-`SWEEP-REGIONAL.md` §5 applies whole — the origin screen [`wiki/origin-screen.md`](wiki/origin-screen.md) on every candidate, URL dedup against `logs/sweep-url_log.md`, `new/` and the `raw/` index, conceptual overlap left to ingest. Two differences:
+`SWEEP-REGIONAL.md` §5 applies whole — the origin screen [`wiki/origin-screen.md`](wiki/origin-screen.md) on every candidate, URL dedup against `osint-logs/sweep-url_log.md`, `new/` and the `raw/` index, conceptual overlap left to ingest. Two differences:
 
 - **The drop log is `sweep/financiers/drop-log-YYYY-MM-DD.csv`**, with the financier as a column. Nothing discarded silently.
 - **Scope drops both what is not our subject (`off-topic`) and what is not about Africa.** The brief's two bounds (§4) leak; the drop filter is what holds. Every drop takes a code from `intake.md` §7 — that table is closed; never invent one.
@@ -89,7 +89,7 @@ The **parent** loads both lookup files at run-time and hands each sub-agent its 
 
 ## 8. Finishing
 
-`SWEEP-REGIONAL.md` §8: **stage-only, never `update wiki`**; one terse line to `C:\CORPUS\manage\osint-log.md` from the sweep, not each sub-agent; post-run notes numbered; end on the standing status line (`CLAUDE.md` → *Reporting*, `STATUS.md`). The log line:
+`SWEEP-REGIONAL.md` §8: **stage-only, never `update wiki`**; one terse line to `C:\CORPUS\corpus-manage\osint-log.md` from the sweep, not each sub-agent; post-run notes numbered; end on the standing status line (`CLAUDE.md` → *Reporting*, `STATUS.md`). The log line:
 
 ```
 YYYY-MM-DD hh:mm — financiers sweep, window <start>→<end>, took <Nm>; N financiers, staged N, dropped N (off-topic N, non-Africa N, origin N, dup N).
@@ -101,4 +101,4 @@ YYYY-MM-DD hh:mm — financiers sweep, window <start>→<end>, took <Nm>; N fina
 
 - **Cost:** **rows in `sweep-financiers.csv` × 1 brief** `agent_run` calls, at `medium`. Take the formula, not a figure.
 - **Cadence is settled on §8's line.** Watch the **drop ratio**: scope drops dominating means tighter brief bounds (§4), not a cadence change.
-- The rotation row is in `logs/sweep-cycle_log.md`; moving or renaming the day is a log edit, not an edit to this file.
+- The rotation row is in `osint-logs/sweep-cycle_log.md`; moving or renaming the day is a log edit, not an edit to this file.

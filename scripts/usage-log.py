@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 r"""
-usage-log.py — read the weekly and 5-hour plan limits used, and record the reading in the night's per-stage buffer, `logs/usage-stages.jsonl`.
+usage-log.py — read the weekly and 5-hour plan limits used, and record the reading in the night's per-stage buffer, `osint-logs/usage-stages.jsonl`.
 
-**Why it exists.** Bill wants the cost of a night visible against the plan (2026-09-13). The cycle reads at every stage boundary *(strategic review 4 R4)* into the buffer, which `cycle-manifest.py --usage` writes into the manifest's `usage` block at the close; CORPUS's `usage.py` takes the night's start and handover from there into `C:\CORPUS\manage\usage.csv`. **The CSV this once wrote, `logs/usage-log.csv`, is gone** *(Bill, 2026-12-04, Corpus housekeeping 118)*: `usage.csv` is the record.
+**Why it exists.** Bill wants the cost of a night visible against the plan (2026-09-13). The cycle reads at every stage boundary *(strategic review 4 R4)* into the buffer, which `cycle-manifest.py --usage` writes into the manifest's `usage` block at the close; CORPUS's `usage.py` takes the night's start and handover from there into `C:\CORPUS\corpus-manage\usage.csv`. **The CSV this once wrote, `osint-logs/usage-log.csv`, is gone** *(Bill, 2026-12-04, Corpus housekeeping 118)*: `usage.csv` is the record.
 
 **Where the numbers come from.** The endpoint Claude Code's `/usage` reads, `api.anthropic.com/api/oauth/usage`, authorised by `~/.claude/.credentials.json`; the fields are `seven_day.utilization` and `five_hour.utilization`. Undocumented, so a failure never blocks the cycle: the buffer gets `null` and the script exits 0.
 
-**A silent n/a is an unarmed gate** *(strategic review 8 R197)*. When a buffer reading is the second `null` in a row and the one before was not, the script writes a fatal line through `log-append.py` and one block to `C:\CORPUS\manage\bill-notes.md`, then carries on: once per outage within a night.
+**A silent n/a is an unarmed gate** *(strategic review 8 R197)*. When a buffer reading is the second `null` in a row and the one before was not, the script writes a fatal line through `log-append.py` and one block to `C:\CORPUS\corpus-manage\bill-notes.md`, then carries on: once per outage within a night.
 
 Usage:
   python scripts/usage-log.py --stage sweep                 a buffer reading
@@ -28,10 +28,10 @@ import sys
 import urllib.request
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-STAGES = REPO / "logs" / "usage-stages.jsonl"
+STAGES = REPO / "osint-logs" / "usage-stages.jsonl"
 CREDS = pathlib.Path.home() / ".claude" / ".credentials.json"
 URL = "https://api.anthropic.com/api/oauth/usage"
-NOTES = pathlib.Path("C:/CORPUS/manage/bill-notes.md")
+NOTES = pathlib.Path("C:/CORPUS/corpus-manage/bill-notes.md")
 MARKER = "<!-- newest first: a new block goes directly below this line -->"
 
 
@@ -67,7 +67,7 @@ def outage_began():
 
 
 def raise_alarm(now):
-    """R197: a fatal log line and one block in `C:\\CORPUS\\manage\\bill-notes.md`. Either failing is reported on stderr and never fails the night."""
+    """R197: a fatal log line and one block in `C:\\CORPUS\\corpus-manage\\bill-notes.md`. Either failing is reported on stderr and never fails the night."""
     what = "FATAL: two n/a usage readings in a row; R140's stand-down gate is unarmed, Bill messaged"
     try:
         subprocess.run([sys.executable, str(REPO / "scripts" / "log-append.py"), "sweep cycle", what, "none (nothing changed)"], check=True)
@@ -79,7 +79,7 @@ def raise_alarm(now):
         n = int(re.search(r"Next message takes \*\*(\d+)\*\*", text).group(1))
         block = (f"## {n} · {now:%Y-%m-%d %H:%M} · OSINT usage log (R197){nl}{nl}"
                  f"- The plan-usage reading has come back n/a twice in a row, so R140's gate cannot stand work down above 70 % and nights run regardless. "
-                 f"Nothing is stopped. The endpoint is undocumented; `usage-log.py` and `logs/usage-stages.jsonl` show the first missing reading.{nl}{nl}")
+                 f"Nothing is stopped. The endpoint is undocumented; `usage-log.py` and `osint-logs/usage-stages.jsonl` show the first missing reading.{nl}{nl}")
         if MARKER not in text:
             raise ValueError("insertion marker not found")
         text = text.replace(MARKER + nl, MARKER + nl + block, 1)

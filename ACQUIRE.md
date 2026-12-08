@@ -38,7 +38,7 @@ There is no third state. After the pass, `reviews/acquisitions.md` holds only it
 
 ## Ending the pass
 
-Append **one entry** to `C:\CORPUS\manage\osint-log.md` via `scripts/log-append.py` — one line, 40 words, counts and objects: acquired / dropped (with reason class), pages that gained a dated not-held line. Then:
+Append **one entry** to `C:\CORPUS\corpus-manage\osint-log.md` via `scripts/log-append.py` — one line, 40 words, counts and objects: acquired / dropped (with reason class), pages that gained a dated not-held line. Then:
 
 `contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 

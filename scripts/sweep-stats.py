@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-sweep-stats.py — append one night's per-sweep statistics to `logs/sweep-stats.csv`.
+sweep-stats.py — append one night's per-sweep statistics to `osint-logs/sweep-stats.csv`.
 
 One row per sweep process the night ran: `SWEEP-DAILY` (the list and off-list sweeps
 together) plus each unprefixed job in the night's rotation row, so a Day 1 night writes
@@ -44,8 +44,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vault_lib as V                                                # noqa: E402
 
-OUT = os.path.join(V.ROOT, "logs", "sweep-stats.csv")
-CYCLE_LOG = os.path.join(V.ROOT, "logs", "sweep-cycle_log.md")
+OUT = os.path.join(V.ROOT, "osint-logs", "sweep-stats.csv")
+CYCLE_LOG = os.path.join(V.ROOT, "osint-logs", "sweep-cycle_log.md")
 COLS = ["date", "sweep", "fetched", "staged", "ingested", "dup-same-url", "dup-same-story",
         "out-of-scope",
         "dropped-other", "needs-clip"]
@@ -227,7 +227,7 @@ def main():
         w = csv.DictWriter(fh, COLS, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(sorted(old + rows, key=lambda r: r["date"]))
-    print(f"logs/sweep-stats.csv: {night} Day {day}, {len(rows)} rows.")
+    print(f"osint-logs/sweep-stats.csv: {night} Day {day}, {len(rows)} rows.")
     return 0
 
 

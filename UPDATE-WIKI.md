@@ -103,7 +103,7 @@ Each pass writes its **own** terse `log.md` entry and status line; update-wiki n
 
 ## The collection window — two fields, on every run that admits anything
 
-**Measure `sweep_closed` and `ingest_started`, local machine-clock time, for every iteration that admits anything**, feeding `INGEST.md`'s own close, which stamps them (with its own `last_admission`) via `cycle-manifest.py --stamp` into `logs/collection-stamp.json`. `intake.md` §6a holds the shape. This loop keeps no manifest; that stamp is its whole record.
+**Measure `sweep_closed` and `ingest_started`, local machine-clock time, for every iteration that admits anything**, feeding `INGEST.md`'s own close, which stamps them (with its own `last_admission`) via `cycle-manifest.py --stamp` into `osint-logs/collection-stamp.json`. `intake.md` §6a holds the shape. This loop keeps no manifest; that stamp is its whole record.
 
 **This loop collects nothing**; it drains a queue others staged, so its `sweep_closed` is **the newest `retrieved:` across the items that iteration admitted**. `ingest_started` is when that iteration's Phase A began. Both are read, not estimated. `last_admission` stamps admission, not collection, and free-text batch labels cannot stand in. This loop does not mirror, so it writes no `cycle-manifest.json` itself; `--stamp`'s file is what carries its window forward to whichever pass next mirrors and writes one.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""citations-merge.py — merge new citation rows into C:\\CORPUS\\manage\\citations.csv, newest first.
+"""citations-merge.py — merge new citation rows into C:\\CORPUS\\corpus-manage\\citations.csv, newest first.
 
 SWEEP-CITATIONS.md. The sweep writes its verified finds to a CSV with the same four columns
 (Date,Title,Author,u.r.l); this script folds them into the register, deduplicates on the URL
@@ -7,7 +7,7 @@ SWEEP-CITATIONS.md. The sweep writes its verified finds to a CSV with the same f
 A month-only date ("2026-10") sorts after that month's dated rows. The header and the UTF-8 BOM
 are kept as the register has them. Prints `citations: +N new, M total`.
 
-usage: python scripts/citations-merge.py <new-rows.csv> [--register C:/CORPUS/manage/citations.csv] [--dry-run]
+usage: python scripts/citations-merge.py <new-rows.csv> [--register C:/CORPUS/corpus-manage/citations.csv] [--dry-run]
 """
 import argparse
 import csv
@@ -46,7 +46,7 @@ def read(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("new")
-    ap.add_argument("--register", default="C:/CORPUS/manage/citations.csv")
+    ap.add_argument("--register", default="C:/CORPUS/corpus-manage/citations.csv")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 

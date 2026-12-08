@@ -35,9 +35,9 @@ def check(label, cond):
 
 # --- url-log-append.py: admission is ingest's -------------------------------------- #
 with tempfile.TemporaryDirectory() as d:
-    os.makedirs(os.path.join(d, "logs"))
+    os.makedirs(os.path.join(d, "osint-logs"))
     os.makedirs(os.path.join(d, "lookups"))
-    open(os.path.join(d, "logs", "sweep-url_log.md"), "w", encoding="utf-8").write("# log\n\n")
+    open(os.path.join(d, "osint-logs", "sweep-url_log.md"), "w", encoding="utf-8").write("# log\n\n")
     open(os.path.join(d, "lookups", "raw-url-index.csv"), "w", encoding="utf-8").write("url_normalized,slug_key,file,published\n")
 
     def run(*args):
@@ -46,10 +46,10 @@ with tempfile.TemporaryDirectory() as d:
 
     r = run("admitted", "https://example.org/a-story-here")
     check("url-log: `admitted` without --ingest is refused", r.returncode != 0 and "ingest" in r.stderr)
-    log = open(os.path.join(d, "logs", "sweep-url_log.md"), encoding="utf-8").read()
+    log = open(os.path.join(d, "osint-logs", "sweep-url_log.md"), encoding="utf-8").read()
     check("url-log: the refused admission wrote nothing", "example.org" not in log)
     r = run("admitted", "--ingest", "https://example.org/a-story-here")
-    log = open(os.path.join(d, "logs", "sweep-url_log.md"), encoding="utf-8").read()
+    log = open(os.path.join(d, "osint-logs", "sweep-url_log.md"), encoding="utf-8").read()
     check("url-log: `admitted --ingest` writes", r.returncode == 0 and "example.org" in log)
     r = run("dropped", "--code", "not-a-code", "https://example.org/b")
     check("url-log: an unknown drop code is refused", r.returncode != 0)

@@ -34,7 +34,7 @@ No lint, no reconcile, no acquire, no Phase B. The bulletin needs today's source
 
 ## Step 0 — the Exa canary
 
-**`SWEEP-CYCLE.md` § Step 0, unchanged and not optional.** One `web_search_exa`, `"data protection Africa"`, `numResults: 1`, before anything is selected or written. On an error, an exception, an empty result set or an absent connector: write one line to `C:\CORPUS\manage\osint-log.md` — `bulletin sweep: Exa canary failed — <the error> — not run` — and **stop**. No fallback tool, no reduced run, no legs run anyway: on a today-only window a dead instrument and a quiet morning look the same.
+**`SWEEP-CYCLE.md` § Step 0, unchanged and not optional.** One `web_search_exa`, `"data protection Africa"`, `numResults: 1`, before anything is selected or written. On an error, an exception, an empty result set or an absent connector: write one line to `C:\CORPUS\corpus-manage\osint-log.md` — `bulletin sweep: Exa canary failed — <the error> — not run` — and **stop**. No fallback tool, no reduced run, no legs run anyway: on a today-only window a dead instrument and a quiet morning look the same.
 
 ## The window — today, and only today
 
@@ -76,7 +76,7 @@ Expect thin. The firewall still carries the whole load (`SWEEP-DAILY-OFFLIST.md`
 
 **Anything else sitting in `new/` is left exactly where it is** — last night's undrained residue, an acquisition fetch, a hand clip. Those belong to the next full drain.
 
-This is an ordinary Phase A slice: `INGEST.md` slices by explicit file list, and `scripts/origin-screen.py` runs per slice on that slice's list. Under ~15 items it runs inline, without a sub-agent. The four dispositions, the per-item `sweep-url_log.md` line at step 11, and the close (finance compile if any finance record landed, then hub compile scoped to the places touched) all fire as they always do. **`logs/ingest-pending-writes.md` grows and is not drained** — Phase B is `WIKI-SYNC.md`'s.
+This is an ordinary Phase A slice: `INGEST.md` slices by explicit file list, and `scripts/origin-screen.py` runs per slice on that slice's list. Under ~15 items it runs inline, without a sub-agent. The four dispositions, the per-item `sweep-url_log.md` line at step 11, and the close (finance compile if any finance record landed, then hub compile scoped to the places touched) all fire as they always do. **`osint-logs/ingest-pending-writes.md` grows and is not drained** — Phase B is `WIKI-SYNC.md`'s.
 
 ## The collection window — two fields, measured, and the parent's alone
 
@@ -102,7 +102,7 @@ Two, at the same boundaries the cycle uses, so a run that dies mid-ingest is dis
 
 ## Finishing
 
-One line to `C:\CORPUS\manage\osint-log.md`, written through `scripts/log-append.py`:
+One line to `C:\CORPUS\corpus-manage\osint-log.md`, written through `scripts/log-append.py`:
 
 `YYYY-MM-DD HH:MM · bulletin sweep · staged N · admitted N · dropped N · revert: <commit>`
 

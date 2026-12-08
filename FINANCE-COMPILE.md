@@ -95,7 +95,7 @@ Compute the aggregation with a script and **write the result onto the page** —
 
 **`--commit` stores only a commit reachable from `master`** (else the merge-base) and stamps `last_compile_time` beside the sha; a stale ref re-anchors by date. `no/invalid compile ref -> full scope` should never be seen; if it is, the state file has no date.
 
-**Write its own `C:\CORPUS\manage\osint-log.md` line** (`STATUS.md` → *The `log.md` entry*): hubs written, aggregate totals. **Its own entry even when ingest fired it**; elapsed nests inside the caller's.
+**Write its own `C:\CORPUS\corpus-manage\osint-log.md` line** (`STATUS.md` → *The `log.md` entry*): hubs written, aggregate totals. **Its own entry even when ingest fired it**; elapsed nests inside the caller's.
 
 End with the status line:
 

@@ -3,13 +3,13 @@
 
 Trigger: **"run status acquire"**. The close runs it unattended every night (`SWEEP-CYCLE.md`), so the trigger is the repair path, not the normal one.
 
-CORPUS builds a country status report over sources this vault does not hold — see [AGO](https://corpus.data-landscapers.io/reports/AGO/AGO-status.html) for the shape. `C:\CORPUS\manage\africa-acquire.csv` is the list those reports were built from: one row per source CORPUS cited and this vault has no capture of. **CORPUS now works that list itself** *(strategic review 4, R24, 2026-09-18)*. This file is what remains on this side.
+CORPUS builds a country status report over sources this vault does not hold — see [AGO](https://corpus.data-landscapers.io/reports/AGO/AGO-status.html) for the shape. `C:\CORPUS\corpus-manage\africa-acquire.csv` is the list those reports were built from: one row per source CORPUS cited and this vault has no capture of. **CORPUS now works that list itself** *(strategic review 4, R24, 2026-09-18)*. This file is what remains on this side.
 
 ## The split — two scripts, two names, one per machine
 
-**CORPUS owns the feed, the screen, the fetch and the staging**, through its own `status-stage.py`. The drop classes it screens by, the URL normalisation it matches on and the shape of the list it returns are stated for it in `C:\CORPUS\manage\status-acquire.md`, because it may not read this file or `CLAUDE.md`.
+**CORPUS owns the feed, the screen, the fetch and the staging**, through its own `status-stage.py`. The drop classes it screens by, the URL normalisation it matches on and the shape of the list it returns are stated for it in `C:\CORPUS\corpus-manage\status-acquire.md`, because it may not read this file or `CLAUDE.md`.
 
-**This side owns `--select`, the run manifest, the rejection register and the close**, through `scripts/status-acquire.py` — still the only thing that reads or writes `C:\CORPUS\manage\africa-acquire.csv` and `C:\CORPUS\manage\acquire-done.csv`. Never sed either; a shared file CORPUS also writes is not a thing to hand-edit.
+**This side owns `--select`, the run manifest, the rejection register and the close**, through `scripts/status-acquire.py` — still the only thing that reads or writes `C:\CORPUS\corpus-manage\africa-acquire.csv` and `C:\CORPUS\corpus-manage\acquire-done.csv`. Never sed either; a shared file CORPUS also writes is not a thing to hand-edit.
 
 **The ingest is nobody's step here.** The cycle pulls the batch at its first act and INGEST Phase A adjudicates it in the backfill lane with everything else.
 
@@ -17,7 +17,7 @@ CORPUS builds a country status report over sources this vault does not hold — 
 
 | On the share | What it is |
 |---|---|
-| `C:\OSINT\new-queue\status-acquire-{ISO3}\` | the staged candidates, with `READY` written last |
+| `C:\OSINT\osint-new-queue\status-acquire-{ISO3}\` | the staged candidates, with `READY` written last |
 | `C:\OSINT\prepared\status-acquire-{ISO3}-drops.csv` | `url,iso3,class,note` — every row of the country that was **not** staged, exactly once |
 
 A row is staged or dropped and there is no third state, so the country's own rows are the denominator: what the drop list does not name was staged.
@@ -32,7 +32,7 @@ python scripts/status-acquire.py --absorb
 
 **Due** = the drop list is on the share **and** the batch folder no longer carries `READY`. The pull's `delivered-` marker is not the test — CORPUS removes the emptied folder once it has committed the marker, so its absence proves nothing, where `READY` present is a durable statement that the batch is still owed.
 
-Per country it selects the rows (pre-marking `held` and `rejected` off `lookups/raw-url-index.csv` and `lookups/rejected-urls.csv`), applies each drop class, marks every unnamed row `staged`, registers the permanent negatives, closes the rows into `C:\CORPUS\manage\acquire-done.csv`, and renames the drop list `…-drops-absorbed-YYYY-MM-DD.csv` — because CORPUS appends to the feed, and a stale drop list would otherwise be read against a later batch's rows.
+Per country it selects the rows (pre-marking `held` and `rejected` off `lookups/raw-url-index.csv` and `lookups/rejected-urls.csv`), applies each drop class, marks every unnamed row `staged`, registers the permanent negatives, closes the rows into `C:\CORPUS\corpus-manage\acquire-done.csv`, and renames the drop list `…-drops-absorbed-YYYY-MM-DD.csv` — because CORPUS appends to the feed, and a stale drop list would otherwise be read against a later batch's rows.
 
 | CORPUS's class | Status recorded | Registered in `lookups/rejected-urls.csv`? |
 |---|---|---|
@@ -48,7 +48,7 @@ Per country it selects the rows (pre-marking `held` and `rejected` off `lookups/
 
 ## Containment
 
-`--absorb` writes `lookups/rejected-urls.csv` (through `raw-url-index.py`, that register's only writer), its manifest under `sweep/status-acquire/` — created and removed inside the run, so the tree shows nothing — and the two CSVs on `C:\CORPUS\manage\`, which are outside this repo. The close's check is therefore
+`--absorb` writes `lookups/rejected-urls.csv` (through `raw-url-index.py`, that register's only writer), its manifest under `sweep/status-acquire/` — created and removed inside the run, so the tree shows nothing — and the two CSVs on `C:\CORPUS\corpus-manage\`, which are outside this repo. The close's check is therefore
 
 ```
 python scripts/assert-containment.py --stage close --allow-extra lookups/rejected-urls.csv
@@ -62,7 +62,7 @@ If the close did not absorb — the run broke, or the drop list landed after it 
 
 ## Ending the pass
 
-One line to `C:\CORPUS\manage\osint-log.md` via `scripts/log-append.py`, **only where it absorbed something**:
+One line to `C:\CORPUS\corpus-manage\osint-log.md` via `scripts/log-append.py`, **only where it absorbed something**:
 
 `status acquire — STP 28 rows: 20 staged, 5 dropped, 3 rejected; 2 URLs registered not-a-document`
 
@@ -70,4 +70,4 @@ Then the standing count line (`STATUS.md` → *wiki status*).
 
 ## Concurrency
 
-One absorb at a time. `C:\CORPUS\manage\africa-acquire.csv` is shared with CORPUS, and a country is closed whole or not at all.
+One absorb at a time. `C:\CORPUS\corpus-manage\africa-acquire.csv` is shared with CORPUS, and a country is closed whole or not at all.

@@ -13,7 +13,7 @@ Trigger: **"wiki status"**. **Single source of truth** for everything below; no 
 - **contradictions** — files in `reviews/contradictions/open/`, **excluding the folder's `README.md`**: `ls reviews/contradictions/open/*.md 2>/dev/null | grep -vi readme | wc -l`
 - **acquisitions** — **every list line under the one `## Open items` heading** of `reviews/acquisitions.md`, never by marker or URL: `awk '/^## Open items/{f=1;next} /^## /{f=0} f' reviews/acquisitions.md | grep -cE '^\s*[-*] '`
 - **rule-candidates** — open lines in `reviews/rule-candidates.md`, the queue `RULES.md` drains: `grep -cE '^- ' reviews/rule-candidates.md`. The pass is every night's last stage (`SWEEP-CYCLE.md`), so this is the **open** queue: cases under three occurrences and 21 days old. **A climbing number is a recurring case.**
-- **fetch** — unstruck lines in `C:\CORPUS\manage\fetch-list.md`, documents **only Bill's browser** can get; same `x` convention: `grep -cE '^[0-9]+[a-z]?\. ' /c/CORPUS/manage/fetch-list.md`
+- **fetch** — unstruck lines in `C:\CORPUS\corpus-manage\fetch-list.md`, documents **only Bill's browser** can get; same `x` convention: `grep -cE '^[0-9]+[a-z]?\. ' /c/CORPUS/corpus-manage/fetch-list.md`
 - **commits** — dirty paths **after CC has committed its own work**: `git status --porcelain | wc -l`. **A job commits what it changed as its last act**, naming what and why. **A file mixing CC's edits with another session's is committed, and the message says so.** Never commit another session's substantive output to tidy the number.
 
 Commands are indicative; check the files if one looks wrong.
@@ -27,7 +27,7 @@ Commands are indicative; check the files if one looks wrong.
 - **awaiting budget collect.** A `new-budget/{ISO3}/` folder means a collect batch stopped short (`new-budget/` holds only `manifest.csv` at every stop): `find new-budget -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l`, cleared by `BUDGET-COLLECT.md` for that country.
 - **finance-compile baseline** — places whose finance records changed since the last compile: `python scripts/finance-compile-scope.py | wc -l`. Ingest fires the compile (`INGEST.md` → *Ending the run*), so it reads 0 on a healthy tree. `FINANCE-COMPILE.md` → *Close* advances the baseline with `finance-compile-scope.py --commit` only after the hubs are **committed**. A full-house scope means that step was skipped: repair the baseline, do not recompute every hub.
 - **an interrupted sweep** — a sweep writes its manifest, appends `seen.csv`, and advances `state.json` **last** (`SWEEP-DAILY-LIST.md` step 6, *Manifest and state*), so a newest `manifest-*.md` / `drop-log-*.csv` ahead of the folder's `sweep/*/state.json.last_run_completed_utc` is an interrupted run.
-- **pending writes from an ingest** — `test -s logs/ingest-pending-writes.md && wc -l < logs/ingest-pending-writes.md`. Phase B (`WIKI-SYNC.md`) writes concept pages and indexes from it: **an empty `new/` does not mean the ingest finished**. Place hubs are not in it (`HUB-COMPILE.md`). Only Phase B drains it, idempotently.
+- **pending writes from an ingest** — `test -s osint-logs/ingest-pending-writes.md && wc -l < osint-logs/ingest-pending-writes.md`. Phase B (`WIKI-SYNC.md`) writes concept pages and indexes from it: **an empty `new/` does not mean the ingest finished**. Place hubs are not in it (`HUB-COMPILE.md`). Only Phase B drains it, idempotently.
 - **sources this run left uncited** — admitted to `raw/`, **cited by no `wiki/` page**: `python scripts/uncited-sources.py --recent 1`. **Reads 0 on a healthy run**; a hit means **Phase B missed a page**. A gate **only over the run's own window**; the corpus-wide count is housekeeping. Finance and budget records are excluded (`FINANCE-COMPILE.md` aggregates, not `[[wikilinks]]`).
 
 **Not a gate:** a stale sweep high-water mark, which only widens the next window.
@@ -42,7 +42,7 @@ Commands are indicative; check the files if one looks wrong.
 `YYYY-MM-DD HH:MM (NN%) [Model] · **<PASS>** · <what changed> · revert: <hint>`
 
 - **The timestamp is UTC, read from a real clock (`date -u`), never estimated.**
-- **One line, at most 40 words.** No section, bullets or second line; `scripts/log-append.py` refuses a longer entry. Reasoning goes in the commit body; split one entry per thing changed.
+- **One line, at most 40 words.** No section, bullets or second line, except the `↳` stage sub-lines `log-append.py` writes itself *(Bill, 2026-12-08)*; it refuses a longer entry. Reasoning goes in the commit body; split one entry per thing changed.
 - **Two things earn a line and nothing else does: what a process did, and a fatal error** *(Bill, 2026-09-08)*. **No decision lines** — a ruling goes in the commit body with its diff; **no per-item calls** — a call on one source rides the pass's own line; **no agents** — a sub-agent, batch or slice is not a process.
 - **`<pass>` is the process name in bold capitals** — `**WIKI-STATUS**`, `**INGEST**`: the announce banner's name uppercased, spaces to hyphens — its procedure file's stem. `scripts/log-append.py` normalises whatever it is given.
 - **A fatal error is logged as that process's own line**, saying what failed and that the run stopped. A retried step, a nil result and an awkward item are not errors.
@@ -57,7 +57,7 @@ Every CC job ends on this line (per `CLAUDE.md` → *Reporting*):
 
 `contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates - NN ; fetch - NN ; commits - NN ; decisions logged - NN`
 
-**decisions logged** is the count of `decision` lines this job wrote to `C:\CORPUS\manage\osint-log.md`, a per-job tally, ordinarily zero. **The pass passes its own count in**: `python scripts/status.py --decisions=N`, defaulting to 0. **Name any gate above zero on the same line.**
+**decisions logged** is the count of `decision` lines this job wrote to `C:\CORPUS\corpus-manage\osint-log.md`, a per-job tally, ordinarily zero. **The pass passes its own count in**: `python scripts/status.py --decisions=N`, defaulting to 0. **Name any gate above zero on the same line.**
 
 **Only the first three clear by running the next pass.** `fetch` clears only in Bill's browser, `commits` as jobs commit. Never run a pass merely to move one down.
 
@@ -93,7 +93,7 @@ On screen, the standing tally line above, and nothing after it.
 
 ## Say when CC's own context is the limit
 
-**When CC's remaining context, not the work, is stopping a run, say so, recommend a fresh session and leave a clean restart point.** Do not silently shorten the run, and **do not split the work into more registered jobs**; only work genuinely too big for a session is split, into numbered jobs in `C:\CORPUS\manage\corpus-housekeeping.md`.
+**When CC's remaining context, not the work, is stopping a run, say so, recommend a fresh session and leave a clean restart point.** Do not silently shorten the run, and **do not split the work into more registered jobs**; only work genuinely too big for a session is split, into numbered jobs in `C:\CORPUS\corpus-manage\corpus-housekeeping.md`.
 
 **A clean restart point**: everything committed, the register consolidated, the method worked out written onto the job.
 

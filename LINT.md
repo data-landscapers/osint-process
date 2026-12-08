@@ -27,7 +27,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **1. Schema integrity** — auto-fix, scripted, nightly. Fill missing required frontmatter from the page; where it cannot be inferred, surface — never guess.
 
-**35. Hard-wrapped paragraphs** — auto-fix, scripted, nightly. `python scripts/reflow-md.py` over `wiki/`, `reviews/`, `logs/`; it refuses `raw/` and the append-only ledgers.
+**35. Hard-wrapped paragraphs** — auto-fix, scripted, nightly. `python scripts/reflow-md.py` over `wiki/`, `reviews/`, `osint-logs/`; it refuses `raw/` and the append-only ledgers.
 
 **12. Link-list convention** — auto-fix, scripted, nightly. Normalise `sources:` / `entities:` to `[[a], [b]]`.
 
@@ -53,7 +53,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **16. Finance record keys** — auto-fix + defect list, nightly (defects batched). `scripts/lint-finance-slugs.py` (non-zero on a financier defect, an ingest gate, or a slug with no row in `financier-names.csv`). Fix the mechanical; surface the rest as a defect list drained like a contradiction.
 
-**21. Machine-record audit** — auto-fix, surface on a rise, nightly. `python scripts/audit-machine-records.py --persist`; fix a rise from the defects CSV; a class-3 hit read as complete goes to `logs/machine-record-audit-cleared.csv`.
+**21. Machine-record audit** — auto-fix, surface on a rise, nightly. `python scripts/audit-machine-records.py --persist`; fix a rise from the defects CSV; a class-3 hit read as complete goes to `osint-logs/machine-record-audit-cleared.csv`.
 
 **3. Freshness** — auto-resolve, partly scripted; nightly detect, batched fix. `last_reviewed` over 90 days; newest source over 2 years old on a topic with sources under 6 months; undated time-varying figures; money breaking `CLAUDE.md` → *Currency*. Date, rephrase or write the dated absence; never invent a rate.
 
@@ -65,7 +65,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **6. Inadmissible sources** — auto-resolve, nightly (new records). An origin failing `CLAUDE.md` → *The material*: demote to a lead, or strike and mark for re-sourcing. Screen a domain against `wiki/origin-screen.md` and write its `drop-list.csv` row **in the same edit**.
 
-**17. Sweeps call the origin screen** — auto-fix, batched. Every root `*SWEEP*.md` that stages into `new/` cites `wiki/origin-screen.md` (a register-only sweep, writing nothing to `new/` or `raw/`, is exempt); every `logs/drop-list.csv` row is `drop`/`watch`; every #6 domain has its row. By hand: grep the root files, read the list's status column.
+**17. Sweeps call the origin screen** — auto-fix, batched. Every root `*SWEEP*.md` that stages into `new/` cites `wiki/origin-screen.md` (a register-only sweep, writing nothing to `new/` or `raw/`, is exempt); every `osint-logs/drop-list.csv` row is `drop`/`watch`; every #6 domain has its row. By hand: grep the root files, read the list's status column.
 
 **40. A record no parser can read** — auto-fix, nightly. `raw/*.md` read **as bytes** against the frontmatter regex; a doubled CR or lost newline at the fence is a **hard finding**. Repair the terminators only, never a re-capture.
 
@@ -83,7 +83,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **33. Per-item effort cap** — surface, scripted, nightly. `python scripts/effort-cap.py`. An item named in three of the run's `log.md` entries: drop it, or write the dated absence.
 
-**24. Register caps** — auto-fix, scripted, nightly. `post-run-notes.md` against `CLAUDE.md` → *Reporting*; over the open cap, take the conservative option. On the share, an over-cap preamble or a convention restated outside `C:\CORPUS\manage\README.md` → *Conventions* fails, and every open note needs a reachable `Affects:` line — hard on OSINT's files, soft on CORPUS's and RESEARCH's.
+**24. Register caps** — auto-fix, scripted, nightly. `post-run-notes.md` against `CLAUDE.md` → *Reporting*; over the open cap, take the conservative option. On the share, an over-cap preamble or a convention restated outside `C:\CORPUS\corpus-manage\README.md` → *Conventions* fails, and every open note needs a reachable `Affects:` line — hard on OSINT's files, soft on CORPUS's and RESEARCH's.
 
 **41. Documentation caps** — surface, scripted, nightly. `python scripts/lint-docs.py --report`: every root, `documentation/` and `wiki/*.md` file names its reader on line one and stays under `CLAUDE.md` → *Documentation caps*. A missing reader is stamped on sight; **a length breach is listed, never trimmed by lint**.
 

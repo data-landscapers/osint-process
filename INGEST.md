@@ -13,17 +13,27 @@ Schemas: `layout.md`, `schemas.md` §4–5, `intake.md` §6–7; reasoning: `wik
 
 ## The shape, the slicing, and a dead slice
 
-**Ingest never opens a place hub** (`hub_line`, 4a; `HUB-COMPILE.md` at the close). **Phase A decides per item; Phase B** (steps 5, 6, 9, 10, draining `logs/ingest-pending-writes.md`) **is `WIKI-SYNC.md`'s**.
+**Ingest never opens a place hub** (`hub_line`, 4a; `HUB-COMPILE.md` at the close). **Phase A decides per item; Phase B** (steps 5, 6, 9, 10, draining `osint-logs/ingest-pending-writes.md`) **is `WIKI-SYNC.md`'s**.
 
-Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists, **in parallel batches**; each slice gets `wiki/brief-ingest.md` and returns its tally and delta lines **verbatim, never a summary**. No slice writes `C:\CORPUS\manage\osint-log.md` or spawns another.
+Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists, **in parallel batches**; each slice gets `wiki/brief-ingest.md` and returns its tally and delta lines **verbatim, never a summary**. No slice writes `C:\CORPUS\corpus-manage\osint-log.md` or spawns another.
 
-**In a parallel run a slice writes only `logs/sweep-url_log.md`, through its locking appender**; its URL- and md5-index, pending-write and acquisition rows go to a slice-named file, which the parent appends and reconciles before Phase B (`ingest-judgment.md` §1). Run alone, a slice writes the registers directly; register and deletion rules are the brief's.
+**In a parallel run a slice writes only `osint-logs/sweep-url_log.md`, through its locking appender**; its URL- and md5-index, pending-write and acquisition rows go to a slice-named file, which the parent appends and reconciles before Phase B (`ingest-judgment.md` §1). Run alone, a slice writes the registers directly; register and deletion rules are the brief's.
 
 **A dead slice is requeued**: re-dispatch what remains in `new/`, in smaller slices; never reconcile `new/` against `raw/`.
 
+**Mark the stages** *(Bill, 2026-12-08)*:
+
+```
+python C:/CORPUS/scripts/stage-spend.py --start ingest          before the first slice
+python C:/CORPUS/scripts/stage-spend.py --mark ingest slices    all slices returned
+python C:/CORPUS/scripts/stage-spend.py --mark ingest rows      rows files appended and reconciled
+python C:/CORPUS/scripts/stage-spend.py --mark ingest finance   FINANCE-COMPILE, if run
+python C:/CORPUS/scripts/stage-spend.py --mark ingest hubs      HUB-COMPILE
+```
+
 ## Two lanes
 
-**The backfill lane skips exactly the three rows below.** It opens on `update wiki backfill` and on the cycle's Phase A over `C:\OSINT\new-queue\` batches and `C:\OSINT\prepared\maturity-study-*\` studies; `python scripts/ingest-lane.py` assigns it off `sweep_batch:`, and **the parent names the lane in every spawn prompt** — a slice not told is news.
+**The backfill lane skips exactly the three rows below.** It opens on `update wiki backfill` and on the cycle's Phase A over `C:\OSINT\osint-new-queue\` batches and `C:\OSINT\prepared\maturity-study-*\` studies; `python scripts/ingest-lane.py` assigns it off `sweep_batch:`, and **the parent names the lane in every spawn prompt** — a slice not told is news.
 
 | Step | News lane | Backfill lane |
 |---|---|---|
@@ -42,12 +52,12 @@ Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists
 - **`python scripts/origin-screen.py` first**; **`DROP`/`WATCH` is the gate, `NOVEL` a report.**
 - An item without `sweep_batch:` gets a per-item origin adjudication (lint #17).
 - **Second-hand or AI synthesis**: stage its cited primaries and **delete the synthesis**.
-- **Out of scope** (`CLAUDE.md` → *The material*): reject and delete; **in doubt, admit** *(Bill, 2026-12-04)*: a borderline item is admitted, not dropped.
+- **Out of scope** (`CLAUDE.md` → *The material*): reject and delete; **in doubt, admit** *(Bill, 2026-12-04)*.
 - **Undated or unattributed but load-bearing**: a provenance hunt in `reviews/contradictions/open/`; delete the item.
 
 ## 2. Deduplication — three tiers, cheapest first
 
-**Tier 1, mechanical, never skipped, before any body is read**: `grep -F` the normalised URL in `logs/sweep-url_log.md` **and** run `python scripts/raw-url-index.py --check URL`; neither substitutes for the other. A prior adjudication, `DUP-EXACT`, `DUP-SLUG` or `REJECTED`: **drop, log one line, never read the body** — unless the held record is a landing page, an excerpt or a cap-truncated capture, when **the arrival is its completion**: overwrite the held body in place, no second record, no citation rewired (`schemas.md` §4). `FLAG-SLUG` goes to tier 3. Not an adjudication: an `acquisition` line, or **a sweep's same-night `dropped` row on a URL a sibling staged** — that copy is read on its merits. **A budget record dedups on `deal_id`**, a hit merges.
+**Tier 1, mechanical, never skipped, before any body is read**: `grep -F` the normalised URL in `osint-logs/sweep-url_log.md` **and** run `python scripts/raw-url-index.py --check URL`; neither substitutes for the other. A prior adjudication, `DUP-EXACT`, `DUP-SLUG` or `REJECTED`: **drop, log one line, never read the body** — unless the held record is a landing page, an excerpt or a cap-truncated capture, when **the arrival is its completion**: overwrite the held body in place, no second record, no citation rewired (`schemas.md` §4). `FLAG-SLUG` goes to tier 3. Not an adjudication: an `acquisition` line, or **a sweep's same-night `dropped` row on a URL a sibling staged** — that copy is read on its merits. **A budget record dedups on `deal_id`**, a hit merges.
 
 **A clean tier 1 settles nothing** (`ingest-judgment.md` §2): where step 3's read makes a twin or completion visible, `CLAUDE.md` → *Duplicates* governs, including retiring the held record; grep `raw/` by title and identity, never opening a body.
 
@@ -97,12 +107,12 @@ A specific **document** the wiki wants and does not hold is a line in `reviews/a
 
 Move it to **`raw/YYYY/`**, prefixed `YYYY-MM-DD` from `published`; an artefact shares its companion's prefix. **A staged name with an empty slug** (a non-Latin title) **gets a short English slug from the title before the move.**
 
-**Append its deltas to `logs/ingest-pending-writes.md`**, one line per affected **subject**, exactly `` - `subject` — [[slug]] — what to write `` (em dashes; `status.py` and `WIKI-SYNC.md` count only that shape). **A delta never asserts an absence the slice has not just checked**: re-grep `raw/` and the URL index by document identity first; say what was checked and when.
+**Append its deltas to `osint-logs/ingest-pending-writes.md`**, one line per affected **subject**, exactly `` - `subject` — [[slug]] — what to write `` (em dashes; `status.py` and `WIKI-SYNC.md` count only that shape). **A delta never asserts an absence the slice has not just checked**: re-grep `raw/` and the URL index by document identity first; say what was checked and when.
 
-**At disposition, per item, never batched**: `url-log-append.py {admitted|dropped|contradiction|acquisition} URL`; an admission adds `--ingest`, `raw-url-index.py --append URL FILE PUBLISHED` and, for a binary, `artefact-md5-index.py --append <artefact>`. **A drop carries its code and batch** — `url-log-append.py dropped --code CODE --batch <sweep_batch:> URL`, the code from `intake.md` §7. **Bill's picks** (`C:\CORPUS\manage\bill-picks.csv`) also get `bill-picks.py --settle FILENAME OUTCOME`, `--held <slug>` on a duplicate.
+**At disposition, per item, never batched**: `url-log-append.py {admitted|dropped|contradiction|acquisition} URL`; an admission adds `--ingest`, `raw-url-index.py --append URL FILE PUBLISHED` and, for a binary, `artefact-md5-index.py --append <artefact>`. **A drop carries its code and batch** — `url-log-append.py dropped --code CODE --batch <sweep_batch:> URL`, the code from `intake.md` §7. **Bill's picks** (`C:\CORPUS\corpus-manage\bill-picks.csv`) also get `bill-picks.py --settle FILENAME OUTCOME`, `--held <slug>` on a duplicate.
 
 # Ending the run
 
 **Run `FINANCE-COMPILE.md` if any finance record was admitted, then `HUB-COMPILE.md` scoped to the places touched** — whatever invoked ingest. Every adjudicated item has its URL-log line.
 
-**Write the run's one `C:\CORPUS\manage\osint-log.md` line**, folding every slice's tally, **then stamp the collection window**: `python scripts/cycle-manifest.py --stamp --sweep-closed <> --ingest-started <> --last-admission <that line's stamp>` (`intake.md` §6a). **Report `STATUS.md` → *The close report*.** **Then Phase B, same sitting, no stop** *(Bill, 2026-10-10)*: commit Phase A and run `WIKI-SYNC.md` Phase B. Only inside `SWEEP-CYCLE.md`, whose lint stage runs Phase B, does ingest end at Phase A.
+**Write the run's one `C:\CORPUS\corpus-manage\osint-log.md` line**, folding every slice's tally, **then stamp the collection window**: `python scripts/cycle-manifest.py --stamp --sweep-closed <> --ingest-started <> --last-admission <that line's stamp>` (`intake.md` §6a). **Report `STATUS.md` → *The close report*.** **Then Phase B, same sitting, no stop** *(Bill, 2026-10-10)*: commit Phase A and run `WIKI-SYNC.md` Phase B. Only inside `SWEEP-CYCLE.md`, whose lint stage runs Phase B, does ingest end at Phase A.

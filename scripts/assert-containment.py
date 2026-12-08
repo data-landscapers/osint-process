@@ -52,16 +52,16 @@ if hasattr(sys.stdout, "reconfigure"):
 STAGES = {
     "notes": (["*"],
               "acting on a osint-notes entry reaches wherever its fix lives"),
-    "sweep": (["new", "sweep", "logs"],
+    "sweep": (["new", "sweep", "osint-logs"],
               "sweeps stage candidates and nothing else"),
     # The sweep/ globs are the parent's own ingest wiring — its brief, slice lists, the
     # slices' rows files and ingest's drop log — which every cycle commits with this stage.
-    "ingest": (["new", "raw", "wiki", "outputs", "reviews", "logs", "lookups", "index",
+    "ingest": (["new", "raw", "wiki", "outputs", "reviews", "osint-logs", "lookups", "index",
                 "sweep/_ingest-*", "sweep/ingest-lists-*", "sweep/ingest-rows-*", "sweep/ingest/*"],
                "ingest is the one door into raw/, plus the compiles it fires"),
     "lint":  (["*"],
               "lint fixes what it finds, anywhere but the process files"),
-    "close": (["logs"],
+    "close": (["osint-logs"],
               "cycle-log bookkeeping only"),
     "housekeeping": (["*"],
               "a housekeeping job's fix can land anywhere its scope needs"),

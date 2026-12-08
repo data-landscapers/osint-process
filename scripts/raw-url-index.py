@@ -40,8 +40,8 @@ here.** This index is a pure derivation of `raw/` — `--rebuild` regenerates it
 and would wipe any state a deleted record left behind, which is the whole failure a negative
 adjudication has to survive. A URL rejected on the remit or scope bar has no file in `raw/` by
 construction, so its record must outlive the positive one: it lives in its own file, is never
-rebuilt, and is read by `--check` alongside the index. `logs/drop-list.csv` is the same idea at
-domain level; `logs/sweep-url_log.md` reaches back only one rotation, which is why neither of
+rebuilt, and is read by `--check` alongside the index. `osint-logs/drop-list.csv` is the same idea at
+domain level; `osint-logs/sweep-url_log.md` reaches back only one rotation, which is why neither of
 those closes it. (INGEST.md step 1, the place bar; step 2 tier 1 reads the verdict.)
 
 **Not every pass may gate on `--check`.** One document URL legitimately fans out across

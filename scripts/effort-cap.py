@@ -9,7 +9,7 @@ provincial PDFs, and closed with the residual standing at one person. No individ
 wrong; each was justified on its own, which is why the pattern is invisible from inside it
 and has to be counted from outside.
 
-The script reads the run's own entries out of `manage/osint-log.md` and reports **any item named in
+The script reads the run's own entries out of `corpus-manage/osint-log.md` and reports **any item named in
 three or more of them**. At the third the item is over: drop it, or write what is not
 established onto the page it bears on, dated. Never a fourth pass.
 
@@ -50,7 +50,7 @@ import vault_lib as V                                                # noqa: E40
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-LOG = r"C:\CORPUS\manage\osint-log.md"
+LOG = r"C:\CORPUS\corpus-manage\osint-log.md"
 ENTRY_RE = re.compile(r"^(?:## )?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b")
 WINDOW_HOURS = 12
 MENTION_CAP = 3
@@ -113,7 +113,7 @@ def main():
     a = ap.parse_args()
 
     if not os.path.exists(LOG):
-        print("manage/osint-log.md: not present — nothing to read.", file=sys.stderr)
+        print("corpus-manage/osint-log.md: not present — nothing to read.", file=sys.stderr)
         return 0
 
     entries = run_entries(a.window)

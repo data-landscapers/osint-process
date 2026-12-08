@@ -7,7 +7,7 @@ copies the working tree there, and everything CORPUS compiles, reports and publi
 read from that copy. A mirror that silently stops does not lose evidence — it publishes
 yesterday's, which is worse, because nothing about the output looks wrong.
 
-The old #19 measured this by comparing the newest line of `logs/mirror_log.md` against the
+The old #19 measured this by comparing the newest line of `corpus-logs/mirror_log.md` against the
 newest cycle close, and it was retired in August when the mirror moved out of OSINT and the
 log it read stopped being written. It has moved back; the log has not. So the check returns
 on the assertion `SWEEP-CYCLE.md` already names as the cheapest one available:

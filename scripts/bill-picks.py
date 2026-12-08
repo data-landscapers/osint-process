@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 r"""
-bill-picks.py — the ledger of the items Bill drops by hand at the root of `C:\OSINT\new-queue\`.
+bill-picks.py — the ledger of the items Bill drops by hand at the root of `C:\OSINT\osint-new-queue\`.
 
 **Why it exists** *(Bill, 2026-12-06)*: the URLs he picks by hand, kept over time, show which
 sources the sweeps should be monitoring; and an item he loads that the vault already holds
 should be recorded as a duplicate of that record, not silently dropped.
 
-**The ledger** is `C:\CORPUS\manage\bill-picks.csv` *(moved from `logs/`, Bill, 2026-12-07)*, one row a file:
+**The ledger** is `C:\CORPUS\corpus-manage\bill-picks.csv` *(moved from `osint-logs/`, Bill, 2026-12-07)*, one row a file:
 `pulled,file,url,domain,outcome,record,held,note`.
 - `pull-new-queue.py --apply` writes the first four when it moves a root file into `new/`,
   reading `url:` (or `source:`, the web clipper's key) from a `.md` file's frontmatter.
   A PDF has no URL; its row carries the filename and ingest settles it by `file`.
 - Ingest settles the rest at the item's disposition (`INGEST.md` step 11) with `--settle`.
 - `--fill`, run by the cycle after the ingest commit, settles any row ingest left blank from
-  `logs/sweep-url_log.md`, the drop logs and `lookups/raw-url-index.csv`.
+  `osint-logs/sweep-url_log.md`, the drop logs and `lookups/raw-url-index.csv`.
 
 **Outcomes**: `admitted` (new record, `record` = its slug); `replaced` (admitted, the held
 record it displaced in `held`); `duplicate` (not admitted, the record already holding it in
@@ -42,8 +42,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-LEDGER = pathlib.Path(r"C:\CORPUS\manage\bill-picks.csv")  # in the share, where Bill reads it (2026-12-07)
-URL_LOG = REPO / "logs" / "sweep-url_log.md"
+LEDGER = pathlib.Path(r"C:\CORPUS\corpus-manage\bill-picks.csv")  # in the share, where Bill reads it (2026-12-07)
+URL_LOG = REPO / "osint-logs" / "sweep-url_log.md"
 URL_INDEX = REPO / "lookups" / "raw-url-index.csv"
 DROP_LOGS = str(REPO / "sweep" / "ingest" / "drop-log-*.csv")
 COLS = ["pulled", "file", "url", "domain", "outcome", "record", "held", "note"]

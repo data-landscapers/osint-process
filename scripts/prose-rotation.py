@@ -6,7 +6,7 @@ prose-rotation.py — pick tonight's intersection pages for the prose rotation, 
 
 **The order.** Over-line pages first, the least over first, since cutting a 13,000-word page to its line in one sitting is the riskiest rewrite and is better met last; then the rest, never-rotated before oldest-rotated. A page rotated in the last `RECENT_DAYS` goes to the back whatever its length, so one that stays over after a rewrite cannot take the slot every night. The measure is lint #8's own, through `page-length.py`, so the picker and the lint agree about which pages are over.
 
-**The record** is `logs/prose-rotation.csv`, `date,page,before,after`, one row a rewrite, appended by `--done` and never edited. The last row for a page is its rotation date.
+**The record** is `osint-logs/prose-rotation.csv`, `date,page,before,after`, one row a rewrite, appended by `--done` and never edited. The last row for a page is its rotation date.
 
 Usage:
   python scripts/prose-rotation.py --pick 10              tonight's pages, one path a line
@@ -34,7 +34,7 @@ spec = importlib.util.spec_from_file_location("page_length", os.path.join(HERE, 
 PL = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(PL)
 
-LOG = os.path.join(V.ROOT, "logs", "prose-rotation.csv")
+LOG = os.path.join(V.ROOT, "osint-logs", "prose-rotation.csv")
 PAGES = os.path.join(V.ROOT, "wiki", "intersections", "*.md")
 RECENT_DAYS = 30
 LINE = 2500

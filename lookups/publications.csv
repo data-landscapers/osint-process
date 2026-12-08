@@ -3663,7 +3663,7 @@ kutrrh.go.ke,"Kenyatta University Teaching, Referral & Research Hospital",govern
 kuyendacollective.org,Kuyenda Collective,ngo,ZMB
 kwekwecity.org.zw,Kwekwe City Council,government,ZWE
 kznonline.gov.za,KwaZulu-Natal Provincial Government,government,ZAF
-l-frii.com,L-FRII,ngo,SEN
+l-frii.com,L-FRII,newspaper,TGO
 la1ereafrica.com,La 1ère Afrique,newspaper,FRA
 laa.org.ls,Land Administration Authority,government,LSO
 labarijournal.com,The Labari Journal,newspaper,NGA
@@ -7465,7 +7465,6 @@ uapam.org,UAPAM,ngo,
 treasury.govmu.org,"Treasury, Republic of Mauritius",government,MUS
 sawti.eu,Sawti,newspaper,SDN
 jmecsouthsudan.com,Reconstituted Joint Monitoring and Evaluation Commission (RJMEC),igo,SSD
-
 aib.bf,Agence d'Information du Burkina,agency,BFA
 cameroontradehub.cm,Cameroon Trade Hub,government,CMR
 tvplusafrique.com,TV+ Afrique,newspaper,GAB
@@ -7544,3 +7543,92 @@ sabusinesslens.co.za,SA Business Lens,newspaper,ZAF
 hivileo.co.ke,Hivileo,newspaper,KEN
 stitch.money,Stitch,self,ZAF
 pubt.io,Public (government release distributor),government,IND
+uliege.be,ORBi (Université de Liège),academic,BEL
+slu.se,SLU Research Publications,academic,SWE
+rtnc.cd,RTNC,newspaper,COD
+solafune.com,Solafune,self,
+cafi.org,Central African Forest Initiative (CAFI),igo,XGL
+sinrexsolutions.com,Sinrex Sustainable Solutions,company,CMR
+darwininitiative.org.uk,Darwin Initiative,government,GBR
+daharicomores.org,Dahari,ngo,COM
+eoafrica-rd.org,EO AFRICA R&D Facility,igo,XGL
+up.pt,Universidade do Porto,academic,PRT
+theses.fr,theses.fr,academic,FRA
+mohesr.gov.eg,Ministry of Higher Education and Scientific Research (Egypt),government,EGY
+constituteproject.org,Constitute Project,academic,USA
+eca.org.eg,Egyptian Competition Authority,government,EGY
+budget.gov.eg,"Ministry of Finance, Egypt",government,EGY
+sfegypt.com,سمارت فاينانس,newspaper,EGY
+sefac-gmes.blogspot.com,SEFAC Consortium (GMES & Africa),self,GAB
+wur.nl,Wageningen University & Research,academic,NLD
+jumuiya.co.ke,Jumuiya News,newspaper,KEN
+onousc.ma,Office National des Œuvres Universitaires Sociales et Culturelles,government,MAR
+fifspubprd.azureedge.net,Adaptation Fund (document store),igo,XGL
+csmd.ma,Commission Spéciale sur le Modèle de Développement,government,MAR
+social.gov.ma,Ministère de la Solidarité de l'Insertion Sociale et de la Famille,government,MAR
+cdg.ma,Caisse de Dépôt et de Gestion (CDG),government,MAR
+africannaturefutures.org,African Nature Futures,academic,XGL
+icidonline.org,International Commission on Irrigation and Drainage (ICID),academic,IND
+arc.int,African Risk Capacity,igo,ZAF
+mokadc.mu,District Council of Moka,government,MUS
+cropwatch.com.cn,CropWatch (Aerospace Information Research Institute CAS),academic,CHN
+financialprotectionforum.org,Financial Protection Forum,igo,XGL
+ncrst.na,National Commission on Research Science and Technology (Namibia),government,NAM
+ceos.org,Committee on Earth Observation Satellites,igo,XGL
+bpp.gov.ng,Bureau of Public Procurement,government,NGA
+govca.rw,Rwanda Government Certification Authority,government,RWA
+rwandatrade.rw,Rwanda Trade Portal,government,RWA
+minicom.gov.rw,Ministry of Trade and Industry,government,RWA
+masarmedia.net,Masar Media,newspaper,SDN
+eo4africa-luisa.org,LUISA (ESA EO Africa project),igo,
+cropmonitor.org,GEOGLAM Crop Monitor,igo,XGL
+sodma.gov.so,Somalia Disaster Management Agency,government,SOM
+rcmrd.org,RCMRD,igo,KEN
+ciwaprogram.org,Cooperation in International Waters in Africa (World Bank),igo,XGL
+unoda.org,United Nations Office for Disarmament Affairs,igo,XGL
+radiomonastir.tn,Radio Monastir,newspaper,TUN
+irri.org,International Rice Research Institute,igo,PHL
+caa.go.ug,Civil Aviation Authority Uganda,government,UGA
+kamuli.go.ug,Kamuli District Local Government,government,UGA
+dhet.gov.za,Department of Higher Education and Training,government,ZAF
+rapdasa.org,Rapid Product Development Association of South Africa,ngo,ZAF
+nrf.ac.za,"National Research Foundation, South Africa",government,ZAF
+thensg.gov.za,National School of Government,government,ZAF
+nemisa2.co.za,NEMISA,government,ZAF
+uninfo.org,United Nations Sustainable Development Group (UN INFO),igo,XGL
+zmd.gov.zm,Zambia Meteorological Department,government,ZMB
+nrsc.org.zm,National Remote Sensing Centre Zambia,government,ZMB
+farmfutureafrica.co.zw,Farm Future Africa,trade,ZWE
+angolanminingmag.ao,Angolan Mining Magazine,trade,AGO
+akwabanews.ci,AkwabaNews,newspaper,CIV
+mois.go.kr,Ministry of the Interior and Safety (Republic of Korea),government,KOR
+consult.africa,consult.africa,company,XAF
+beninregard.info,Bénin regard,newspaper,BEN
+afriquematin.info,Afrique Matin,newspaper,XAF
+prensa-latina.cu,Prensa Latina,agency,CUB
+businesspostonline.com,Business Post,newspaper,GHA
+khusoko.com,Khusoko,trade,KEN
+mountkenyatimes.co.ke,The Mt Kenya Times,newspaper,KEN
+beschaffungsmarkt-office.de,Beschaffungsmarkt-Office,trade,DEU
+mafrique.ma,Mafrique,newspaper,MAR
+medi1news.com,Medi1News,newspaper,MAR
+ar.telquel.ma,TelQuel Arabi,newspaper,MAR
+nouakchot.com,Nouakchot,newspaper,MRT
+theextractormagazine.com,The Extractor Magazine,trade,NAM
+enews.com.ng,eNews Nigeria,newspaper,NGA
+en.igihe.com,IGIHE,newspaper,RWA
+omdertimes.com,Omder Times,newspaper,SDN
+jubaechotv.com,Juba Echo TV,newspaper,SSD
+g2b.go.kr,Korea ON-line E-Procurement System (KONEPS),government,KOR
+ideatv.live,IDEA Television,newspaper,
+knou.ac.kr,Korea National Open University,academic,KOR
+galaxyfm.co.ug,Galaxy FM,newspaper,UGA
+ndjop.org,Niger Delta Journal of Philosophy & African Values,academic,NGA
+bsg.ox.ac.uk,Blavatnik School of Government,academic,GBR
+usnn.news,USNN World News,newspaper,USA
+aboutamazon.eu,Amazon,company,USA
+crecokenya.org,CRECO Kenya,ngo,KEN
+zilslib.co.zw,ZILS Library,ngo,ZWE
+judiciary.go.tz,Judiciary of Tanzania,government,TZA
+mtc.com.na,MTC Namibia,company,NAM
+katibainstitute.org,Katiba Institute,ngo,KEN

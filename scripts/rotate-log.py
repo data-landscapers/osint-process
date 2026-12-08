@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-rotate-log.py — standing. Mechanical truncation of `manage/osint-log.md` at every cycle close.
+rotate-log.py — standing. Mechanical truncation of `corpus-manage/osint-log.md` at every cycle close.
 
-`manage/osint-log.md` is CC's own recall, newest first, and it has no reader who scrolls to the
+`corpus-manage/osint-log.md` is CC's own recall, newest first, and it has no reader who scrolls to the
 bottom. Prose caps on entry length were tried and broke inside a week (852 KB -> 1.41 MB in
 seven days), so the limit is here instead: keep the newest ~400 lines, drop the rest, and
 let git hold the history. Nothing to remember and nothing to enforce by hand.
@@ -32,7 +32,7 @@ import vault_lib as V                                                # noqa: E40
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-LOG = r"C:\CORPUS\manage\osint-log.md"
+LOG = r"C:\CORPUS\corpus-manage\osint-log.md"
 KEEP_DEFAULT = 400
 
 # An entry starts on either form. Anchored at the left margin so a quoted example
@@ -75,7 +75,7 @@ def main():
     a = ap.parse_args()
 
     if not os.path.exists(LOG):
-        print("manage/osint-log.md: not present — nothing to rotate.")
+        print("corpus-manage/osint-log.md: not present — nothing to rotate.")
         return 0
 
     # newline="" keeps whatever line endings the file already has; this repo is mixed
@@ -88,11 +88,11 @@ def main():
     after_kb = sum(len(l.encode("utf-8")) for l in kept) / 1024
 
     if n_dropped == 0:
-        print(f"manage/osint-log.md: {len(lines):,} lines, {n_kept} entries, {before_kb:,.0f} KB "
+        print(f"corpus-manage/osint-log.md: {len(lines):,} lines, {n_kept} entries, {before_kb:,.0f} KB "
               f"— inside the {a.keep}-line budget, nothing dropped.")
         return 0
 
-    print(f"manage/osint-log.md: {len(lines):,} -> {len(kept):,} lines "
+    print(f"corpus-manage/osint-log.md: {len(lines):,} -> {len(kept):,} lines "
           f"({before_kb:,.0f} -> {after_kb:,.0f} KB); "
           f"{n_kept} entries kept, {n_dropped} dropped (git holds them).")
     if not a.apply:

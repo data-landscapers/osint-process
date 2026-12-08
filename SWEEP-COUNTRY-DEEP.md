@@ -3,7 +3,7 @@
 
 **Per-country deep research.** Four Exa Agent briefs per country — non-state finance, governance, data exchange, demand/political economy — for the *institutional and analytical* depth the news sweeps skim past. It deliberately overlaps the others; the overlap is managed at staging, not avoided (§0, §5).
 
-Run by `SWEEP-CYCLE.md` on its rotating day; standalone trigger "**run the country deep sweep**". Its day is held in `logs/sweep-cycle_log.md`, so moving it is a log edit, never an orchestrator edit.
+Run by `SWEEP-CYCLE.md` on its rotating day; standalone trigger "**run the country deep sweep**". Its day is held in `osint-logs/sweep-cycle_log.md`, so moving it is a log edit, never an orchestrator edit.
 
 ## 0. Purpose and the overlap it accepts
 
@@ -27,7 +27,7 @@ Run by `SWEEP-CYCLE.md` on its rotating day; standalone trigger "**run the count
 
 Each search runs on the **Exa Agent** (`agent_run`, `effort: "medium"`), so §4 defines a natural-language *brief*, not a query string. Hand the Agent: the brief's Intent with `{country}` filled in; the **window** (§6) as an explicit date range; **what to report per item** — URL, title, publisher, date, one line on why it matters; and **prefer primary and official sources** over secondary syndication.
 
-**Exclusions are stated in the brief, then enforced at staging.** `agent_run` has no hard domain-exclude list; the firewall is the brief's framing, URL-dedup against `logs/sweep-url_log.md`, and ingest's dedup with the body in hand. Never claim the exclusion is enforced at search time.
+**Exclusions are stated in the brief, then enforced at staging.** `agent_run` has no hard domain-exclude list; the firewall is the brief's framing, URL-dedup against `osint-logs/sweep-url_log.md`, and ingest's dedup with the body in hand. Never claim the exclusion is enforced at search time.
 
 ### 3a. The Agent returns leads, never bodies — fetch every one
 
@@ -67,7 +67,7 @@ Each search runs on the **Exa Agent** (`agent_run`, `effort: "medium"`), so §4 
 
 - **Origin screen — run `wiki/origin-screen.md`** on every candidate; log any `inadmissible-origin` drop to `sweep/country-deep/drop-log-YYYY-MM-DD.csv` (country as a column). Nothing discarded silently.
 - **Scope — drop what is not our subject** as `off-topic`: the one judgement the sweep makes, and no licence to weigh an item against what the wiki holds. The test is the development, not the vocabulary: a sector story (tourism, mining, health, ports, diplomacy, a finance meeting) that calls itself digital, and a ceremony (an award, a training, an inauguration, an observance day) that names no policy, system, figure or programme, are `off-topic` however the lede reads. Every drop carries a code from `intake.md` §7 — a closed table; never invent one.
-- **Dedup before fetching**: `grep -F` on the normalised URL against `logs/sweep-url_log.md`; **cross-check `new/`**, whose URLs reach the log only at ingest; and the **`raw/` index** leg exactly as `SWEEP-DAILY-LIST.md` §3 (`python scripts/raw-url-index.py --check -`; `DUP-EXACT` and `DUP-SLUG` skip, `FLAG-SLUG` never; read-only here).
+- **Dedup before fetching**: `grep -F` on the normalised URL against `osint-logs/sweep-url_log.md`; **cross-check `new/`**, whose URLs reach the log only at ingest; and the **`raw/` index** leg exactly as `SWEEP-DAILY-LIST.md` §3 (`python scripts/raw-url-index.py --check -`; `DUP-EXACT` and `DUP-SLUG` skip, `FLAG-SLUG` never; read-only here).
 - **Conceptual overlap on a different URL is not filtered here** — that is ingest's dedup and it needs the body.
 
 **Expect more staged and less admitted than the other sweeps.** If `new/` load makes ingest the bottleneck, the lever is the briefs' framing or the cadence, never a judgement call at staging.
@@ -76,7 +76,7 @@ Each search runs on the **Exa Agent** (`agent_run`, `effort: "medium"`), so §4 
 
 This sweep holds **no state of its own**:
 
-- **In the cycle**, `SWEEP-CYCLE.md` computes it from the rotating day's `Start` in `logs/sweep-cycle_log.md`: `window_start` per `SWEEP-CYCLE.md` → *Window* (60 hours back; a missed night widens it), `window_end = today`. `Start` advances only when the day closes, so a failed run re-runs the **same** window.
+- **In the cycle**, `SWEEP-CYCLE.md` computes it from the rotating day's `Start` in `osint-logs/sweep-cycle_log.md`: `window_start` per `SWEEP-CYCLE.md` → *Window* (60 hours back; a missed night widens it), `window_end = today`. `Start` advances only when the day closes, so a failed run re-runs the **same** window.
 - **Standalone**, supply it yourself (`since <date>`, defaulting to **one rotation**, not a fixed number of days).
 
 Note the wall-clock start (for §8's duration) and pass the window into every brief. Nothing is written back; the cycle advances the rotation at close.
@@ -91,13 +91,13 @@ Note the wall-clock start (for §8's duration) and pass the window into every br
 ## 8. Finishing
 
 1. **Stage-only — never runs `update wiki`.** The caller drains `new/`: in the cycle, `SWEEP-CYCLE.md` → *Ingest, once, at the close*; standalone, the next drain.
-2. **The sweep — not each sub-agent — writes one terse line** to `C:\CORPUS\manage\osint-log.md` on close, aggregating the tallies:
+2. **The sweep — not each sub-agent — writes one terse line** to `C:\CORPUS\corpus-manage\osint-log.md` on close, aggregating the tallies:
 
 ```
 YYYY-MM-DD hh:mm — country-deep sweep, window <start>→<end>, took <Nm>; staged fin/gov/exch/dem = N/N/N/N, dropped N.
 ```
 
-3. Anything irreversible or already public (`CLAUDE.md` → *Reporting*) → `reviews/post-run-notes.md`, numbered. A country nil across all four briefs twice running, or an Agent error, is a process-level line in `C:\CORPUS\manage\osint-log.md`; item-level admit/drop calls stay off it.
+3. Anything irreversible or already public (`CLAUDE.md` → *Reporting*) → `reviews/post-run-notes.md`, numbered. A country nil across all four briefs twice running, or an Agent error, is a process-level line in `C:\CORPUS\corpus-manage\osint-log.md`; item-level admit/drop calls stay off it.
 4. **End on the standing status line** (`STATUS.md`):
 
 ```

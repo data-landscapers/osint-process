@@ -29,7 +29,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUTS = os.path.join(ROOT, "outputs")
 SCOPE = "non-state-finance"
-CYCLE_LOG = os.path.join(ROOT, "logs", "sweep-cycle_log.md")
+CYCLE_LOG = os.path.join(ROOT, "osint-logs", "sweep-cycle_log.md")
 
 TS = r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})'
 
@@ -91,7 +91,7 @@ def main():
     quiet = "--quiet" in sys.argv
     run = last_cycle_run()
     if run is None:
-        print("lint 26 output freshness: NO CYCLE CLOSE RECORDED - logs/sweep-cycle_log.md is missing or empty.")
+        print("lint 26 output freshness: NO CYCLE CLOSE RECORDED - osint-logs/sweep-cycle_log.md is missing or empty.")
         return 2
 
     folder = os.path.join(OUTPUTS, SCOPE)

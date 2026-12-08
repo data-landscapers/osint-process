@@ -3,7 +3,7 @@ r"""poll-loop.py — the nightly trigger: open a Claude session on the sweep cyc
 
 *(Bill, 2026-10-30.)* Replaces typing "run the sweep cycle" by hand, on the pattern of CORPUS's
 own poll loop. It runs in the `OSINT-POLL` terminal tab, which starts it, and checks every five
-minutes. **A check costs no model turn**: it reads `logs/sweep-cycle_log.md`, and the cycle
+minutes. **A check costs no model turn**: it reads `osint-logs/sweep-cycle_log.md`, and the cycle
 itself runs in a new tab as an interactive session, so Bill can watch or step in.
 
 **The cycle may open any time from `START` to `STOP`**, across midnight, so a machine asleep at
@@ -53,9 +53,9 @@ import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CYCLE_LOG = os.path.join(ROOT, "logs", "sweep-cycle_log.md")
+CYCLE_LOG = os.path.join(ROOT, "osint-logs", "sweep-cycle_log.md")
 WINDOWS = os.path.join(ROOT, "lookups", "poll-window.csv")
-LOG = r"C:\CORPUS\manage\osint-log.md"
+LOG = r"C:\CORPUS\corpus-manage\osint-log.md"
 MANIFEST = os.path.join(ROOT, "cycle-manifest.json")
 CLAIM = os.path.join(tempfile.gettempdir(), "osint-poll-claim.txt")
 PROMPT = "run the sweep cycle"
@@ -155,13 +155,13 @@ def claim_field(name: str) -> dt.datetime | None:
 
 
 def utc_to_local(stamp: str) -> dt.datetime:
-    """A `YYYY-MM-DD HH:MM` UTC stamp (`manage/osint-log.md`, the manifest) as naive local time."""
+    """A `YYYY-MM-DD HH:MM` UTC stamp (`corpus-manage/osint-log.md`, the manifest) as naive local time."""
     t = dt.datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
     return t.astimezone().replace(tzinfo=None)
 
 
 def canary_failed_since(opened: dt.datetime, log: str = LOG) -> dt.datetime | None:
-    """The newest `FATAL: Exa canary` line in `manage/osint-log.md` (UTC, newest first), as local
+    """The newest `FATAL: Exa canary` line in `corpus-manage/osint-log.md` (UTC, newest first), as local
     time, if it is at or after `opened`; else None. Stamps are to the minute, so the opening
     minute counts."""
     floor = opened.replace(second=0, microsecond=0)

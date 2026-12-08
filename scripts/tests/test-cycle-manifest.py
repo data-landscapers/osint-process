@@ -3,10 +3,10 @@
 The manifest is read by the other system and by nothing here, so a defect in it is
 invisible on this side by construction: CORPUS would publish from a well-formed file
 saying the wrong thing. Four things are therefore pinned. **The rotation parser** reads
-its columns by name, so a column added to `logs/sweep-cycle_log.md` must not shift the
+its columns by name, so a column added to `osint-logs/sweep-cycle_log.md` must not shift the
 values under it and a column renamed must leave its field absent rather than wrong.
 **The collection reader** returns exactly what `--stamp` last wrote to
-`logs/collection-stamp.json`, and **the stamp writer** refuses a malformed or future value
+`osint-logs/collection-stamp.json`, and **the stamp writer** refuses a malformed or future value
 rather than writing one — the two defects that used to be caught after the fact in
 `ingested_log.md`'s headers are now refused at the write instead. And **`--check`** must
 fail on a manifest naming an earlier commit — the one failure mode that looks exactly like

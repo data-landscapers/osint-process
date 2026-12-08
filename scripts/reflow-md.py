@@ -21,16 +21,16 @@ What it never touches, because the line break is meaningful there:
   - `raw/` is refused outright: those bodies are verbatim captures of someone else's
     published text and `raw/` is immutable (CLAUDE.md -> Structure). Reflowing one
     would rewrite the evidence.
-  - a handful of `logs/` append-only ledgers are refused outright too, for a different
+  - a handful of `osint-logs/` append-only ledgers are refused outright too, for a different
     reason: one line *is* one record there (STATUS.md's log.md entry form; INGEST.md
     step 11's pending-write; job 83's url-log disposition), with no blank line between consecutive records. This tool absorbs any run
     of non-blank lines into one paragraph, so run over a boundary-sensitive ledger it
     does the opposite of the house rule: it fuses many records onto one line instead
-    of keeping one line per record (found 2026-09-07, housekeeping 75 — manage/osint-log.md
+    of keeping one line per record (found 2026-09-07, housekeeping 75 — corpus-manage/osint-log.md
     had exactly this fusion at HEAD, 1,566 entries collapsed into a few dozen lines).
     Named here rather than left to a blank-line heuristic, so a new ledger is an
-    addition someone makes on purpose: `manage/osint-log.md`, `logs/sweep-url_log.md`,
-    `logs/ingest-pending-writes.md`.
+    addition someone makes on purpose: `corpus-manage/osint-log.md`, `osint-logs/sweep-url_log.md`,
+    `osint-logs/ingest-pending-writes.md`.
 
 Usage:
     python scripts/reflow-md.py CLAUDE.md              # in place
@@ -55,7 +55,7 @@ INDENTED_CODE = re.compile(r'^(\t| {4,})\S')
 # Boundary-sensitive append-only ledgers: one line is one record, never a wrapped
 # paragraph. See the module docstring's "never touches" list for why these are named
 # rather than left to a blank-line heuristic.
-LEDGERS = {"manage/osint-log.md", "logs/sweep-url_log.md", "logs/ingest-pending-writes.md"}
+LEDGERS = {"corpus-manage/osint-log.md", "osint-logs/sweep-url_log.md", "osint-logs/ingest-pending-writes.md"}
 
 
 def is_ledger(norm):
@@ -149,7 +149,7 @@ def main():
     a = ap.parse_args()
 
     # A directory argument expands to the .md files under it. LINT #35 calls this
-    # script "over wiki/, reviews/, logs/"; without the expansion those arguments
+    # script "over wiki/, reviews/, osint-logs/"; without the expansion those arguments
     # match no file and the check passes over the whole vault in silence.
     targets = []
     for p in a.paths:

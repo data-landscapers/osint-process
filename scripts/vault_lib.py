@@ -58,7 +58,7 @@ DB_PATH = os.path.join(INDEX_DIR, "vault.db")
 # stale by definition rather than silently half-populated.
 INDEX_VERSION = 2   # 2: stat signature replaces the mtime mark; #15 reads the frontmatter note
 
-# Walked in full. `logs/` is deliberately absent: it is append-only prose, not
+# Walked in full. `osint-logs/` is deliberately absent: it is append-only prose, not
 # artefacts with frontmatter, and log.md alone would double the read.
 INDEX_ROOTS = ("raw", "wiki", "new", "new-budget", "budget-archive", "reviews",
                "sweep")
@@ -148,7 +148,7 @@ SLD = {"co", "com", "org", "net", "gov", "gouv", "edu", "ac", "or", "go", "mil",
 # platform count as one publisher to the screen's `KNOWN` tally and to the dedup.
 #
 # **Derived from the hosts this vault actually meets**, not from a public-suffix
-# list: every entry below was found in `logs/drop-list.csv`, `lookups/raw-url-index.csv`
+# list: every entry below was found in `osint-logs/drop-list.csv`, `lookups/raw-url-index.csv`
 # or `lookups/sweep-*.csv` (2026-09-23 survey: 5,023 distinct hosts, 182 two-label
 # suffixes carrying more than one host, of which these are the ones whose owner
 # *hosts* rather than publishes). A general list is thousands of entries for a vault
@@ -915,7 +915,7 @@ def blank_csv_row(row):
 
 
 def commit_manage(path, message):
-    """Commit and push one file in CORPUS's `manage/` repository. Warns, never stops a run."""
+    """Commit and push one file in CORPUS's `corpus-manage/` repository. Warns, never stops a run."""
     import subprocess
     repo, name = os.path.split(path)
     for args in (["add", "--", name], ["commit", "-q", "-m", message, "--", name], ["push", "-q"]):

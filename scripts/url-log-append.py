@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""url-log-append.py — write one disposition line into logs/sweep-url_log.md.
+"""url-log-append.py — write one disposition line into osint-logs/sweep-url_log.md.
 
 INGEST.md step 11: the line is written **at the item's disposition**, not batched at the
 end of the run, so a run that dies takes no adjudication record with it. All four
@@ -29,7 +29,7 @@ import csv, re, sys, os, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vault_lib import normalise_url
 
-LOG = "logs/sweep-url_log.md"
+LOG = "osint-logs/sweep-url_log.md"
 INDEX = "lookups/raw-url-index.csv"
 LOCK = LOG + ".lock"
 LOCK_STALE_SECS = 30

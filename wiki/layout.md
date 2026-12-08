@@ -9,7 +9,7 @@ Split out of `reference.md`; section numbers are kept so a `§N` reference resol
 
 ```
 new/                      # unprocessed intake queue — clips AND sweep candidates land here; drained on ingest
-new-queue/                # not a sweep target; sweep writes straight to new/
+osint-new-queue/                # not a sweep target; sweep writes straight to new/
   done/                   # BILL'S. Human-owned; CC does not read, write or drain it
 new-budget/               # budget documents awaiting extraction — NOT an ingest queue
   {ISO3}/{FY}/            #   artefact (PDF/XLSX) + its companion markdown, together
@@ -47,7 +47,7 @@ raw/                      # admitted sources, sharded by publication year — im
                           #   filename and resolves as a sibling
                           # (no _leads/ — ingest has four dispositions,
                           #  raw / contradiction / acquisition / delete — no parking folder)
-logs/                     # the operation record — append-only, not pages. wiki/ is pages only.
+osint-logs/                     # the operation record — append-only, not pages. wiki/ is pages only.
   log.md                  # append-only operation log (Decisions live here). Newest first;
                           #   scripts/rotate-log.py truncates it to ~400 lines at every cycle
                           #   close, git holds the rest
@@ -140,7 +140,7 @@ scripts/                  # the tooling — see scripts/README.md for the direct
   tests/                  #   the fixture tests, for the scripts that move files
 ```
 
-**`new-queue/done/` is Bill's.** Human-owned staging. CC does not read it, write to it, drain it, or count it in any tally.
+**`osint-new-queue/done/` is Bill's.** Human-owned staging. CC does not read it, write to it, drain it, or count it in any tally.
 
 **`{FY}` is always the bare start year — `2024`, never `2024-25`.** It means the fiscal year *beginning* in that year, so `2024` is South Africa's and Kenya's 2024/25 and Nigeria's calendar 2024 alike — the same resolution rule that governs instructions (`wiki/finance-load-domestic-state.md` → *Fiscal years*). One form everywhere: the instruction, the folder and the run identifier all read `2024`.
 

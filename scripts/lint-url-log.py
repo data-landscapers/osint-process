@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lint-url-log.py — does every adjudication in `logs/sweep-url_log.md` have a record?
+"""lint-url-log.py — does every adjudication in `osint-logs/sweep-url_log.md` have a record?
 
 `sweep-url_log.md` is the gate every sweep and every ingest reads *before* doing any
 expensive work: a URL on it is never fetched again. That makes a **wrong line on it
@@ -33,7 +33,7 @@ The check is a join, in this order, and the first hit wins:
   dropped  -> the URL, or its stem, held in raw/                     -> HELD-AFTER
            -> an inline `(...)` reason on the log line               -> ANNOTATED
            -> `lookups/rejected-urls.csv`                            -> REJECTED
-           -> registrable domain on `logs/drop-list.csv`             -> DOMAIN
+           -> registrable domain on `osint-logs/drop-list.csv`             -> DOMAIN
            -> same host + same `slug_key` held (the kept twin)       -> TWIN
            -> nothing                                                -> BARE
 
@@ -79,10 +79,10 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vault_lib as V
 
-LOG = os.path.join(V.ROOT, "logs", "sweep-url_log.md")
+LOG = os.path.join(V.ROOT, "osint-logs", "sweep-url_log.md")
 INDEX = os.path.join(V.ROOT, "lookups", "raw-url-index.csv")
 REJECTED = os.path.join(V.ROOT, "lookups", "rejected-urls.csv")
-DROPLIST = os.path.join(V.ROOT, "logs", "drop-list.csv")
+DROPLIST = os.path.join(V.ROOT, "osint-logs", "drop-list.csv")
 ACQUISITIONS = os.path.join(V.ROOT, "reviews", "acquisitions.md")
 STAGING = ["new", "new-budget", "budget-archive"]
 

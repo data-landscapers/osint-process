@@ -32,7 +32,7 @@ Any on-topic Africa-focused news, blogs, guides or reports are in scope.
 
 This sweep holds **no state of its own**. Its window is **passed in**:
 
-- **In the cycle** (`SWEEP-CYCLE.md`) the cycle computes the window from the rotating day's `Start` in `logs/sweep-cycle_log.md` — `window_start` per `SWEEP-CYCLE.md` → *Window* (60 hours back; a missed night widens it), `window_end = today` — and hands it to this sweep. `Start` is not advanced until the day *closes*, so a failed run re-runs the **same** window, not a short one.
+- **In the cycle** (`SWEEP-CYCLE.md`) the cycle computes the window from the rotating day's `Start` in `osint-logs/sweep-cycle_log.md` — `window_start` per `SWEEP-CYCLE.md` → *Window* (60 hours back; a missed night widens it), `window_end = today` — and hands it to this sweep. `Start` is not advanced until the day *closes*, so a failed run re-runs the **same** window, not a short one.
 - **Standalone**, supply the window yourself (`since <date>`, defaulting to **one rotation** — the interval this sweep runs at in the cycle, not a fixed number of days).
 
 Note the wall-clock start time (for the duration line below), then sweep the window under *The loop*. There is nothing to write back — advancing the rotation is the cycle's job at close.
@@ -49,7 +49,7 @@ Read `sweep-thinktanks.csv` fresh (it changes). For each row:
 
 - **Domain-scope an Exa query** to the row's URL/domain for items published within `[window_start, window_end]`, **in the source's own language** (infer it from the domain — an English-only query misses Francophone or Lusophone organisations), seeking the org's **news, blogs and papers**. Prefer `web_search_exa` scoped to the domain; fetch bodies with `web_fetch_exa`.
 - **Stage each hit flat into `new/`** as `new/YYYY-MM-DD-slug.md` (publication-date prefix), full verbatim body, best-effort frontmatter: `publisher` = the row's Title; `sweep_batch: thinktanks-YYYY-MM-DD` (this run's date); leave `place` for ingest to determine from content. Staged frontmatter is a head-start, validated at ingest — never a substitute for it.
-- **Filter against `logs/sweep-url_log.md` before fetching.** Normalise the hit's URL (`vault_lib.normalise_url()`, `INGEST.md` step 2) and `grep -F` it; a hit means the base has already adjudicated it — admitted or rejected — so skip it and fetch nothing.
+- **Filter against `osint-logs/sweep-url_log.md` before fetching.** Normalise the hit's URL (`vault_lib.normalise_url()`, `INGEST.md` step 2) and `grep -F` it; a hit means the base has already adjudicated it — admitted or rejected — so skip it and fetch nothing.
 - **And cross-check `new/`, on the same normalised URL.** The nightly daily and off-list sweeps stage into `new/` before this one runs, and their URLs do not reach `sweep-url_log.md` until the cycle's closing `INGEST` Phase A pass; without this check the night's earlier catch is re-fetched.
 - **And the `raw/` index, in the same pass** — `python scripts/raw-url-index.py --check -`, the run's URLs one per line on stdin. `sweep-url_log.md` reaches back one rotation; the index reaches back for ever. `DUP-EXACT` and `DUP-SLUG` (same host, same final path segment, new path) both skip; **`FLAG-SLUG` — *different* host, same slug — never does**, that being one story two outlets ran. Read-only here: ingest alone writes it (`SWEEP-DAILY-LIST.md` §3).
 - **Everything past that filter is ingest's job.** Keep no seen-ledger here; the one-day overlap may re-surface a boundary item, and ingest's dedup (event + entities + date) drops it.
@@ -59,7 +59,7 @@ Pruning organisations that never yield anything is a **manual job** — this swe
 ## Finishing
 
 1. **Stage-only — this sweep never runs ingest itself.** It ends with its candidates sitting in `new/`, and the **caller** drains them: in the sweep cycle, `SWEEP-CYCLE.md`'s own `INGEST` Phase A pass after the day's sweeps; run standalone, `update wiki`. The sweep itself files nothing to `raw/`.
-2. **Log one terse line** to `C:\CORPUS\manage\osint-log.md` — the **duration** and window, not what was captured or dropped (`raw/` and `logs/sweep-url_log.md` are that record):
+2. **Log one terse line** to `C:\CORPUS\corpus-manage\osint-log.md` — the **duration** and window, not what was captured or dropped (`raw/` and `osint-logs/sweep-url_log.md` are that record):
 
    `thinktanks sweep — window <start>→<end>, took <Nm>, staged <N>.`
 

@@ -3,7 +3,7 @@
 
 **Institution- and region-scoped deep research, in two loops** — the **regional institutions**, then the **regions** (§1).
 
-Run by `SWEEP-CYCLE.md` on its rotating day; also runnable standalone ("**run the regional sweep**"). `logs/sweep-cycle_log.md` holds which day it runs on; this file names no day of its own.
+Run by `SWEEP-CYCLE.md` on its rotating day; also runnable standalone ("**run the regional sweep**"). `osint-logs/sweep-cycle_log.md` holds which day it runs on; this file names no day of its own.
 
 ## 0. Purpose and the overlap it accepts
 
@@ -65,7 +65,7 @@ Each search runs on the **Exa Agent** (`agent_run`, `effort: "medium"`), so §4 
 
 - **Origin screen — run `wiki/origin-screen.md`** on every candidate; log any `inadmissible-origin` drop to `sweep/regional/drop-log-YYYY-MM-DD.csv` (loop and item as columns). Nothing discarded silently.
 - **Scope — drop what is not our subject**, as `off-topic`: the one judgement the sweep makes; whether the wiki already has it is ingest's alone. Every drop is logged with a code from `intake.md` §7 — that table is closed; never invent one.
-- **Dedup before fetching**: `grep -F` on the normalised URL against `logs/sweep-url_log.md`; **cross-check `new/`**, whose URLs reach the log only at ingest; and the **`raw/` index** in the same pass — `python scripts/raw-url-index.py --check -`, the run's URLs one per line on stdin; read-only here, ingest alone writes it (`SWEEP-DAILY-LIST.md` §3). `DUP-EXACT` and `DUP-SLUG` (same host, same final path segment) both skip; **`FLAG-SLUG` — *different* host, same slug — never does**.
+- **Dedup before fetching**: `grep -F` on the normalised URL against `osint-logs/sweep-url_log.md`; **cross-check `new/`**, whose URLs reach the log only at ingest; and the **`raw/` index** in the same pass — `python scripts/raw-url-index.py --check -`, the run's URLs one per line on stdin; read-only here, ingest alone writes it (`SWEEP-DAILY-LIST.md` §3). `DUP-EXACT` and `DUP-SLUG` (same host, same final path segment) both skip; **`FLAG-SLUG` — *different* host, same slug — never does**.
 - **Conceptual overlap on a different URL is not filtered here** — that is ingest's dedup and it needs the body.
 
 **A lower admit rate than the other sweeps is not a fault.** If `new/` load makes ingest the night's bottleneck, the lever is the **briefs' framing** or the **cadence** (§9), never a judgement call at staging.
@@ -74,7 +74,7 @@ Each search runs on the **Exa Agent** (`agent_run`, `effort: "medium"`), so §4 
 
 This sweep holds **no state of its own**; its window is **passed in**:
 
-- **In the cycle** (`SWEEP-CYCLE.md`): from the rotating day's `Start` in `logs/sweep-cycle_log.md`, `window_start` per `SWEEP-CYCLE.md` → *Window* (60 hours back; a missed night widens it), `window_end = today`. `Start` advances only when the day closes, so a failed run re-runs the **same** window.
+- **In the cycle** (`SWEEP-CYCLE.md`): from the rotating day's `Start` in `osint-logs/sweep-cycle_log.md`, `window_start` per `SWEEP-CYCLE.md` → *Window* (60 hours back; a missed night widens it), `window_end = today`. `Start` advances only when the day closes, so a failed run re-runs the **same** window.
 - **Standalone**, supply it yourself (`since <date>`, defaulting to **one rotation**).
 
 Note the wall-clock start (for §8's duration). Nothing is written back; the cycle advances the rotation at close.
@@ -88,7 +88,7 @@ Note the wall-clock start (for §8's duration). Nothing is written back; the cyc
 ## 8. Finishing
 
 1. **Stage-only — never runs `update wiki`.** The **caller** drains `new/` — in the cycle, `SWEEP-CYCLE.md`'s own `update wiki`; standalone, the next drain.
-2. **The sweep — not each sub-agent — writes one terse line** to `C:\CORPUS\manage\osint-log.md` on close, aggregating the tallies. **One line for the whole sweep, both loops folded in**, never one per loop:
+2. **The sweep — not each sub-agent — writes one terse line** to `C:\CORPUS\corpus-manage\osint-log.md` on close, aggregating the tallies. **One line for the whole sweep, both loops folded in**, never one per loop:
 
 ```
 YYYY-MM-DD hh:mm — regional sweep, window <start>→<end>, took <Nm>; staged inst/region = N/N, dropped N.
@@ -105,4 +105,4 @@ contradictions - NN ; acquisitions - NN ; awaiting ingest - NN ; rule-candidates
 
 - **Cost:** **(rows in `sweep-regional-orgs.csv` + 6 region entries) × 1 brief** `agent_run` calls, at `medium`. Take the formula, not a figure.
 - **Cadence is settled on §8's log line.**
-- The rotation row is in `logs/sweep-cycle_log.md`; moving or renaming the day is a log edit, not an edit to this file.
+- The rotation row is in `osint-logs/sweep-cycle_log.md`; moving or renaming the day is a log edit, not an edit to this file.
