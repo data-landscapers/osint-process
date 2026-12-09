@@ -63,7 +63,7 @@ catalogue_hero: "GPU cluster for African model training; first NVIDIA deployment
 **A piece from an authored outlet carries `author:`** — `lookups/publications.csv` `kind` `newspaper`, `trade`, `agency`, `academic`, `thinktank`, `ngo` or `self`. Who's Who publishes them: a wrong person is worse than none.
 
 - **`author:`** — writers as printed, honorifics off, joined by `; `: stored text first, else the page.
-- **`byline:`** — non-person credit (*Staff Writer*, APS), with `author: ""`: checked and none. Absent means never checked.
+- **`byline:`** — non-person only (*Staff Writer*, APS), `author: ""`. A person, any script: `author:`. Absent: never checked.
 - **`author_roles:`** — block list of `"Name | Position | Organisation"`, only as the piece states it.
 - **`publications.csv`**: `domain,publication,kind,country`, one spelling per outlet. `publisher:` still names the issuer.
 
