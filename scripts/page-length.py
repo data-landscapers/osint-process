@@ -115,6 +115,10 @@ def main():
         # The rewrite may not grow the page by a word (WIKI-SYNC.md, R141).
         # R124 found 167 of the first 201 recorded rewrites had grown their page.
         if m["effective"] > a.before + GROWTH_ALLOWANCE:
+            if not m.get("over", True):
+                # Grown but still under its line: nothing to redo (Corpus housekeeping 249d).
+                print("grew  %s by %d words, still under its line" % (rel, m["effective"] - a.before))
+                return 0
             print("GREW  %s by %d words: the rewrite did not merge — redo it before returning"
                   % (rel, m["effective"] - a.before))
             return 2

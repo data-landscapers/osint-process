@@ -122,3 +122,4 @@ sync.ffs_lock
 # Handovers moved from the share, 2026-12-02: poll volumes and bytecode stay out of git.
 osint-new-queue/budget-poll-*/
 prepared/**/__pycache__/
+lookups/entity-slugs.csv

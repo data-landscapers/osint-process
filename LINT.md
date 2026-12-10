@@ -55,7 +55,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **21. Machine-record audit** — auto-fix, surface on a rise, nightly. `python scripts/audit-machine-records.py --persist`; fix a rise from the defects CSV; a class-3 hit read as complete goes to `osint-logs/machine-record-audit-cleared.csv`.
 
-**3. Freshness** — auto-resolve, partly scripted; nightly detect, batched fix. `last_reviewed` over 90 days; newest source over 2 years old on a topic with sources under 6 months; undated time-varying figures; money breaking `CLAUDE.md` → *Currency*. Date, rephrase or write the dated absence; never invent a rate.
+**3. Freshness** — auto-resolve, partly scripted; nightly detect, batched fix. `last_reviewed` over 90 days; newest source over 2 years old on a topic with sources under 6 months; undated time-varying figures; money breaking `CLAUDE.md` → *Currency*. Unscripted tests: open pages only. Date, rephrase or write the dated absence; never invent a rate.
 
 **20. Unsourced lede figures** — auto-resolve, nightly (new records). `python scripts/lint-unsourced-figures.py`. A `[[link]]` is not provenance: cite what `raw/` holds, else write the dated absence and drop the figure.
 

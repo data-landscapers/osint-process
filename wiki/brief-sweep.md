@@ -40,7 +40,7 @@ Every in-window item you put aside — already held, already seen, a sibling's c
 python -c "b=open(PATH,'rb').read(); print('CRLF' if b.count(b'\r\n') else 'LF')"
 ```
 
-- **Scratch** only in your own slice-named scratchpad subfolder.
+- **Own files only**: slice scratch folder; edit staged paths, never `sweep_batch:` matches.
 
 ## Your return — one line
 

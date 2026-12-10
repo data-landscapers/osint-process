@@ -208,7 +208,7 @@ def _clean(s):
 
 CREDIT = re.compile(r"^\s*(?:theme|echo|powered|designed|developed|built)\s+by\b", re.I)
 FUNCWORD = re.compile(r"\b(?:the|of|for|to|and|by|par|posted|said|says|told|that|next|una)\b")    # lower-case only: "Long Seng To", "Mariam Said"
-NOTNAME = re.compile(r"\b(publi[ée]|says|told|year|time|site|web|visitez|linkedin|info|pays|marketing|report|order|receiver|registrar|directorate|centro|integridade|autoridade|reguladora|nacional|court|registry|monitoring|implementation|gulf|child)\b", re.I)
+NOTNAME = re.compile(r"\b(publi[ée]|says|told|year|time|site|web|visitez|linkedin|info|pays|marketing|report|order|receiver|registrar|directorate|centro|integridade|autoridade|reguladora|nacional|court|registry|monitoring|implementation|gulf|child|hebdo|nouveau|nouvelle|nova|vaga|content|branded|weekend|board|member|central|statistics|trust|unicef|assembly|metropolitan|electric|gabinete|prensa|reda[cç][aã]o|ecobank|orange|business)\b", re.I)
 
 
 NAMELIKE = {"junior", "engineer", "chair"}                       # a post that is also a given name or suffix
@@ -220,13 +220,42 @@ TRIMS = [
 ]
 
 
-def is_person(n):
+# Arabic-script names (Youm7, Hespress, SUNA): no capitals to read, so a name is two to five words
+# of Arabic letters, none an outlet, place or desk word, the first not carrying the article al-
+# (القاهرة, المصدر, الميدان are datelines and outlets; a given name does not take it). One word is
+# an outlet's credit (هسبريس, سونا, فيتو). Corpus housekeeping 238 and 253.
+ARABIC_NAME = re.compile(r"^[\u0621-\u064A\u0660-\u0669\u066E-\u06D3\u06FA-\u06FF\u064B-\u065F\u0640 ]+$")
+ARABIC_NOT = {"تحرير", "بوابة", "نيوز", "تايمز", "البلد", "مصر", "سودان", "السودان", "من", "اون", "أون",
+              "جيت", "فنتيك", "قسم", "فريق", "مكتب", "وكالة", "موقع", "صحيفة", "جريدة", "مجلة", "كتب",
+              "بقلم", "محرر", "متابعة", "مراسل", "مراسلة", "خاص", "الرباط", "القاهرة", "الخرطوم", "أ", "ش",
+              "أخبار", "الأخبار", "الساعة", "أنتلجنسيا", "المغرب", "عربي", "عربية", "اندبندنت", "إنت", "النهار",
+              "الحدث", "دقيقة", "قراءة", "بوست", "فاينانس", "سمارت", "شبكة", "عين", "ليبيا", "غرفة", "مدير",
+              "النشر", "ميديا", "لايف", "سودانس"}
+
+
+def is_arabic_person(n):
+    if not ARABIC_NAME.match(n):
+        return False
+    w = n.replace("\u0640", "").split()              # tatweel stretches a word, never changes it
+    return 2 <= len(w) <= 5 and not w[0].startswith("ال") and not any(x in ARABIC_NOT for x in w)
+
+
+EXTRA_FIELDS = ["domain", "publication", "kind", "country"]
+
+
+def is_person(n, surname_first=False):
+    """`surname_first`: the byline lists its people as SURNAME Given ("HANN Fatoumata; DIALLO
+    Oumar"), so a short capitalised first word is a surname, not an acronym."""
+    if re.search(r"[\u0600-\u06FF]", n):
+        return is_arabic_person(n.strip())
     w = n.split()
+    if w and w[0] in ("The", "Le", "La", "Les"):
+        return False                                         # The BizLens, Le Nouveau Gabon
     if not 2 <= len(w) <= 5 or re.search(r"\d", n) or NONPERSON.search(n) or NOTNAME.search(n) or FUNCWORD.search(n):
         return False
     if not w[0][:1].isupper() or any(m.group(0).lower() not in NAMELIKE for m in POSWORD.finditer(n)):
         return False                                         # "that time", "lead of Lefa AI", an office
-    if re.fullmatch(r"[A-Z]{2,4}", w[0]):
+    if re.fullmatch(r"[A-Z]{2,4}", w[0]) and not surname_first:
         return False                                         # DRF Comms, ONEP: an acronym leads
     caps = [x for x in w if x.lower() not in PARTICLE]
     if len(caps) < 2 or not all(NAMEWORD.match(x) for x in caps):
@@ -236,7 +265,8 @@ def is_person(n):
 
 def _case(n):
     """A word printed in capitals is title-cased (BBALIGOJJA -> Bbaligojja); initials stay."""
-    return " ".join(x.title() if x.isupper() and len(x.replace(".", "")) > 2 else x for x in n.split())
+    return " ".join(x.title() if x.isupper() and len(x.replace(".", "")) > 2 else x for x in n.split()
+                    if x.strip("\u0640-"))                 # a lone tatweel or dash is a separator, not a word
 
 
 def _inverted(s, citation):
@@ -274,6 +304,7 @@ def normalise(strings, publication="", citation=False, domain=""):
             continue
         # "Name, Outlet" / "Name, Kenya Correspondent": keep the head where the head is a person
         parts = [p for p in SPLIT.split(s) if p and p.strip()]
+        caps_first = sum(1 for p in parts if re.match(r"\s*[A-Z]{2,}\s+[A-Z][a-zà-ÿ]", p)) >= 2
         got = []
         for p in parts:
             p = HONORIFIC.sub("", re.sub(r"(?<![A-Z])\.$", "", p.strip())).strip()
@@ -282,7 +313,7 @@ def normalise(strings, publication="", citation=False, domain=""):
                 if q != p and is_person(q):
                     p = q
                     break
-            if is_person(p) and not _is_outlet(p, publication, domain):
+            if is_person(p, caps_first) and not _is_outlet(p, publication, domain):
                 got.append(_case(p))
             elif got and (NONPERSON.search(p) or (publication and p.lower() in publication.lower())):
                 continue                                     # trailing outlet/role after a name
@@ -508,7 +539,8 @@ def main():
     ap.add_argument("--url")
     ap.add_argument("--apply", nargs="+", metavar="FILE", help="set author fields on these source files")
     ap.add_argument("--no-fetch", action="store_true", help="with --apply: stored text only")
-    ap.add_argument("--extra", help="with --apply: a slice's own domain,publication,kind,country rows, read as if in publications.csv")
+    ap.add_argument("--extra", help="with --apply: a slice's own domain,publication,kind,country rows "
+                                    "(header row optional), read as if in publications.csv")
     ap.add_argument("--in", dest="inp")
     ap.add_argument("--out")
     ap.add_argument("--workers", type=int, default=24)
@@ -518,7 +550,10 @@ def main():
     if a.apply:
         pubs, bad = publications(), 0
         if a.extra and os.path.exists(a.extra):
-            for r in csv.DictReader(open(a.extra, encoding="utf-8")):
+            lines = open(a.extra, encoding="utf-8-sig").read().splitlines()
+            # A header row is optional: a bare domain,publication,kind,country list reads the same.
+            head = None if lines and lines[0].split(",")[0].strip().lower() == "domain" else EXTRA_FIELDS
+            for r in csv.DictReader(lines, fieldnames=head):
                 if r.get("kind") and r.get("domain"):
                     pubs[r["domain"].strip()] = r
         for f in a.apply:

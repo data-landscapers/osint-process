@@ -89,19 +89,19 @@ Frontmatter per `schemas.md` §4, **`catalogue_hero:` included** (3a), facets pe
 
 **`hub_line:` is one plain sentence** — a bolded claim, then dated specifics and topic wikilinks. **No `hub_line`, no bullet**; a refusal is recorded, never blank: `hub_line_none: <date>  # <reason>`.
 
-**One event, several accounts**: before `HUB-COMPILE.md`, group by **place + event against the held corpus** (`lint-duplicate-sources.py --max-gap`); one carrier keeps `hub_line:`, the rest go in its `hub_line_sources:` **and each gets `hub_line_none:`**. Grouping, and who gets none: `ingest-judgment.md` §4.
+**One event, several accounts**: before `HUB-COMPILE.md` (sliced runs: the parent), group by **place + event against the held corpus** (`lint-duplicate-sources.py --max-gap`); one carrier keeps `hub_line:`, the rest go in its `hub_line_sources:` **and each gets `hub_line_none:`**. Grouping, and who gets none: `ingest-judgment.md` §4.
 
 ## 4. Entities — tag, never page
 
-Tag the actors (`CLAUDE.md` → *Entities*); bold the name in prose, never a `[[wikilink]]`. Where two slugs name one body, use `raw/`'s commoner one and name the split in the return.
+Tag actors (`CLAUDE.md` → *Entities*); bold names, never `[[wikilink]]`. **Reuse a held slug: `scripts/entity-slugs.py --find NAME`.** Two for one body: use the commoner, name the split in the return.
 
 ## 7. Flag contradictions
 
-**Whether a conflict is genuine** (not a trajectory, nor one account a superset of another) **is the pass's judgment. File, never research; never overwrite silently**: `needs-review` on affected pages and one brief per conflict in `reviews/contradictions/open/` — the claim, each value and who asserts it, the URLs held, an instruction to investigate and date each.
+**The pass judges whether a conflict is genuine** (not trajectory or superset). **File, never research or silently overwrite**: `needs-review` on affected pages and one brief per conflict in `reviews/contradictions/open/` — the claim, each value and who asserts it, the URLs held, an instruction to investigate and date each.
 
 ## 8. Absences
 
-A specific **document** the wiki wants and does not hold is a line in `reviews/acquisitions.md`; ingest never searches for gaps. A document only a hand-clip could get (login, subscription) earns no line: its absence is stated in the delta, dated and named (`CLAUDE.md` → *Working the base*). **Only the run's first ingest writes acquisition lines**; later ones write a horizon. An ingest is the first unless its prompt states otherwise (`UPDATE-WIKI.md`).
+A wanted **document** not held is a line in `reviews/acquisitions.md`; ingest never searches for gaps. A document only a hand-clip could get (login, subscription) earns no line: its absence is stated in the delta, dated and named (`CLAUDE.md` → *Working the base*). **Only the run's first ingest writes acquisition lines**; later ones write a horizon. An ingest is the first unless its prompt states otherwise (`UPDATE-WIKI.md`).
 
 ## 11. Move the item out of `new/` — its last step
 
