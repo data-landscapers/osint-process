@@ -101,6 +101,8 @@ PUBLISH = [
 
 # Ruled out, with the reason. Anything at these levels in neither list is reported.
 WITHHELD = {
+    "wiki/brief-drop-check.md": "not yet ruled for publication",
+    "wiki/drop-audit.md": "not yet ruled for publication",
     "SyncSettings.ffs_batch": "machine configuration",
     "SyncSettings.ffs_gui": "machine configuration",
     "lookups/raw-url-index.csv": "the private corpus in index form",
