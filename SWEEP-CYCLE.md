@@ -15,7 +15,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ### Model
 
-**Ingest runs on Opus; everything else on Sonnet** *(Bill, 2026-12-05)*: Phase A failed its Sonnet trial on 2026-12-02, and nothing else needs Opus. The session starts on `--model sonnet`; **every `INGEST` Phase A slice, the catch's included, names `opus` on the spawn, and no other spawn names a model.**
+**Everything runs on Sonnet but ingest's drop check** *(Bill, 2026-12-11)*: Phase A failed its Sonnet trial on false drops, so slices hold their deletions for Opus (`INGEST.md` → *The drop check*). The session starts on `--model sonnet`; **only the drop check names `opus` on the spawn.**
 
 ### Budget and usage
 
@@ -35,6 +35,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ```
 usage-log.py --reset --stage start
+log-append.py --start SWEEP-CYCLE                  # every pass below opens with its own --start (STATUS.md)
 pull-new-queue.py --apply --hold-above 70           # § Pulling C:\OSINT\osint-new-queue\; studies wait above 70 %
 
 Exa canary, retried every 2 min, 5 attempts — on the fifth failure skip every line marked [exa]; the rest of the night runs
@@ -42,21 +43,23 @@ arm stall-watch.py under Monitor, all night
 select day D; New-Start = now                                                      [exa]
 window from D's (old) Start                                                        [exa]
 
+log-append.py --start SWEEP-DAILY-LIST SWEEP-DAILY-OFFLIST SWEEP-CITATIONS <D's Jobs>   # one reading, launched together   [exa]
 SWEEP-DAILY-LIST, SWEEP-DAILY-OFFLIST              stage-only, batched             [exa]
 SWEEP-CITATIONS                                    one sub-agent; writes C:\CORPUS\corpus-manage\citations.csv, not new/   [exa]
 D's unprefixed Jobs, in order                      stage-only, batched; unbuilt -> "Day D: <NAME> not built" in C:\CORPUS\corpus-manage\osint-log.md   [exa]
 stage-check.py --apply
 assert-containment.py --stage sweep ; git commit ; usage-log.py --stage sweep
 
-INGEST Phase A, once, lean form, both lanes open, opus   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
+INGEST Phase A, once, lean form, both lanes open, sonnet; then its drop check, opus   compile-hubs.py and FINANCE-COMPILE fire from it, scoped
 cycle-manifest.py --stamp                           parent-measured sweep_closed/ingest_started   [exa]
 bill-picks.py --fill                                settles Bill's root picks ingest left blank
 assert-containment.py --stage ingest ; git commit ; usage-log.py --stage ingest
 
 D's @-prefixed Jobs, in order                                                     [exa]
+log-append.py --start QUICK-LINT, then RECONCILE, ACQUIRE, WIKI-SYNC, FULL-LINT, RULES each as it opens
 quick lint ; RECONCILE if open/ has items [exa] ; ACQUIRE if acquisitions.md has open lines [exa]
 usage-log.py --opened-above 70 && wiki/drop-audit.md   # 10 of tonight's judged drops read blind; admits staged [exa]
-INGEST Phase A (opus) over any catch reconcile/acquire/drop-audit staged, before Phase B
+INGEST Phase A (sonnet, then its opus drop check) over any catch reconcile/acquire/drop-audit staged, before Phase B
 drop-audit.py --candidates <night> --apply          # confirmed misses -> reviews/rule-candidates.md
 WIKI-SYNC: Phase B if osint-logs/ingest-pending-writes.md is non-empty, then the rotation (R191)
 usage-log.py --opened-above 70 && wiki/blind-classify.md   # 30 of tonight's admissions read blind (R189)

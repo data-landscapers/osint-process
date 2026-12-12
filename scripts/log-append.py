@@ -59,11 +59,15 @@ not a lost one: cut it to counts and objects, and put the argument in the commit
 rewrites CC's own recall, and nothing needs to: `rotate-log.py` keeps the newest ~400 lines at
 every cycle close, so the backlog leaves on its own inside two days.
 
-**The weekly usage rides after the time, in brackets** *(Bill, 2026-12-04)*:
-`2026-12-04 21:50 (12%) [Opus 5.5] · **INGEST** · …`, the model in square brackets from the session's
-transcript (`[script]` outside a session), read live through `usage-log.py`'s `usage()`, whole
-percent of the account's week; `(n/a)` when unreadable, never a refusal. It is added after the
-word cap is counted, so a caller's 40 words are unchanged. Lines before 2026-12-04 carry none.
+**The line opens with the week's usage at the pass's start and at its end** *(Bill, 2026-12-11)*:
+`(2→5%) 2026-12-04 21:50 [Opus 5.5] · **INGEST** · …`, so what one pass cost is the difference.
+`log-append.py --start PASS [PASS ...]` takes the start reading as the pass begins (one reading for
+passes launched together) into CORPUS's `corpus-logs/.run-start-osint.json`; the line consumes
+it. No start, or an unreadable endpoint, is `?`: `(?→5%)` shows a pass that was never started.
+Whole percent through `usage-log.py`'s `usage()`, never a refusal, added after the word cap is
+counted. Passes run in parallel overlap, so lines do not sum. The model rides in square brackets
+from the session's transcript (`[script]` outside a session). Lines before 2026-12-11 carry one
+reading, `(12%)`.
 
 **A pass that marks its stages gets one sub-line a stage under its line** *(Bill, 2026-12-08)*:
 `  ↳ stage · took · N.N% · NN% of run`, from CORPUS's `scripts/stage-spend.py`, which the
@@ -95,7 +99,8 @@ ENTRY_WORD_CAP = 40
 
 # Same two entry forms rotate-log.py recognises, anchored left so a quoted example inside
 # an entry body cannot open a phantom entry.
-ENTRY_RE = re.compile(r"^(?:## )?\d{4}-\d{2}-\d{2} \d{2}:\d{2}\b")
+ENTRY_RE = re.compile(r"^(?:## )?(?:\([^)]*\) )?\d{4}-\d{2}-\d{2} \d{2}:\d{2}\b")
+USAGE_RE = re.compile(r"^\([^)]*\) ")  # the leading `(12%) `, from 2026-12-11
 AT_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})$")
 
 
@@ -133,8 +138,12 @@ def pass_field(name):
     return "**" + re.sub(r"[\s_]+", "-", bare).upper() + "**"
 
 
-def week_usage():
-    """`(12%)`, the account's weekly usage now, or `(n/a)`; never raises."""
+STARTS = r"C:\CORPUS\corpus-logs\.run-start-osint.json"   # gitignored there, never in this tree
+STALE_HOURS = 18
+
+
+def week_now():
+    """The account's weekly usage now, whole percent, or None; never raises."""
     try:
         import importlib.util
         spec = importlib.util.spec_from_file_location(
@@ -144,7 +153,54 @@ def week_usage():
         week = mod.usage()[0]
     except Exception:  # a log line is never lost to a usage reading
         week = None
-    return "(n/a)" if week is None else f"({week:.0f}%)"
+    return week
+
+
+def _starts():
+    import json
+    try:
+        with open(STARTS, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def mark_start(passes):
+    """Record one reading as the start of each pass named; return it."""
+    import json
+    week = week_now()
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+    starts = _starts()
+    for p in passes:
+        starts[pass_field(p)] = {"utc": now, "week": week}
+    os.makedirs(os.path.dirname(STARTS), exist_ok=True)
+    with open(STARTS, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(starts, fh, indent=0)
+    return week
+
+
+def take_start(pass_name):
+    """The start reading for this pass, consumed; None if never started or older than a night."""
+    import json
+    starts = _starts()
+    row = starts.pop(pass_field(pass_name), None)
+    if row is None:
+        return None
+    try:
+        with open(STARTS, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(starts, fh, indent=0)
+    except OSError:
+        pass
+    began = dt.datetime.strptime(row["utc"], "%Y-%m-%d %H:%M")
+    if dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - began > dt.timedelta(hours=STALE_HOURS):
+        return None
+    return row.get("week")
+
+
+def usage_span(start, end):
+    """`(2→5%)`: the week's usage when the pass started and when its line was written."""
+    show = lambda w: "?" if w is None else f"{w:.0f}"  # noqa: E731
+    return f"({show(start)}→{show(end)}%)"
 
 def session_model():
     """`[Opus 5.5]`: the model of this Claude Code session's newest reply, read from its transcript
@@ -191,7 +247,8 @@ def compose(pass_name, changed, revert, at=None):
             f"the entry runs {n} words against a cap of {ENTRY_WORD_CAP}. Counts and "
             f"objects, not sentences — the reasoning belongs in the commit body, with "
             f"the diff it explains. Cut it, or split one entry per thing changed.")
-    return f"{line[:16]} {week_usage()} {session_model()}{line[16:]}"
+    start = None if at else take_start(pass_name)
+    return f"{usage_span(start, week_now())} {line[:16]} {session_model()}{line[16:]}"
 
 
 def stage_sublines(pass_name):
@@ -237,7 +294,7 @@ def check(tolerance_hours=MISPLACED_HOURS):
     concurrency, not misplacement.
     """
     with open(LOG, encoding="utf-8") as fh:
-        entries = [(i + 1, ln[3:] if ln.startswith("## ") else ln)
+        entries = [(i + 1, USAGE_RE.sub("", ln[3:] if ln.startswith("## ") else ln))
                    for i, ln in enumerate(fh.read().split("\n")) if ENTRY_RE.match(ln)]
 
     def when(line):
@@ -290,6 +347,8 @@ def main():
     ap.add_argument("revert", metavar="REVERT", nargs="?",
                     help="what to undo: a commit, a file, a register line. Wrote nothing -> 'none'")
     ap.add_argument("--at", help="UTC 'YYYY-MM-DDTHH:MM' — a measured time, never an estimate")
+    ap.add_argument("--start", nargs="+", metavar="PASS",
+                    help="take the week's usage now as these passes' start; write no line")
     ap.add_argument("--check", action="store_true",
                     help="verify log.md is newest-first with no future stamps; write nothing")
     ap.add_argument("--tolerance", type=float, default=MISPLACED_HOURS, metavar="HOURS",
@@ -302,6 +361,12 @@ def main():
 
     if a.check:
         return check(a.tolerance)
+
+    if a.start:
+        week = mark_start(a.start)
+        print(f"log-append: started {', '.join(pass_field(p) for p in a.start)} at "
+              f"{'?' if week is None else f'{week:.0f}'}% of the week")
+        return 0
 
     if not (a.pass_name and a.changed and a.revert):
         ap.error("PASS, WHAT-CHANGED and REVERT are all required (or use --check)")

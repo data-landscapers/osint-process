@@ -51,7 +51,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 LOG = r"C:\CORPUS\corpus-manage\osint-log.md"
-ENTRY_RE = re.compile(r"^(?:## )?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b")
+ENTRY_RE = re.compile(r"^(?:## )?(?:\([^)]*\) )?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b")
 WINDOW_HOURS = 12
 MENTION_CAP = 3
 

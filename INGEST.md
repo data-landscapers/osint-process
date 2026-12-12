@@ -19,14 +19,18 @@ Above ~15 items, **slice Phase A into sub-agents of ~10** on explicit file lists
 
 **In a parallel run a slice writes only `osint-logs/sweep-url_log.md`, through its locking appender**; its URL- and md5-index, pending-write and acquisition rows go to a slice-named file, which the parent appends and reconciles before Phase B (`ingest-judgment.md` §1). Run alone, a slice writes the registers directly; register and deletion rules are the brief's.
 
+**The drop check** *(Bill, 2026-12-11)*: slices hold their deletions for Opus (`wiki/brief-drop-check.md`).
+
 **A dead slice is requeued**: re-dispatch what remains in `new/`, in smaller slices; never reconcile `new/` against `raw/`.
 
 **Mark the stages** *(Bill, 2026-12-08)*:
 
 ```
+python scripts/log-append.py --start INGEST                     before the first slice: the line's start reading
 python C:/CORPUS/scripts/stage-spend.py --start ingest          before the first slice
 python C:/CORPUS/scripts/stage-spend.py --mark ingest slices    all slices returned
 python C:/CORPUS/scripts/stage-spend.py --mark ingest rows      rows files appended and reconciled
+python scripts/log-append.py --start FINANCE-COMPILE            if it runs, then HUB-COMPILE the same as it opens
 python C:/CORPUS/scripts/stage-spend.py --mark ingest finance   FINANCE-COMPILE, if run
 python C:/CORPUS/scripts/stage-spend.py --mark ingest hubs      HUB-COMPILE
 ```

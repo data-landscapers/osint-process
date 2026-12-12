@@ -103,7 +103,7 @@ Every runnable process, its trigger phrase, and what it does. Each has a procedu
 | Ingest judgment | [ingest-judgment.md](ingest-judgment.md) | The reasoning behind `INGEST.md`'s rules. |
 | Lint checks | [lint-checks.md](lint-checks.md) | The reasoning and finer detail behind `LINT.md`'s checks, by check number. |
 | Sweep cycle notes | [sweep-cycle-notes.md](sweep-cycle-notes.md) | The reasoning and finer detail behind `SWEEP-CYCLE.md`'s wiring, by its own headings. |
-| Standing briefs | [brief-sweep.md](brief-sweep.md), [brief-ingest.md](brief-ingest.md) | What every sweep slice and ingest Phase A slice is given, pasted verbatim by the cycle parent (`SWEEP-CYCLE.md` → *What every sub-agent prompt carries*). |
+| Standing briefs | [brief-sweep.md](brief-sweep.md), [brief-ingest.md](brief-ingest.md), [brief-drop-check.md](brief-drop-check.md) | What every sweep slice, ingest slice and drop check is given, pasted verbatim by the cycle parent (`SWEEP-CYCLE.md` → *What every sub-agent prompt carries*). |
 | Prose rotation | [prose-rotation.md](prose-rotation.md) | Ten intersection pages a night rewritten to the prose sheet, after `WIKI-SYNC.md` Phase B. |
 | Blind classification | [blind-classify.md](blind-classify.md) | Thirty admissions a night re-filed blind. |
 | The specs | [reference.md](reference.md) | Directory of the five shared specs — [facets.md](facets.md) §1, [layout.md](layout.md) §2–3, [schemas.md](schemas.md) §4–5a, [intake.md](intake.md) §6–7a, [operations.md](operations.md) §8–11a. |

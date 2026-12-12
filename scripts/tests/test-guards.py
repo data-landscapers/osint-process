@@ -58,6 +58,11 @@ with tempfile.TemporaryDirectory() as d:
 
 # --- log-append.py: the entry form -------------------------------------------------- #
 LA = load("log_append", "log-append.py")
+LA.STARTS = os.path.join(tempfile.mkdtemp(), "starts.json")   # never the live night's starts
+LA.week_now = lambda: 7.0
+LA.mark_start(["ingest"])
+check("log: a started pass reads start to end", LA.compose("ingest", "x", "none").startswith("(7→7%) "))
+check("log: an unstarted pass says so", LA.compose("lint", "x", "none").startswith("(?→7%) "))
 line = LA.compose("wiki status", "3 counts", "none")
 check("log: pass named in bold capitals", "**WIKI-STATUS**" in line)
 check("log: revert hint present once", line.count("revert:") == 1)

@@ -39,7 +39,9 @@ Commands are indicative; check the files if one looks wrong.
 2026-08-10 19:02 · **SWEEP-CYCLE** · FATAL: Exa canary absent — night not run · revert: none
 ```
 
-`YYYY-MM-DD HH:MM (NN%) [Model] · **<PASS>** · <what changed> · revert: <hint>`
+`(S→E%) YYYY-MM-DD HH:MM [Model] · **<PASS>** · <what changed> · revert: <hint>`
+
+- **The line opens with the week's usage at the pass's start and at its end** *(Bill, 2026-12-11)*, so a pass's cost is E − S. **A pass's first act is `python scripts/log-append.py --start <PASS>`**; passes launched together share one call (`--start A B C`). A line reading `(?→E%)` is a pass that skipped it.
 
 - **The timestamp is UTC, read from a real clock (`date -u`), never estimated.**
 - **One line, at most 40 words.** No section, bullets or second line, except the `↳` stage sub-lines `log-append.py` writes itself *(Bill, 2026-12-08)*; it refuses a longer entry. Reasoning goes in the commit body; split one entry per thing changed.

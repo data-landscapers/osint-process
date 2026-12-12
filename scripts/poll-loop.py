@@ -66,7 +66,7 @@ START, STOP = dt.time(20, 0), dt.time(1, 0)
 RELAUNCH_AFTER = dt.timedelta(minutes=15)
 # The least time from the failed cycle's manifest to the relaunch: its push and mirror follow it.
 TAIL_GRACE = dt.timedelta(minutes=10)
-CANARY_FATAL = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?: \([^)]*\))?(?: \[[^\]]*\])? · \*\*SWEEP-CYCLE\*\* · FATAL: Exa canary")
+CANARY_FATAL = re.compile(r"^(?:\([^)]*\) )?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?: \([^)]*\))?(?: \[[^\]]*\])? · \*\*SWEEP-CYCLE\*\* · FATAL: Exa canary")
 
 ROW = re.compile(r"^\|\s*\d+\s*\|")
 STAMP = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}")
@@ -208,7 +208,7 @@ def open_claude(title: str, prompt: str) -> None:
     Since 2026-12-02 it runs on CORPUS's laptop and Claude account, with no `.claude/` folder in
     the vault: what that folder held is here. The cycle is unattended, so it may never ask; it
     skips permission prompts, as the folder's `bypassPermissions` did. The parent runs on Sonnet
-    and steps Phase A up to Opus on the spawn (`SWEEP-CYCLE.md` -> *Model*, Bill, 2026-12-05)."""
+    and steps only ingest's drop check up to Opus (`SWEEP-CYCLE.md` -> *Model*, Bill, 2026-12-11)."""
     subprocess.Popen(["wt.exe", "-w", "main", "new-tab", "--title", title, "-d", ROOT,
                       "pwsh", "-NoExit", "-Command",
                       f"claude -n {title.lower()} --disallowed-tools AskUserQuestion --model sonnet --dangerously-skip-permissions '{prompt}'"])

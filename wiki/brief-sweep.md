@@ -13,7 +13,7 @@ You write **only** to `C:\OSINT\new\` (one staged candidate per file) and to `C:
 
 ## A discard is a drop
 
-Every in-window item you put aside — already held, already seen, a sibling's catch — is **one row in your batch's drop log** under the closest `intake.md` §7 code, and counts in `dropped=N`. A drop on the item's own merits (`off-topic`, `off-place`, `inadmissible-origin`, `no-development`, `headline-only-stub`, `already-held`, `syndicated-copy`, `fails-record-test`) also runs `python scripts/url-log-append.py dropped URL`, with no `--code`: `--code` writes ingest's drop log, which a sweep never writes. Codes that are not a verdict on the item (`out-of-window`, `not-this-slice`, `url-dead`, `fetch-blocked`, `date-unestablished`) stay out of the URL log. **`inadmissible-origin` is a verdict on the host**, which failed `origin-screen.md`; a paid, promotional or vendor piece on an admissible outlet is `no-development`.
+Every in-window item you put aside — already held, already seen, a sibling's catch — is **one row in your batch's drop log** under the closest `intake.md` §7 code, and counts in `dropped=N`. A drop on the item's own merits (`off-topic`, `off-place`, `inadmissible-origin`, `no-development`, `headline-only-stub`, `already-held`, `syndicated-copy`, `fails-record-test`), **ruled on the body, never the title or a feed summary; in doubt stage it**, also runs `python scripts/url-log-append.py dropped URL`, with no `--code`: `--code` writes ingest's drop log, which a sweep never writes. Non-verdict codes (`out-of-window`, `not-this-slice`, `url-dead`, `fetch-blocked`, `date-unestablished`) stay out of it. **`inadmissible-origin` is a verdict on the host** that failed `origin-screen.md`; a paid or vendor piece on an admissible outlet is `no-development`.
 
 ## Before you fetch, before you write
 
@@ -21,7 +21,7 @@ Every in-window item you put aside — already held, already seen, a sibling's c
 - Re-check `new/` for the same URL **immediately before writing** a staged file. On a collision the later writer withdraws its own copy and logs `already-seen`.
 - Delete only an exact path you wrote, one at a time — never a glob, `find` or frontmatter match.
 - **Never list or grep `raw/` or `raw/2026`**: it hangs. Use `raw-url-index.py --check URL` and exact globs.
-- **`origin-screen.py` hangs under parallel load**: one try, 120 s timeout; if it hangs, kill that process by its own PID (never every python), screen against `osint-logs/drop-list.csv` by grep, and say so in `notes=`.
+- **`origin-screen.py` hangs under parallel load**: one try, 120 s timeout; on a hang kill that PID only, screen by grep on `osint-logs/drop-list.csv`, and say so in `notes=`.
 
 ## Never
 

@@ -37,7 +37,7 @@ KEEP_DEFAULT = 400
 
 # An entry starts on either form. Anchored at the left margin so a quoted example
 # inside an entry body cannot open a phantom entry.
-ENTRY_RE = re.compile(r"^(?:## )?\d{4}-\d{2}-\d{2} \d{2}:\d{2}\b")
+ENTRY_RE = re.compile(r"^(?:## )?(?:\([^)]*\) )?\d{4}-\d{2}-\d{2} \d{2}:\d{2}\b")
 
 
 def entry_starts(lines):
