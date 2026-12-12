@@ -495,6 +495,16 @@ def same_page(r, title):
     return len(want.strip("/")) > 3 and got.rstrip("/") == want.rstrip("/")
 
 
+def printed(people, body):
+    """The names among `people` that the stored text prints: each name's last word, read
+    case-blind. An institution's own release (`kind: self`) is credited only to a name it
+    prints, since its page metadata names whoever posted it (Corpus housekeeping 249 (b))."""
+    import unicodedata
+    fold = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    text = fold(body or "")
+    return [p for p in people if p.split() and fold(p.split()[-1]) in text]
+
+
 def apply(path, pubs=None, fetch_page=True):
     """Set the author fields on one source; returns what was done, as one word plus detail."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -523,6 +533,12 @@ def apply(path, pubs=None, fetch_page=True):
         if r["via"] in ("live", "wayback") and same_page(r, fm.get("title", "")):
             checked = True
             people, byl = normalise(r["authors"], row["publication"], citation=r["how"] == "citation", domain=dom)
+            if row["kind"] == "self" and r["how"] != "citation":
+                people = printed(people, body)
+        if not people:           # a site-name byline on the page, a writer's signature ending the body
+            last = (body.strip().splitlines() or [""])[-1].strip(" *_#—–-")
+            if is_person(last):
+                people, byl, checked = [last], "", True
     checked = checked or bool(people)
     if not checked:
         return "unchecked: page dead, mismatched or not fetched"

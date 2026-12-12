@@ -319,6 +319,8 @@ def load_master():
 
 def save_master(ids, path=None):
     os.makedirs(STATE, exist_ok=True)
+    if not path:             # the master only grows: an activity once seen stays seen
+        ids = list(ids) + sorted(load_master() - set(ids))
     with io.open(path or MASTER, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(ids) + "\n")
 

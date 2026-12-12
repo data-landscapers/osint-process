@@ -51,7 +51,14 @@ with tempfile.TemporaryDirectory() as tmp:
     if b"\n" in out.replace(b"\r\n", b"") or out.count("; ".encode()) != 4 or b"byline" in out:
         fails.append(f"write_fields: {out!r}")
 
+# An institution's release keeps only a name its text prints (housekeeping 249 (b)).
+BODY = "Communique. The Minister, Hon. Jane Banda, opened the forum.\n\nSigned: Jane BANDA"
+if am.printed(["Jane Banda", "John Webadmin"], BODY) != ["Jane Banda"]:
+    fails.append(f"printed: {am.printed(['Jane Banda', 'John Webadmin'], BODY)!r}")
+if am.printed(["Akosua Mensah"], "No signature here.") != []:
+    fails.append("printed: an unprinted name kept")
+
 for f in fails:
     print("FAIL", f.encode("ascii", "backslashreplace").decode())
-print(f"test-author-meta: {len(PEOPLE) + len(CREDITS) + 2 - len(fails)} of {len(PEOPLE) + len(CREDITS) + 2} ok")
+print(f"test-author-meta: {len(PEOPLE) + len(CREDITS) + 4 - len(fails)} of {len(PEOPLE) + len(CREDITS) + 4} ok")
 sys.exit(1 if fails else 0)

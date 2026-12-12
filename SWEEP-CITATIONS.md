@@ -22,6 +22,7 @@ The daily sweep's: **36h look-back**, `window_start = min(last_run_completed_utc
 
 - **A hit is a citation only if the fetched text names or links Data Landscapers.** A search snippet is not evidence; fetch (`web_fetch_exa`) when the returned text does not show it. Data Landscapers' own pages and Bill's own posts are not citations.
 - **Originals only.** A republished, syndicated or rewritten copy of another outlet's article is dropped; where the original is not already in the register, record the original instead.
+- **The window bounds the search, not the register.** A verified citation dated before it, found on the way, is registered too.
 - **Social media: new posts only.** Someone else's original post counts; a comment, repost or share (with or without added text) does not.
 - `includeText` filters loosely, so expect most hits to fail this and drop them silently.
 - **Date from the page**, as precise as it states: `YYYY-MM-DD`, or `YYYY-MM` when only the month is given; a search result's date is never trusted.

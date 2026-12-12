@@ -21,7 +21,7 @@
 
 **#25 `CLAUDE.md` length.** A standing rule read past the date it names is read as live and is not; hence the freeze-date finding.
 
-**#28 Deal-record vocabulary.** Beyond the four controlled fields it flags a named recipient typed `Unknown`, an issuer aggregate, `¿` or U+FFFD, and a new pre-2015 deal.
+**#28 Deal-record vocabulary.** Beyond the four controlled fields it flags a named recipient typed `Unknown`, an issuer aggregate, `¿` or U+FFFD, and a new pre-2015 deal. A `¿` or U+FFFD that the publisher's own feed carries is restored in the deal record where the word is unambiguous, leaving the verbatim body as fed; otherwise it stands.
 
 **#34 Catalogue hero.** Nothing is surfaced because the record sits in the public catalogue either way: there is no refusal to record and no judgment for Bill. Pre-contract sources carry none by construction and are a backfill process's work.
 

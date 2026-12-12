@@ -206,6 +206,15 @@ def cmd_append(url, file, published):
     if not r["url_normalized"]:
         sys.exit("refusing to index an empty URL")
     new = not os.path.exists(INDEX)
+    # A same-night race: two slices each pass `--check` before either appends, so the second
+    # append is the first moment the twin is visible (housekeeping 249 (c)). Fan-out records
+    # share a URL on purpose, so this reports and never refuses; a slice that meant one record
+    # retires the newer under LINT #7's Duplicates rule.
+    if not new:
+        for held in load():
+            if held["url_normalized"] == r["url_normalized"] and held["file"] != r["file"]:
+                print(f"HELD-ALSO\t{r['url_normalized']}\t{held['file']}\tanother record holds this URL; "
+                      "unless a deliberate fan-out, retire the newer under LINT #7", file=sys.stderr)
     with open(INDEX, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new:
