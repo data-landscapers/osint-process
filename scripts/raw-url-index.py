@@ -31,6 +31,11 @@ Usage:
   FLAG-SLUG <url> <file>   different host, same slug       -> NOT a drop: stage it with a
                                                               duplicate-event flag, ingest
                                                               lint #7 adjudicates on text
+  FLAG-CASE <url> <file>   same URL but for letter case    -> NOT a drop: tier 3, because a
+                                                              path's case can name a different
+                                                              document, though on most hosts
+                                                              (joradp.dz's JO-FRANCAIS and
+                                                              jo-francais) it does not
   REJECTED  <url> <reason> <decided>  permanently out  -> drop, never fetch, never read
   CLEAN     <url>
 Exit: 0 all clean, 1 any DUP or REJECTED, 2 only FLAGs.
@@ -270,9 +275,10 @@ def cmd_reject(reason, urls):
 def cmd_check(urls):
     rows = load()
     rejected = load_rejected()
-    by_url, by_slug = {}, {}
+    by_url, by_slug, by_fold = {}, {}, {}
     for r in rows:
         by_url.setdefault(r["url_normalized"], r)
+        by_fold.setdefault(r["url_normalized"].casefold(), r)
         if r["slug_key"]:
             by_slug.setdefault(r["slug_key"], []).append(r)
     worst = 0
@@ -306,6 +312,8 @@ def cmd_check(urls):
                 hit = ("DUP-SLUG", r)
                 break
             hit = hit or ("FLAG-SLUG", r)
+        if not hit and n.casefold() in by_fold:
+            hit = ("FLAG-CASE", by_fold[n.casefold()])   # housekeeping 266
         if hit:
             print(f"{hit[0]}\t{url}\t{hit[1]['file']}")
             worst = max(worst, 2 if hit[0] == "DUP-SLUG" else 1)

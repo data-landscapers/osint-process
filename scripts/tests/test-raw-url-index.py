@@ -105,6 +105,15 @@ for url, want, want_exit in cases:
     if want != "CLEAN":
         eq(out.rstrip("\n").split("\t")[-1], HELD_FILE, f"{want} names the held file")
 
+# a path held in another letter case, with too weak a slug to key on (housekeeping 266:
+# joradp.dz files one gazette as JO-FRANCAIS and jo-francais): tier 3, never CLEAN
+JO_FILE = "raw/2021/2021-08-26-dza-jo-65-decret-21-323-ecole-nationale-superieure-ia.md"
+call(rui.cmd_append, "https://www.joradp.dz/FTP/jo-francais/2021/F2021065.pdf", JO_FILE, "2021-08-26")
+out, code = call(rui.cmd_check, ["https://www.joradp.dz/FTP/JO-FRANCAIS/2021/F2021065.pdf"])
+eq(out.split("\t")[0].strip(), "FLAG-CASE", "a case-only difference is flagged")
+eq(code, 2, "exit code for FLAG-CASE")
+eq(out.rstrip("\n").split("\t")[-1], JO_FILE, "FLAG-CASE names the held file")
+
 # a run of many URLs reports the worst, one line each, in order
 out, code = call(rui.cmd_check, [c[0] for c in cases])
 eq([ln.split("\t")[0] for ln in out.strip().split("\n")],

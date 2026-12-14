@@ -97,7 +97,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **23. Region place code** — surface, scripted, batched (judgment). Three countries of one region with no `X__` code is a candidate. A candidate looked at and left goes in `lookups/region-place-ruled.csv`.
 
-**28. Deal-record vocabulary** — surface, scripted, nightly. Four controlled fields against `lookups/deal-vocabs.csv` (`DEAL-VOCAB.md`), plus the anomalies listed in `wiki/lint-checks.md`. Never auto-fix.
+**28. Deal-record vocabulary** — surface, scripted, nightly. Four controlled fields against `lookups/deal-vocabs.csv` (`DEAL-VOCAB.md`), plus the anomalies listed in `wiki/lint-checks.md`. Fix as allowed there.
 
 **10. Stranded queue items** — surface, scripted, nightly. Anything left in `new/` after ingest; report the count.
 

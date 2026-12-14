@@ -25,7 +25,7 @@ Your spawn names one list file; its paths are yours alone. Never enumerate `new/
 - **Never list or grep `raw/` or `raw/<year>`**. Check twins in `lookups/raw-url-index.csv`, paths by exact glob.
 - **A delta row says only what the source body holds**; its subject is a taxonomy slug, never a place code. **Its landing page is a `{place}--{topic}` intersection, checked by exact glob**: never a hub (compiled), nor a concept page unless the fact has no single place.
 - **An item with no `sweep_batch:`** (queue-root clip, hand-staged page, loose PDF) is normalised to the source schema first: URL, publisher and date from the document or its posting; a bare PDF gets a written companion, blank `url:` and a `url_note:` where no posting is found. Its drops log `--batch corpus-queue-<pull date>`.
-- **Few calls; the tail is not the work**: every call re-reads your context, so read your items together and dispose of each once.
+- **Few calls**: each re-reads your context, so read items together and dispose of each once.
 
 ## Never
 
@@ -36,7 +36,7 @@ Your spawn names one list file; its paths are yours alone. Never enumerate `new/
 
 ## Files
 
-Line endings as at `git show HEAD:<path>`, tested with bytes; scratch only in your slice-named scratchpad subdirectory. A `date_source` outside the schema is corrected at admission; a byline date is `source`.
+Line endings as at `git show HEAD:<path>`, tested with bytes; scratch only in your slice-named scratchpad subdirectory. A `date_source` outside the schema is corrected at admission; a byline date is `source`. Write `entities: [[a], [b]]` and `ingested:`.
 
 ## Your return
 

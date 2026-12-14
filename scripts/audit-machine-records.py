@@ -276,6 +276,9 @@ def main():
         # class 3
         if val(fm, "body_completeness") == "full" and rel not in cleared:
             tr = truncated(body, fam)
+            # CRS and IATI publish purpose fields with no full stop
+            if tr and tr.startswith("3a finance description") and re.search(r"-(crs|iati)-", rel):
+                tr = None
             if tr:
                 defects["3 truncated but full"][fam] += 1
                 rows.append((rel, fam, "3 truncated but full (%s)" % tr))

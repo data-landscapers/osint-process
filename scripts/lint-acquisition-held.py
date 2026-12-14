@@ -140,7 +140,12 @@ def wanted_name(text):
     """
     m = re.search(r"\*\*(.+?)\*\*", text, re.S)
     if not m:
-        return ""
+        # A line with no bold span names its document in the prose before its first URL
+        # (housekeeping 266: the Somalia Cybercrime Bill line, struck on the ministry's
+        # announcement of it because an empty name skipped the title test).
+        lead = re.split(r"https?://", text, maxsplit=1)[0]
+        lead = re.sub(r"^\s*-\s*(\[[^\]]*\]\s*)?", "", lead)
+        return lead.strip().rstrip(":").strip()
     bold = m.group(1).strip("*").strip()
     it = re.search(r"\*+(.+?)\*+", bold, re.S)
     if it and len(it.group(1).strip("*")) > 8:
@@ -225,7 +230,7 @@ COMPLETION = re.compile(
     r"wanted\s+\*{0,2}as an artefact|already the `?url:|already held|table of contents|"
     r"contents list|landing page|cut at the fetch cap|fetch cap|re-?capture|completion|"
     r"promulgation notice|announcement of|the announcement|press release|brief page|"
-    r"news item|"
+    r"news item|announcement\)?:?\s*https?://|"
     # A document re-issued in place at a stable URL (the AU's treaty status lists): the want
     # is the *current edition* of a held path, and the URL alone can never show it is met (R74).
     r"current edition|re-?issued in place|overwritten in place", re.I)
