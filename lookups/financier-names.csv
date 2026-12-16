@@ -227,7 +227,7 @@ right-to-information-commission-ghana,Right to Information Commission (Ghana),GH
 rockefeller-foundation,Rockefeller Foundation,USA,foundation,https://www.rockefellerfoundation.org,false
 roha,Roha Group,USA,private,https://www.rohagroup.com,false
 rura-rwanda,Rwanda Utilities Regulatory Authority (RURA),RWA,domestic-state,https://rura.rw,true
-savanna-telecom-africa,Savanna Telecom (Africa) Limited,,private,https://savannafibre.com,
+savanna-telecom-africa,Savanna Telecom (Africa) Limited,MUS,private,https://savannafibre.com,true
 sida,Sida,SWE,bilateral-agency,https://www.sida.se,false
 sierra-leone-ministry-of-finance,Ministry of Finance (Sierra Leone),SLE,domestic-state,https://mof.gov.sl,true
 sifem,SIFEM,CHE,bilateral-dfi,https://www.sifem.ch,false
@@ -421,3 +421,4 @@ portugal-ministry-of-infrastructure-and-housing,Portugal (Ministry of Infrastruc
 portugal-ministry-of-deputy-and-state-reform,Portugal (Ministry of Deputy and State Reform),PRT,bilateral-agency,,false
 austria-federal-ministry-for-european-and-international-affairs,Austria (Federal Ministry for European and International Affairs),AUT,bilateral-agency,,false
 global-green-growth-institute,Global Green Growth Institute,MULTI,multilateral,https://gggi.org,false
+techbridge-partners,TechBridge Partners FZCO,,private,,

@@ -13,7 +13,9 @@ should be recorded as a duplicate of that record, not silently dropped.
   A PDF has no URL; its row carries the filename and ingest settles it by `file`.
 - Ingest settles the rest at the item's disposition (`INGEST.md` step 11) with `--settle`.
 - `--fill`, run by the cycle after the ingest commit, settles any row ingest left blank from
-  `osint-logs/sweep-url_log.md`, the drop logs and `lookups/raw-url-index.csv`.
+  `osint-logs/sweep-url_log.md`, the drop logs and `lookups/raw-url-index.csv`; a PDF row by
+  its bytes' md5 in `lookups/artefact-md5-index.csv`. A URL row also matches with its query
+  string dropped, since a clipped URL carries share parameters the logs have stripped.
 
 **Outcomes**: `admitted` (new record, `record` = its slug); `replaced` (admitted, the held
 record it displaced in `held`); `duplicate` (not admitted, the record already holding it in
@@ -31,6 +33,7 @@ import collections
 import csv
 import datetime as dt
 import glob
+import hashlib
 import os
 import pathlib
 import sys
@@ -46,7 +49,8 @@ LEDGER = pathlib.Path(r"C:\CORPUS\corpus-manage\bill-picks.csv")  # in the share
 URL_LOG = REPO / "osint-logs" / "sweep-url_log.md"
 URL_INDEX = REPO / "lookups" / "raw-url-index.csv"
 DROP_LOGS = str(REPO / "sweep" / "ingest" / "drop-log-*.csv")
-COLS = ["pulled", "file", "url", "domain", "outcome", "record", "held", "note"]
+COLS = ["pulled", "file", "url", "domain", "outcome", "record", "held", "note", "md5"]
+MD5_INDEX = REPO / "lookups" / "artefact-md5-index.csv"
 OUTCOMES = ("admitted", "replaced", "duplicate", "dropped")
 # Drop codes (url-log-append.py DROP_CODES) that mean "the vault already has this".
 DUP_CODES = {"already-seen", "already-held", "duplicate-in-run", "syndicated-copy"}
@@ -95,7 +99,8 @@ def record_pull(name, data, today=None):
         norm = normalise_url(url) if url else ""
         rows = load()
         rows.append({"pulled": today or dt.date.today().isoformat(), "file": name,
-                     "url": url, "domain": norm.split("/", 1)[0] if norm else ""})
+                     "url": url, "domain": norm.split("/", 1)[0] if norm else "",
+                     "md5": "" if url else hashlib.md5(data).hexdigest()})
         save(rows)
     except Exception as e:                                             # noqa: BLE001
         print(f"bill-picks: ledger not written for {name} — {e}", file=sys.stderr)
@@ -131,14 +136,56 @@ def cmd_settle(a):
 
 
 def dispositions():
-    """normalised URL -> last disposition in the URL log."""
+    """normalised URL -> its disposition in the URL log: `admitted` if it was ever admitted
+    (an acquisition line logged after the admission must not hide it), else the last."""
     out = {}
     if URL_LOG.exists():
         for ln in URL_LOG.read_text(encoding="utf-8", errors="replace").splitlines():
             parts = [p.strip() for p in ln.split("|")]
             if len(parts) >= 3 and parts[1] in ("admitted", "dropped", "contradiction", "acquisition"):
-                out[parts[2]] = parts[1]
+                if out.get(parts[2]) != "admitted":
+                    out[parts[2]] = parts[1]
     return out
+
+
+def bare(n):
+    """A normalised URL without its query string."""
+    return n.split("?", 1)[0]
+
+
+def lookup(table, n):
+    """table[n], else the entry whose key matches n with both query strings dropped."""
+    if n in table:
+        return table[n]
+    b = bare(n)
+    for k, v in table.items():
+        if bare(k) == b:
+            return v
+    return None
+
+
+def md5_records():
+    """md5 -> the raw record whose artefact has those bytes."""
+    out = {}
+    if MD5_INDEX.exists():
+        with MD5_INDEX.open(newline="", encoding="utf-8", errors="replace") as f:
+            for r in csv.DictReader(f):
+                a = r.get("artefact", "")
+                if a.startswith("raw/"):
+                    out.setdefault(r["md5"], a)
+    return out
+
+
+def ingested(artefact):
+    """The `ingested:` date of the record an artefact belongs to, or ''."""
+    md = (REPO / artefact).with_suffix(".md")
+    try:
+        for ln in md.read_text(encoding="utf-8", errors="replace").splitlines()[1:60]:
+            if ln.startswith("ingested:"):
+                return ln.split(":", 1)[1].strip()[:10]
+    except OSError:
+        pass
+    return ""
 
 
 def drop_codes():
@@ -161,23 +208,36 @@ def held_files():
 
 def cmd_fill():
     rows = load()
-    disp, codes, held = dispositions(), drop_codes(), held_files()
+    disp, codes, held, by_md5 = dispositions(), drop_codes(), held_files(), md5_records()
     settled = 0
     for r in rows:
-        if r.get("outcome") or not r["url"]:
+        if r.get("outcome"):
             continue
-        n = normalise_url(r["url"])
-        d = disp.get(n)
-        if d == "admitted":
-            r.update(outcome="admitted", record=slug(held.get(n, "")))
-        elif d == "dropped":
-            code = codes.get(n, "")
-            if code in DUP_CODES or (not code and n in held):
-                r.update(outcome="duplicate", held=slug(held.get(n, "")), note=code)
+        if not r["url"]:
+            art = by_md5.get(r.get("md5", ""))
+            if not art:
+                continue
+            if ingested(art) >= r["pulled"]:
+                r.update(outcome="admitted", record=slug(art))
             else:
-                r.update(outcome="dropped", note=code)
+                r.update(outcome="duplicate", held=slug(art), note="byte-identical to the held artefact")
         else:
-            continue
+            n = normalise_url(r["url"])
+            d, code, h = lookup(disp, n), lookup(codes, n) or "", lookup(held, n) or ""
+            if d == "admitted":
+                r.update(outcome="admitted", record=slug(h))
+            elif d == "dropped" or code:
+                if code in DUP_CODES and h or (not code and h):
+                    r.update(outcome="duplicate", held=slug(h), note=code)
+                else:
+                    r.update(outcome="dropped", note=code)
+            elif h:  # held, but ingest logged no disposition: the record's date decides
+                if ingested(h) >= r["pulled"]:
+                    r.update(outcome="admitted", record=slug(h))
+                else:
+                    r.update(outcome="duplicate", held=slug(h), note="held before the pick")
+            else:
+                continue
         settled += 1
         print(f"  {r['file']} -> {r['outcome']}" + (f" (held: {r['held']})" if r.get("held") else ""))
     if settled:

@@ -35,7 +35,7 @@ HANDOFF_DAYS = 3
 DATE = re.compile(r'(\d{4}-\d{2}-\d{2})')
 RUN_RECORD = re.compile(r'^(manifest|drop-log|drops|tally|notes|row-health|batch|rows|monitor|qa'
                         r'|topic-decisions|region-unmapped)-(\d{4}-\d{2}-\d{2})')
-HANDOFF_DIR = re.compile(r'^(ingest-lists|phaseb-lists|acquire-lists|reconcile-lists|_?lists)-(\d{4}-\d{2}-\d{2})')
+HANDOFF_DIR = re.compile(r'^(ingest-lists|phaseb-lists|acquire-lists|reconcile-lists|_?lists|_slices|_sync)-(\d{4}-\d{2}-\d{2})')
 HANDOFF_ROOTS = ("sweep", os.path.join("sweep", "ingest"))
 HANDOFF_FILE = re.compile(r'^_[a-z-]+-(\d{4}-\d{2}-\d{2})')
 LIVE_NAMES = {"seen.csv", "state.json", "history.md", "README.md", ".gitkeep", "row-health.csv",

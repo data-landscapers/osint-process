@@ -1,17 +1,17 @@
 <!-- reader: cc; type: runbook -->
 # LINT.md — the lint pass
 
-Trigger: **"full lint"** (also **"run lint"**). Checks #1–#41: **"quick lint"** at every cycle close, **"full lint"** at every night's close (`SWEEP-CYCLE.md` → *The nightly close*). **`update wiki` does not lint.**
+Trigger: **"full lint"** (also **"run lint"**). Checks #1–#41; **quick** and **full** lint run at every night's close (`SWEEP-CYCLE.md`). **`update wiki` does not lint.**
 
-§3 is `layout.md`, §4 `schemas.md`, §8–9 `operations.md`, dedup `CLAUDE.md` → *Duplicates*; reasoning and finer detail are `wiki/lint-checks.md`. **Check numbers are permanent handles** — never renumber, never reuse; the order below is run order.
+§3 is `layout.md`, §4 `schemas.md`, §8–9 `operations.md`, dedup `CLAUDE.md`; detail `wiki/lint-checks.md`. **Check numbers are permanent**; below is run order.
 
 ## Lint acts and logs. It does not report.
 
-Every check has one correct action; lint takes it in git and counts it. It surfaces **only** a genuine contradiction, to `reviews/contradictions/open/`, **never a to-do list**.
+Each check has one correct action, taken and counted. Surface **only** a genuine contradiction, in `reviews/contradictions/open/`, **never a to-do list**.
 
 ## Cadence
 
-**nightly** — quick lint runs the script and applies only fixes needing no reading of content. **nightly (new records)** — **#6, #4, #5, #34, #14, #20, #7**: quick lint also reads and judges, over the `raw/` files the night's ingest commit added; **#6 runs whole-corpus every time**. **batched** — **#8, #9, #23, #17 and #3's fix half**: full lint only; a whole-vault check moves to nightly once it carries a looked-and-left stamp. Nothing found reports a zero.
+**nightly** — quick lint runs the script and applies only fixes needing no reading of content. **nightly (new records)** — **#6, #4, #5, #34, #14, #20, #7**: quick lint also reads and judges, over the `raw/` files the night's ingest commit added; **#6 runs whole-corpus every time**. **batched** — **#8, #9, #23, #17 and #3's fix half**: full lint only; a whole-vault check moves to nightly once it carries a looked-and-left stamp. None found: report zero.
 
 ## Running it
 
@@ -49,7 +49,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **7. Duplicates** — auto-fix, nightly (new records). `scripts/lint-duplicate-{deals,sources}.py` cluster on **event + entities + date** (candidates, not verdicts); adjudications to `reviews/source-duplicate-decisions.csv`. Resolve per `CLAUDE.md` → *Duplicates*; a retirement rewires `sources:` in `wiki/` **and `raw/`** and every pending-writes row citing it (a slice barred from that file names the rows to its parent, who rewires them), appends a `dropped` URL-log line and names the `survivor`; its URL-index row goes (`raw-url-index.py --remove`); taken before Phase B, #4 re-runs after it. Differing payloads → keep both, or #9.
 
-**14. `url:` quality** — auto-fix, nightly (new records). A bare-domain, blank or missing `url:` needs the document URL, verified by title and date, never constructed from a pattern; exhausted → `url unrecovered as of YYYY-MM-DD`. Never edit `published`.
+**14. `url:` quality** — auto-fix, nightly (new records). A bare-domain, blank or missing `url:` needs the document URL, verified by title and date, never constructed from a pattern; exhausted → `url unrecovered as of YYYY-MM-DD`. A home page's own capture keeps its bare `url:`. Never edit `published`.
 
 **16. Finance record keys** — auto-fix + defect list, nightly (defects batched). `scripts/lint-finance-slugs.py` (non-zero on a financier defect, an ingest gate, or a slug with no row in `financier-names.csv`). Fix the mechanical; surface the rest as a defect list drained like a contradiction.
 
@@ -61,7 +61,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **8. Page bloat** — **count only, scripted, batched; trims nothing, registers no job.** `--check 8 --all` prints `pages_over_line`; the gate is the writer (`WIKI-SYNC.md` → *A landing page over its line*). Shard an oversized index.
 
-**13. Retired.** The number is not reused.
+**13. Retired.**
 
 **6. Inadmissible sources** — auto-resolve, nightly (new records). An origin failing `CLAUDE.md` → *The material*: demote to a lead, or strike and mark for re-sourcing. Screen a domain against `wiki/origin-screen.md` and write its `drop-list.csv` row **in the same edit**.
 
@@ -99,7 +99,7 @@ Every check has one correct action; lint takes it in git and counts it. It surfa
 
 **28. Deal-record vocabulary** — surface, scripted, nightly. Four controlled fields against `lookups/deal-vocabs.csv` (`DEAL-VOCAB.md`), plus the anomalies listed in `wiki/lint-checks.md`. Fix as allowed there.
 
-**10. Stranded queue items** — surface, scripted, nightly. Anything left in `new/` after ingest; report the count.
+**10. Stranded queue items** — surface, scripted, nightly. Anything left in `new/` after ingest; report the count. Another running agent's staging is no finding (also #12, #39).
 
 ## Close
 
