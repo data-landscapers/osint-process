@@ -56,6 +56,7 @@ SWEEPS = {
     "SWEEP-JOURNALS": (["journals"], ["journals"]),
     "SWEEP-THINKTANKS": (["thinktanks"], ["thinktanks"]),
     "SWEEP-REGIONAL": (["regional"], ["regional"]),
+    "SWEEP-INCIDENTS": (["incidents"], ["incidents"]),
     "SWEEP-FINANCIERS": (["financiers"], ["financiers", "fin"]),
     "SWEEP-IATI": (["iati"], ["iati"]),
     "SWEEP-COUNTRY-DEEP": (["country-deep"], ["country-deep", "deep"]),

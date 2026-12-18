@@ -89,10 +89,11 @@ Every runnable process, its trigger phrase, and what it does. Each has a procedu
 | `run the journals sweep` | [SWEEP-JOURNALS.md](../SWEEP-JOURNALS.md) | Content sweep over `lookups/sweep-journals.csv` since `last_swept_day`; state in `sweep/journals/`. Stage-only. |
 | `run the newspapers sweep` | [SWEEP-NEWSPAPERS.md](../SWEEP-NEWSPAPERS.md) | Content sweep over `lookups/sweep-newspapers.csv` (place from each row's `iso-3`); state in `sweep/newspapers/`. |
 | `run the thinktanks sweep` | [SWEEP-THINKTANKS.md](../SWEEP-THINKTANKS.md) | Content sweep over `lookups/sweep-thinktanks.csv`; state in `sweep/thinktanks/`. Pruning dead orgs is manual. |
-| `run the country deep sweep` | [SWEEP-COUNTRY-DEEP.md](../SWEEP-COUNTRY-DEEP.md) | Four Exa Agent briefs per country over `countries.csv`; overlap with other sweeps is settled at ingest. Stateless; drop log in `sweep/country-deep/`. Stage-only. |
+| `run the country deep sweep` | [SWEEP-COUNTRY-DEEP.md](../SWEEP-COUNTRY-DEEP.md) | Four Exa Agent briefs per country over `countries.csv`. Stateless. |
 | `run the IATI poll` | [SWEEP-IATI.md](../SWEEP-IATI.md) | Rotation sweep of the donors' own reporting: diffs activity ids (`sweep/donor/iati/last-poll-ids.txt`), selects by geography then topic — never by DAC sector code — and builds finance records through the IATI driver into `new/`. |
-| `run the financiers sweep` | [SWEEP-FINANCIERS.md](../SWEEP-FINANCIERS.md) | Rotation sweep: one Exa Agent brief per financier in `lookups/sweep-financiers.csv`; stages candidate sources, never deal records; no amount gate. Stateless; drop log in `sweep/financiers/`. Stage-only. |
-| `run the regional sweep` | [SWEEP-REGIONAL.md](../SWEEP-REGIONAL.md) | Regional institutions (`lookups/sweep-regional-orgs.csv`) and the X-region rows of `countries.csv`, one Exa Agent brief each. Stateless; drop log in `sweep/regional/`. Stage-only. |
+| `run the financiers sweep` | [SWEEP-FINANCIERS.md](../SWEEP-FINANCIERS.md) | Rotation sweep: one Exa Agent brief per financier in `lookups/sweep-financiers.csv`; stages candidate sources, never deal records. Stateless. |
+| `run the regional sweep` | [SWEEP-REGIONAL.md](../SWEEP-REGIONAL.md) | Regional institutions (`lookups/sweep-regional-orgs.csv`) and the X-region rows of `countries.csv`, one Exa Agent brief each. Stateless. |
+| `run the incidents sweep` | [SWEEP-INCIDENTS.md](../SWEEP-INCIDENTS.md) | Cyber incidents and shutdowns by region, for two Corpus datasets. |
 
 **Shared objects** (no trigger — called by the processes above)
 
