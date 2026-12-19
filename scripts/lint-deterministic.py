@@ -851,6 +851,8 @@ DEACCENT_EXEMPT = {
     # faithful to the source (checked against budget-archive/SEN/2024/, 2026-09-24).
     "2023-10-13-sen-plf-2024-companion",
     "2023-12-15-sen-lfi-2024-loi-2023-18-companion",
+    # lejecos.com prints this heading in unaccented capitals (refetched 2026-12-19).
+    "2026-12-19-xwa-umoa-rssi-course-aux-talents",
     # The publisher's own heading is unaccented capitals (refetched 2026-12-14).
     "2026-12-12-cog-sante-open-msupply-tableau-de-bord",
     # oneci.ci prints the heading in unaccented caps; the title is faithful (2026-11-08).
