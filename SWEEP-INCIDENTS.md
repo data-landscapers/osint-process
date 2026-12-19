@@ -38,6 +38,8 @@ Run by `SWEEP-CYCLE.md` on its rotating day, held in `osint-logs/sweep-cycle_log
 - **Not wanted:** general complaints of poor coverage with no dated loss, planned maintenance nobody noticed, electricity cuts with no effect on networks, blocks on a single website.
 - **Topic head-start:** place = ISO-3; `infra.connect` first, then `gov.discourse` or `infra.energy` where it fits.
 
+**The origin screen applies** (`wiki/origin-screen.md`).
+
 **An incident report is our subject**: never `off-topic` because it is short, local or only an operator's notice. A one-paragraph report that gives the place, the date and the service lost is a source, not a `headline-only-stub`.
 
 ## 3. Leg C — is it back?
@@ -59,6 +61,8 @@ Leg C's sub-agent also opens these, newest entries first. **Each is a lead**: st
 ## 5. Delegation
 
 Three sub-agents, one a leg, labelled **`incidents cyber`**, **`incidents shutdowns`** and **`incidents follow-up`**. The parent passes each its rows; **no sub-agent spawns another**. A leg that returns `context` is re-spawned on its remaining regions.
+
+**A slice handed more than one leg runs them all, region by region**: the briefs are `agent_run` calls, not spawns, so a slice needs no sub-agent for them. **Never fold the five regions into one all-Africa brief**: the region names the languages, and the languages find the local reports. A slice short of context returns `remaining=` the regions and legs it has not run *(2026-12-18: the first run got one slice, ran legs A and B as one brief each and left leg C to a second slice)*.
 
 **An item both legs meet** (a cyberattack that takes a network down) is staged once, by whichever writes first, and carries both `infra.cybersec` and `infra.connect`.
 

@@ -11,7 +11,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 **One level of sub-agent; the parent owns every spawn**, synchronously, never a background agent or `SendMessage`. A non-batching step (`INGEST` Phase A, `LINT`) is one sub-agent; a batching step is N, **~8–10 rows or countries each**, at most **20 running at once**. Each batch suffixes every per-run file it writes; **a sweep's persistent state (`state.json`, `seen.csv`) is the parent's to write** once all batches return.
 
-**The parent never ends a turn while work is outstanding**: it holds it with a bounded foreground wait on the work's own files, re-run until the step returns; a turn ended on a waiting line reads as the run stopping to ask. `.claude/settings.json` sets `bypassPermissions` and denies `AskUserQuestion`.
+**The parent never ends a turn while work is outstanding**: it holds it with a bounded foreground wait on the work's own files, re-run until the step returns; a turn ended on a waiting line reads as the run stopping to ask. Its tab bypasses permissions, bars `AskUserQuestion`, loads CORPUS's delete hook.
 
 ### Model
 
@@ -25,7 +25,7 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 **A slice's brief is its template verbatim** ([`wiki/brief-sweep.md`](wiki/brief-sweep.md), [`wiki/brief-ingest.md`](wiki/brief-ingest.md)) under the night's facts, **written once per step to `sweep/_<step>-brief-<date>.md`**, which the spawn prompt names and the slice reads first: for a sweep the window, high-water mark and **`drop-digest.py`'s output**; for ingest the lane, iteration, lists and origin tally. **A rule a slice needs goes into its template, never into a night's copy.** **A run on a date an earlier run used suffixes it with the next letter in every per-run name** (`<date>b`, `<date>c`); `sweep_batch:` keeps the bare date. **A list the parent writes for a slice is LF**: a carriage return rides into every path read under bash.
 
-**`python scripts/stall-watch.py --quiet-minutes 25`**, armed under `Monitor` at step 0 and left all night: on waking, if the outstanding step has not moved, **kill that spawn and re-spawn it once**.
+**`python scripts/stall-watch.py --quiet-minutes 25`** under `Monitor` from step 0, **re-armed at each 30-minute expiry until the manifest**; on `STALL`, `TaskStop` and re-spawn the unmoved spawn once. `sweep-watchdog.py` resumes cycles silent 40 minutes.
 
 **A sub-agent returns one line**: `step=<name> stopped=<complete|context|error> staged=N dropped=N needs-clip=N remaining=N notes=<≤10 words>`. `context` with `remaining=N` means re-spawn; a broken instrument is `stopped=error`, never a clean nil; **an `error` step is re-spawned once** before it is recorded.
 
@@ -39,7 +39,7 @@ log-append.py --start SWEEP-CYCLE                  # every pass below opens with
 pull-new-queue.py --apply --hold-above 70           # § Pulling C:\OSINT\osint-new-queue\; studies wait above 70 %
 
 Exa canary, retried every 2 min, 5 attempts — on the fifth failure skip every line marked [exa]; the rest of the night runs
-arm stall-watch.py under Monitor, all night
+arm stall-watch.py under Monitor, to the manifest
 select day D; New-Start = now                                                      [exa]
 window from D's (old) Start                                                        [exa]
 

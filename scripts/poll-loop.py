@@ -202,16 +202,25 @@ def relaunch_due(now: dt.datetime, log: str = LOG, manifest: str = MANIFEST) -> 
     return f"Exa canary failed {failed:%H:%M}, cycle finished {written:%H:%M}"
 
 
-def open_claude(title: str, prompt: str) -> None:
+# Corpus's delete hook, loaded into every sweep tab (2026-12-18): Claude Code asks about some
+# deletions even in bypass mode, and on 17 December an agent sat on that question for eight hours.
+UNATTENDED = r"C:/CORPUS/.claude/unattended.json"
+
+
+def open_claude(title: str, prompt: str, resume: str = "") -> None:
     """A new tab in the main Terminal window, running an interactive session on `prompt`.
 
     Since 2026-12-02 it runs on CORPUS's laptop and Claude account, with no `.claude/` folder in
     the vault: what that folder held is here. The cycle is unattended, so it may never ask; it
-    skips permission prompts, as the folder's `bypassPermissions` did. The parent runs on Sonnet
-    and steps only ingest's drop check up to Opus (`SWEEP-CYCLE.md` -> *Model*, Bill, 2026-12-11)."""
+    skips permission prompts, as the folder's `bypassPermissions` did, and `--settings` loads the
+    hook that refuses the deletions bypass mode still asks about. The parent runs on Sonnet
+    and steps only ingest's drop check up to Opus (`SWEEP-CYCLE.md` -> *Model*, Bill, 2026-12-11).
+    `resume` is a session id: `sweep-watchdog.py` reopens a killed cycle on its own transcript."""
+    again = f"--resume {resume} " if resume else ""
     subprocess.Popen(["wt.exe", "-w", "main", "new-tab", "--title", title, "-d", ROOT,
                       "pwsh", "-NoExit", "-Command",
-                      f"claude -n {title.lower()} --disallowed-tools AskUserQuestion --model sonnet --dangerously-skip-permissions '{prompt}'"])
+                      f"claude {again}-n {title.lower()} --disallowed-tools AskUserQuestion --model sonnet "
+                      f"--settings '{UNATTENDED}' --dangerously-skip-permissions '{prompt}'"])
 
 
 def check() -> str:
