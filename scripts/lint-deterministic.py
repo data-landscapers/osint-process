@@ -843,6 +843,8 @@ FLATTENED = re.compile(
     re.IGNORECASE)
 DEACCENT_CONTRACT = "2026-09-17"
 DEACCENT_EXEMPT = {
+    # geocables.com prints "Societe Beninoise" unaccented in its own heading (refetched 2026-12-22).
+    "2026-12-04-ben-geocables-sbin-outage-53min",
     # cne.gw serves only the scan the record holds; its OCR masthead is unreadable.
     "2023-06-15-guine-bissau-boletim-oficial-24-mapa-oficial-legislativas-2023",
     # cfe.gw is a parked domain — nothing to refetch, not a transient outage.
