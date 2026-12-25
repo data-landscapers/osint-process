@@ -93,7 +93,7 @@ Frontmatter per `schemas.md` §4, **`catalogue_hero:` included** (3a), facets pe
 
 **`hub_line:` is one plain sentence** — a bolded claim, then dated specifics and topic wikilinks. **No `hub_line`, no bullet**; a refusal is recorded, never blank: `hub_line_none: <date>  # <reason>`.
 
-**One event, several accounts**: before `HUB-COMPILE.md` (sliced runs: the parent), group by **place + event against the held corpus** (`lint-duplicate-sources.py --max-gap`); one carrier keeps `hub_line:`, the rest go in its `hub_line_sources:` **and each gets `hub_line_none:`**. Grouping, and who gets none: `ingest-judgment.md` §4.
+**One event, several accounts**: before `HUB-COMPILE.md` (sliced runs: the parent), group by **place + event against the held corpus** (`lint-duplicate-sources.py --days`); one carrier keeps `hub_line:`, the rest go in its `hub_line_sources:` **and each gets `hub_line_none:`**. Grouping, and who gets none: `ingest-judgment.md` §4.
 
 ## 4. Entities — tag, never page
 
