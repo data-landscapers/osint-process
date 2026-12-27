@@ -229,7 +229,7 @@ def check_schema(rows, schema, d):
     dispatch = schema["x-dispatch"]["map"]
     for r in rows:
         fm, path = r["fm"], r["path"]
-        if not fm:
+        if not fm or path.startswith("sweep/ingest/dropped-"):   # deleted items, held aside
             continue
         kind = fm.get("type")
         if kind not in dispatch:

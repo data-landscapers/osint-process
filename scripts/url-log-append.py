@@ -134,9 +134,21 @@ def pop_flag(args, name):
     return value
 
 
+def night_label(today):
+    """A running cycle's New-Start date, else today: past midnight one night keeps one drop log."""
+    try:
+        for line in open("osint-logs/sweep-cycle_log.md", encoding="utf-8"):
+            m = re.match(r"\|\s*\d+\s*\|.*\|\s*(\d{4}-\d\d-\d\d) \d\d:\d\d\s*\|\s*$", line)
+            if m and line.rstrip().split("|")[-2].strip():
+                return m.group(1)
+    except OSError:
+        pass
+    return today
+
+
 def append_drop_codes(today, code, batch, normed):
     """One `sweep_batch,url,reason` row per URL; called under the log's lock."""
-    path = INGEST_DROP_LOG.format(today)
+    path = INGEST_DROP_LOG.format(night_label(today))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     new = not os.path.exists(path)
     held = set() if new else {tuple(r) for r in csv.reader(open(path, encoding="utf-8"))}
