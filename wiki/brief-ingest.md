@@ -5,7 +5,7 @@
 
 ## Your list is your slice, and it is closed
 
-Your spawn names one list file; its paths are yours alone. Never enumerate `new/` or reconcile it against `raw/`. **Remove, edit or log a candidate only by its exact path from your list, one file at a time** — never a glob, `find` or frontmatter match.
+Your spawn names one list file; its paths are yours alone. Never enumerate `new/`. **Never list or grep `raw/` or any year folder, for any reason**: twins are checked in `lookups/raw-url-index.csv`, entity slugs in `lookups/entity-slugs.csv`, paths by exact glob. **Remove, edit or log a candidate only by its exact path from your list, one file at a time** — never a glob, `find` or frontmatter match.
 
 ## Shared registers
 
@@ -22,7 +22,6 @@ Your spawn names one list file; its paths are yours alone. Never enumerate `new/
 - **Academic papers and analyst opinion are first-class**.
 - **Entity slugs**: a held institution's slug where an exact-path record shows it; otherwise coin a plain one and list it in your return (quick lint #5 retags).
 - **A `finance.new` item passing the five-fact test** is admitted as a source and returned as `deal-owed=<slug>`; the parent mints the deal.
-- **Never list or grep `raw/` or `raw/<year>`**. Check twins in `lookups/raw-url-index.csv`, paths by exact glob.
 - **A delta row says only what the source body holds**; its subject is a taxonomy slug, never a place code. **Its landing page is a `{place}--{topic}` intersection, checked by exact glob**: never a hub (compiled), nor a concept page unless the fact has no single place.
 - **An item with no `sweep_batch:`** (queue-root clip, hand-staged page, loose PDF) is normalised to the source schema first: URL, publisher and date from the document or its posting; a bare PDF gets a written companion, blank `url:` and a `url_note:` where no posting is found. Its drops log `--batch corpus-queue-<pull date>`.
 - **Few calls**: read items together; dispose of each once.
