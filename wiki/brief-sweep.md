@@ -5,7 +5,7 @@
 
 ## Capture
 
-Capture the **full verbatim article body** at fetch time (a private vault, UK CDPA s.29). **Read `wiki/capture-rule.md` in full before your first fetch**: it governs excerpts, paywalls, the DoH check, controlled values (never invent; blank beats a guess), fetching without reading bodies into context, and the row's own instrument before a search.
+Capture the **full verbatim article body** at fetch time (private vault, CDPA s.29). **Read `wiki/capture-rule.md` in full before your first fetch**: it governs excerpts, paywalls, the DoH check, controlled values (never invent; blank beats a guess), fetching without reading bodies into context, and the row's own instrument before a search.
 
 ## Containment — exact files
 
@@ -13,7 +13,7 @@ You write **only** to `C:\OSINT\new\` (one staged candidate per file) and to `C:
 
 ## A discard is a drop
 
-Every in-window item you put aside is **one row in your batch's drop log** under the closest `intake.md` §7 code, and counts in `dropped=N`. A drop on the item's own merits (`off-topic`, `off-place`, `inadmissible-origin`, `no-development`, `headline-only-stub`, `already-held`, `syndicated-copy`, `fails-record-test`), **ruled on the body, never the title or a feed summary; in doubt stage it** (a dated fact, figure or named party is never a stub), also runs `python scripts/url-log-append.py dropped URL`, with no `--code`: `--code` writes ingest's drop log, which a sweep never writes. Non-verdict codes (`out-of-window`, `not-this-slice`, `url-dead`, `fetch-blocked`, `date-unestablished`) stay out of it. **`inadmissible-origin` is a verdict on the host** that failed `origin-screen.md`; a paid or vendor piece on an admissible outlet is `no-development`.
+Every in-window item you put aside is **one row in your batch's drop log** under the closest `intake.md` §7 code, and counts in `dropped=N`. A drop on the item's own merits (`off-topic`, `off-place`, `inadmissible-origin`, `no-development`, `headline-only-stub`, `already-held`, `syndicated-copy`, `fails-record-test`), **ruled on the body, never the title or a feed summary; in doubt stage it** (a dated fact, figure or named party is never a stub; a first-hand dated incident or outage is never `no-development`), also runs `python scripts/url-log-append.py dropped URL`, with no `--code`: `--code` writes ingest's drop log, which a sweep never writes. Non-verdict codes (`out-of-window`, `not-this-slice`, `url-dead`, `fetch-blocked`, `date-unestablished`) stay out of it. **`inadmissible-origin` is a verdict on the host** that failed `origin-screen.md`; a paid or vendor piece on an admissible outlet is `no-development`.
 
 ## Before you fetch, before you write
 
@@ -48,4 +48,4 @@ python -c "b=open(PATH,'rb').read(); print('CRLF' if b.count(b'\r\n') else 'LF')
 step=<name> stopped=<complete|context|error> staged=N dropped=N needs-clip=N remaining=N notes=<≤10 words>
 ```
 
-A nil is reportable only on `stopped=complete`; a broken instrument is `stopped=error`. `context` with `remaining=N` means the parent re-spawns you.
+A nil needs `stopped=complete`; a broken instrument is `stopped=error`. `context` with `remaining=N` means the parent re-spawns you.
