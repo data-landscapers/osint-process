@@ -7,7 +7,7 @@ Run by `SWEEP-CYCLE.md` on its rotating day; also runnable standalone ("**run th
 
 ## 0. Purpose and the overlap it accepts
 
-**Every other finance instrument is scoped by the recipient; this one walks the funder**, whose strategy has no single recipient.
+**Every other finance instrument is scoped by the recipient; this one walks the funder.**
 
 **Re-surfaced material is expected**, **managed at staging, not avoided** (§5) and settled at ingest — `CLAUDE.md` → *Duplicates*, plus `wiki/finance-record-spec.md` → *Merging later reporting into a record*. **No value judgement at staging**: the bar is scope, not novelty (`SWEEP-REGIONAL.md` §0).
 
@@ -15,7 +15,8 @@ Run by `SWEEP-CYCLE.md` on its rotating day; also runnable standalone ("**run th
 
 The **parent** loads both lookup files at run-time and hands each sub-agent its rows inline (§7).
 
-- **`lookups/sweep-financiers.csv`** is a bare list of financier slugs, one per line, and **is the rotation's subject list**. Adding a line adds a financier; nothing else changes.
+- **`lookups/sweep-financiers.csv`** is a bare list of financier slugs, one per line, and **is the rotation's subject list**.
+- **The quiet ones run weekly.** A slug also in `lookups/sweep-financiers-weekly.csv` is briefed only on the week's first Day 2 (the row's old `Start` falls in an earlier ISO week), with `window_start` nine days back. On other nights the parent leaves it out, and it is not a nil.
 - **Slugs in, names out.** `lookups/financier-names.csv` maps `financier_slug,canonical_name` for every slug in the sweep list. **The parent passes the name to the brief**, never the slug. Keep the sweep list as slugs (the finance compile groups on `financier_slug`).
 - **A slug with no row in `financier-names.csv` is a run-time error, not a silent skip** — the parent notes it in the closing line and skips that financier.
 - **Output:** candidate source files in `new/` only. Never `raw/`, never a `wiki/` page — ingest is the only door (§5).
@@ -99,6 +100,6 @@ YYYY-MM-DD hh:mm — financiers sweep, window <start>→<end>, took <Nm>; N fina
 
 ## 9. Cadence
 
-- **Cost:** **rows in `sweep-financiers.csv` × 1 brief** `agent_run` calls, at `medium`. Take the formula, not a figure.
+- **Cost:** one `medium` `agent_run` a financier briefed, about $0.10 at list. A slug that yields five records or fewer in six weeks goes on the weekly list; one that yields more comes off it.
 - **Cadence is settled on §8's line.** Watch the **drop ratio**: scope drops dominating means tighter brief bounds (§4), not a cadence change.
 - The rotation row is in `osint-logs/sweep-cycle_log.md`; moving or renaming the day is a log edit, not an edit to this file.

@@ -26,7 +26,7 @@ A Bill file's preamble is what comes before its first `##`. A block is a paragra
 
 A compounding intelligence base on data governance and digital transformation across Africa, built to feed the long-form output at data-landscapers.com.
 
-**It is built to depth on demand.** The wiki goes deep where Bill is writing, thinking or asked a question, and stays thin everywhere else. Covering 54 states × 36 topics evenly generates infinite work by construction; thin coverage of a country nobody is writing about is the correct state, not a gap.
+**It aims to be comprehensive, by lists** *(Bill, 2026-12-31, R200)*. Eight classes of evidence are the frame: laws and regulations; national strategies and policies; regulators' own reporting; funder project documents; audits and evaluations; research; budgets; news. A class is comprehensive when a list says what exists and each entry is held, or marked not held or unfetchable. Three lists come first: research, funder documents and regulators' reporting. **Outside a list there is no gap to fill**: evenness across 54 states × 36 topics is not a goal, and nothing is searched for to even out a page.
 
 The test for any piece of work: **does it change what the wiki can say?** If not, don't do it, and don't record that it wasn't done.
 

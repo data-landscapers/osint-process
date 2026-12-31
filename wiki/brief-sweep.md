@@ -1,7 +1,7 @@
 <!-- reader: cc; type: brief -->
 # Standing brief — sweep slice
 
-*(Pasted verbatim under the night's facts and `scripts/drop-digest.py`'s output. Rules only.)*
+*(Pasted verbatim under the night's facts and `scripts/drop-digest.py`'s output.)*
 
 ## Capture
 
@@ -9,11 +9,11 @@ Capture the **full verbatim article body** at fetch time (private vault, CDPA s.
 
 ## Containment — exact files
 
-You write **only** to `C:\OSINT\new\` (one staged candidate per file) and to `C:\OSINT\sweep\<your sweep>\` (per-run files suffixed with your batch label). Nothing else: never `raw/`, `wiki/`, `lookups/`, `sweep/ingest/` (ingest's drop log), `state.json`, `seen.csv`, `osint-logs/drop-list.csv` or any register. The one exception is `osint-logs/sweep-url_log.md`, and only through its appender (below).
+You write **only** to `C:\OSINT\new\` (one candidate a file) and `C:\OSINT\sweep\<your sweep>\` (files suffixed with your batch label): never `raw/`, `wiki/`, `lookups/`, `sweep/ingest/` (ingest's drop log), `state.json`, `seen.csv`, `osint-logs/drop-list.csv` or any register. The one exception is `osint-logs/sweep-url_log.md`, through its appender (below).
 
 ## A discard is a drop
 
-Every in-window item you put aside is **one row in your batch's drop log** under the closest `intake.md` §7 code, and counts in `dropped=N`. A drop on the item's own merits (`off-topic`, `off-place`, `inadmissible-origin`, `no-development`, `headline-only-stub`, `already-held`, `syndicated-copy`, `fails-record-test`), **ruled on the body, never the title or a feed summary; in doubt stage it** (a dated fact, figure or named party is never a stub; a first-hand dated incident or outage is never `no-development`), also runs `python scripts/url-log-append.py dropped URL`, with no `--code`: `--code` writes ingest's drop log, which a sweep never writes. Non-verdict codes (`out-of-window`, `not-this-slice`, `url-dead`, `fetch-blocked`, `date-unestablished`) stay out of it. **`inadmissible-origin` is a verdict on the host** that failed `origin-screen.md`; a paid or vendor piece on an admissible outlet is `no-development`.
+Every in-window item put aside is **one row in your drop log** under the closest `intake.md` §7 code, counted in `dropped=N`. A drop on the item's own merits (`off-topic`, `off-place`, `inadmissible-origin`, `no-development`, `headline-only-stub`, `already-held`, `syndicated-copy`, `fails-record-test`), **ruled on the body, never the title or a feed summary; in doubt stage it** (a dated fact, figure or named party is never a stub; a first-hand dated incident or outage, a dated act, meeting or statement of a named African public body, regulator or operator, or a named person's on-record view is never `no-development`), also runs `python scripts/url-log-append.py dropped URL`, with no `--code`: `--code` writes ingest's drop log, which a sweep never writes. Non-verdict codes (`out-of-window`, `not-this-slice`, `url-dead`, `fetch-blocked`, `date-unestablished`) stay out of it. **`inadmissible-origin` is a verdict on the host** that failed `origin-screen.md`; a paid or vendor piece on an admissible outlet is `no-development`.
 
 ## Before you fetch, before you write
 
@@ -29,12 +29,12 @@ Every in-window item you put aside is **one row in your batch's drop log** under
 - Edit a root process file, `CLAUDE.md` or any `wiki/` spec; a rule change is a recommendation in your return.
 - Spawn a sub-agent, or run a git command that writes or any tree-wide one (`stash`, `reset`, `checkout`, `clean`).
 - Return with a background command still running.
-- Ask a question or wait on a prompt: take the conservative option.
+- Ask or wait on a prompt: take the conservative option.
 
 ## Files
 
 - **Staged frontmatter**: every candidate carries `type`, `title`, `url`, `publisher`, `published`, `date_precision`, `date_source`, `retrieved`, `places` (a list, never `place:`), `topics` and `sweep_batch` (exactly `<sweep>-YYYY-MM-DD`, never a slice label). `date_source` takes only `source`, `proxy`, `inferred` or `derived`: a date read off the page, its byline, dateline or feed is `source`; one read off the URL is `derived`. Run `python scripts/stage-check.py` over `new/` before you return and fix what it names in your own files.
-- **Line endings**: write a file back with the endings it had at `git show HEAD:<path>`; add a missing final newline. Test with bytes, never a shell grep:
+- **Line endings**: write a file back with the endings it had at `git show HEAD:<path>`; add a missing final newline. Test with bytes:
 
 ```
 python -c "b=open(PATH,'rb').read(); print('CRLF' if b.count(b'\r\n') else 'LF')"
@@ -48,4 +48,4 @@ python -c "b=open(PATH,'rb').read(); print('CRLF' if b.count(b'\r\n') else 'LF')
 step=<name> stopped=<complete|context|error> staged=N dropped=N needs-clip=N remaining=N notes=<≤10 words>
 ```
 
-A nil needs `stopped=complete`; a broken instrument is `stopped=error`. `context` with `remaining=N` means the parent re-spawns you.
+A nil needs `stopped=complete`; a broken instrument is `error`; `context` with `remaining=N` is a re-spawn.

@@ -1,7 +1,7 @@
 <!-- reader: cc; type: reference -->
 # Data Landscapers Intelligence Wiki — master index
 
-A compounding intelligence base on **data governance and digital transformation across Africa**, feeding the long-form output at data-landscapers.com. Built to **depth on demand**: deep where Bill is writing or asking, thin elsewhere. Thin coverage of a country nobody is writing about is the correct state, not a gap.
+A compounding intelligence base on **data governance and digital transformation across Africa**, feeding the long-form output at data-landscapers.com. Built to be **comprehensive by lists**: each class of evidence counted against a list of what exists (`CLAUDE.md` → *Purpose*). Thin coverage of a country nobody is writing about is the correct state, not a gap.
 
 Built and maintained by the agent per [CLAUDE.md](../CLAUDE.md) (principles) and the specs [reference.md](reference.md) indexes (operational detail); the human curates sources and directs analysis.
 

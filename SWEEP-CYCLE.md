@@ -19,13 +19,15 @@ One CC run; the parent is a **thin loop** — it selects the day, runs its proce
 
 ### Budget and usage
 
-**Above 70 % seven-day usage at open, the maturity-study pulls wait a night; sweeps, news ingest, lint and rules never do** *(Bill, R148, 2026-10-27)*. The test is `usage-log.py --opened-above 70` on the night's `start` reading; no reading, no stand-down. `python scripts/usage-log.py` reads the plan's usage into a git-ignored buffer the manifest reads: `--reset --stage start` first, `--stage <name>` after each stage boundary, `--stage end` after the last commit. It never fails the night.
+**Above 70 % seven-day usage at open, the maturity-study pulls wait a night; sweeps, news ingest, lint and rules never do** *(Bill, R148, 2026-10-27)*. The test is `usage-log.py --opened-above 70` on the night's `start` reading; no reading, no stand-down. `python scripts/usage-log.py` reads the plan's usage into a git-ignored buffer the manifest reads: `--reset --stage start` first, `--stage <name>` after each stage boundary, `--stage end` after the last commit.
 
 ### What every sub-agent prompt carries
 
-**A slice's brief is its template verbatim** ([`wiki/brief-sweep.md`](wiki/brief-sweep.md), [`wiki/brief-ingest.md`](wiki/brief-ingest.md)) under the night's facts, **written once per step to `sweep/_<step>-brief-<date>.md`**, which the spawn prompt names and the slice reads first: for a sweep the window, high-water mark and **`drop-digest.py`'s output**; for ingest the lane, iteration, lists and origin tally. **A rule a slice needs goes into its template, never into a night's copy.** **A run on a date an earlier run used suffixes it with the next letter in every per-run name** (`<date>b`, `<date>c`); `sweep_batch:` keeps the bare date. **A list the parent writes for a slice is LF**: a carriage return rides into every path read under bash.
+**Every spawn is `subagent_type: reader`**; the drop check adds `model: opus`.
 
-**`python scripts/stall-watch.py --quiet-minutes 25`** under `Monitor` from step 0, **re-armed at each 30-minute expiry until the manifest**; on `STALL`, `TaskStop` and re-spawn the unmoved spawn once. `sweep-watchdog.py` resumes cycles silent 40 minutes.
+**A slice's brief is its template verbatim** ([`wiki/brief-sweep.md`](wiki/brief-sweep.md), [`wiki/brief-ingest.md`](wiki/brief-ingest.md)) under the night's facts, **written once per step to `sweep/_<step>-brief-<date>.md`**, which the spawn prompt names and the slice reads first: for a sweep the window, high-water mark and **`drop-digest.py`'s output**; for ingest the lane, iteration, lists and origin tally. **A rule goes into the template, never a night's copy.** **A run on a date an earlier run used suffixes it with the next letter in every per-run name** (`<date>b`, `<date>c`); `sweep_batch:` keeps the bare date. **A list the parent writes for a slice is LF**: a carriage return rides into every path read under bash.
+
+**`python scripts/stall-watch.py --quiet-minutes 25`** under `Monitor` from step 0, **re-armed at each 30-minute expiry until the manifest**; on `STALL`, `TaskStop` and re-spawn it once. `sweep-watchdog.py` resumes cycles silent 40 minutes.
 
 **A sub-agent returns one line**: `step=<name> stopped=<complete|context|error> staged=N dropped=N needs-clip=N remaining=N notes=<≤10 words>`. `context` with `remaining=N` means re-spawn; a broken instrument is `stopped=error`, never a clean nil; **an `error` step is re-spawned once** before it is recorded.
 

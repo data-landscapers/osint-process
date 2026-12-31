@@ -54,7 +54,7 @@ Acquisition sweeps run *upstream* of the wiki and stage into `new/`.
   | `inadmissible-origin` | failed [`origin-screen.md`](origin-screen.md) |
   | `off-topic` | outside data governance and digital transformation — the subject half of the scope drop above |
   | `off-place` | on subject, but its place is neither African nor `XGL` and it files under no `geopol.*` slug — the place half of scope (`CLAUDE.md` → *The material*) |
-  | `no-development` | digest, paid placement, awards PR or vendor thought-leadership: reports no development; also a second-hand synthesis (AI output, SEO rewrite, aggregator summary, law-firm country tracker) once its primaries are staged or already held, whether or not its own facts are held |
+  | `no-development` | digest, paid placement, awards PR or vendor thought-leadership: reports no development; also a second-hand synthesis (AI output, SEO rewrite, aggregator summary, law-firm country tracker) once its primaries are staged or already held, whether or not its own facts are held. **Never** for a dated act, meeting, workshop, prize or statement of a named African public body, regulator, operator or programme, nor for a named person's signed or on-record view on an African or `XGL` matter: thin is not empty |
   | `headline-only-stub` | free text adds nothing beyond the headline (`capture-rule.md`) |
   | `url-dead` | 404/410, or NXDOMAIN/NODATA **after** the DoH check — never on the system resolver alone |
   | `fetch-blocked` | reachable but refusing us — 403, paywall, JS wall; routed to manual clip |
@@ -63,7 +63,7 @@ Acquisition sweeps run *upstream* of the wiki and stage into `new/`.
   | `date-unestablished` | in scope, but no instrument settles a publication date at all, so the window cannot be applied either way |
   | `not-this-slice` | in scope and wanted, but belongs to a row, financier or place this slice was not handed — it is another slice's or another night's |
   | `fails-record-test` | polled from a structured feed and rejected on that feed's own required fields — geography, vintage or amount — rather than on scope |
-  | `no-value` | **ingest only** — in scope, not a twin, but adds nothing material to what the wiki holds (`CLAUDE.md` → *Duplicates*, "Drop"); a sweep never drops on value |
+  | `no-value` | **ingest only** — in scope, not a twin, but adds nothing material to what the wiki holds (`CLAUDE.md` → *Duplicates*, "Drop"); a sweep never drops on value. **It needs the held record named**: each dated fact, figure and named statement in the body is found in a held source, whose slug the run can give. None found, or one fact over: admit |
 
   **No free-text code and no `other`.** Where none fits, use the closest, and return the gap as a recommendation — a sub-agent does not amend this table. **Ingest codes its own drops from this same table** into `sweep/ingest/drop-log-YYYY-MM-DD.csv` (`INGEST.md` step 11), keyed by the item's `sweep_batch:`, so a class ingest throws back is counted against the sweep that staged it; `scripts/url-log-append.py` holds the list as `DROP_CODES` and refuses anything off it.
 

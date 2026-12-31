@@ -200,8 +200,20 @@ def raw_sources():
             yield rel, url, str(fm.get("published") or "")
 
 
+def secondary(row):
+    """A row `--append`ed under a second URL of one record (a mirror, a .txt twin): no
+    frontmatter `url:` derives it, and it survives while its record still names it."""
+    path = os.path.join(V.ROOT, row.get("file", ""))
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return row["url_normalized"].casefold() in f.read().casefold()
+
+
 def cmd_rebuild():
     rows = [row_for(url, rel, pub) for rel, url, pub in raw_sources()]
+    derived = {r["url_normalized"] for r in rows}
+    rows += [r for r in load() if r["url_normalized"] not in derived and secondary(r)]
     n = save(rows)
     print(f"rebuilt: {n} rows ({len(rows) - n} duplicate URLs collapsed)")
 
@@ -332,6 +344,9 @@ def cmd_lint():
     held = {V.normalise_url(url) for _rel, url, _pub in raw_sources()}
     rows = load()
     urls = {r["url_normalized"] for r in rows}
+    second = {r["url_normalized"] for r in rows
+              if r["url_normalized"] not in held and secondary(r)}
+    held |= second
     # Sets, not sizes: a `url:` edited in place leaves the counts equal and the
     # index row stale, so equal lengths alone would pass it.
     if len(rows) == len(urls) and urls == held:

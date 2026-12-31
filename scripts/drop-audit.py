@@ -191,8 +191,8 @@ def candidates(night, apply):
     return 0
 
 
-def status():
-    rows = logged()
+def status(since=""):
+    rows = [r for r in logged() if r["night"] >= since]
     nights = sorted({r["night"] for r in rows})
     have = held()
     judged = [r for r in rows if r["verdict_blind"] in ("admit", "drop")]
@@ -215,6 +215,7 @@ def main():
     ap.add_argument("--candidates", metavar="YYYY-MM-DD", help="the night's confirmed misses")
     ap.add_argument("--apply", action="store_true", help="with --candidates: append to reviews/rule-candidates.md")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--since", default="", metavar="YYYY-MM-DD", help="with --status: from this night on")
     a = ap.parse_args()
     if a.pick:
         if not (a.night and a.out):
@@ -225,7 +226,7 @@ def main():
     if a.candidates:
         return candidates(a.candidates, a.apply)
     if a.status:
-        return status()
+        return status(a.since)
     ap.print_help()
     return 0
 

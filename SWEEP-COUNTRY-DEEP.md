@@ -53,7 +53,7 @@ Each search runs on the **Exa Agent** (`agent_run`, `effort: "medium"`), so §4 
 
 ### Search 3 — Data exchange (content, not transport)
 - **Intent:** Data exchange as an *institutional* problem in `{country}` — interoperability, common standards and data models — **not** the transport layer. Search 2 owns the rest of governance.
-- **Seek:** Data-standards bodies and inter-departmental working groups and their activity; draft and established standards and models; strategies, policies, plans and roadmaps for cross-government data exchange; policies, laws and plans on cross-border data transfer.
+- **Seek:** Data-standards bodies and inter-departmental working groups and their activity; draft and established standards and models; strategies, policies, plans and roadmaps for cross-government data exchange; policies, laws and plans on cross-border data transfer; **the AfCFTA Protocol on Digital Trade** in `{country}`: legal reviews, approvals, deposit, the national AfCFTA committee.
 - **Topic head-start:** place = ISO-3; `dpi.exchange` first, plus `gov.standards`, `gov.policy` and `gov.regional` for cross-border items.
 
 ### Search 4 — Demand and political economy
