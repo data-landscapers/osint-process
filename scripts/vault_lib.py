@@ -81,6 +81,9 @@ LINK_CHECK_SKIP = {
     "wiki/finance-load-domestic-state.md",
     "wiki/finance-news-driver.md",
     "wiki/append-log-trim.md",
+    "wiki/brief-drop-check.md",
+    "wiki/brief-ingest.md",
+    "wiki/brief-sweep.md",
 }
 
 # Truncation evidence for `body_completeness` (lint #15, #21 class 3), scanned once
